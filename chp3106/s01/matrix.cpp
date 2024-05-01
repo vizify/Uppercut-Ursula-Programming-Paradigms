@@ -37,7 +37,7 @@ public:
         }
     }
 
-    Matrix& operator += (const Matrix& other) {
+    Matrix& operator += (const Matrix& other) {                         //Overloading the += operator
         for (int i = 0; i < 2; i++){
             for (int j = 0; j < 2; j++){
                 this->coeff(i, j) += other.coeff(i, j);
@@ -46,7 +46,7 @@ public:
         return *this;
     }
 
-    Matrix& operator -= (const Matrix& other) {
+    Matrix& operator -= (const Matrix& other) {                         //Overloading the -= operator
         for (int i = 0; i < 2; i++){
             for (int j = 0; j < 2; j++){
                 this->coeff(i, j) -= other.coeff(i, j);
@@ -79,8 +79,6 @@ std::istream& operator >> (std::istream& input, Matrix& mat){           //Overlo
     }
     return input;
 }
-
-
 
 int main() {
     Matrix A; A.load('A'); Matrix B; B.load('B');
