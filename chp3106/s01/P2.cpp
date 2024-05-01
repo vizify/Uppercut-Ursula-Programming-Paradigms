@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
-using std::cout, std::endl, std::string, std::vector, std::cin;
+using std::cout, std::endl, std::string, std::vector;
 
 class Message {
     vector<string> content;
