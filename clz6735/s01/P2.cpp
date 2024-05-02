@@ -1,8 +1,3 @@
-/*# S01-P2
-
-What is the problem with the following code ?
-
-```cpp*/
 #include <iostream>
 #include <string>
 #include <vector>
@@ -18,9 +13,7 @@ public:
     const string& word(const int& i) const {
         return content[i];
     }
-
-    // Add a non-const version of the word method
-    string& word(const int& i) {
+    string& word(const int& i) {        //overloaded the const word function with a non-const word function
         return content[i];
     }
 
@@ -38,9 +31,3 @@ int main() {
     msg.word(0) = "Buongiorno";
     msg.print();
 }
-/*```
-
-Which overloading do you have to add, in order to correct the problem ?
-
-:warning: You **must not modify** the `main` function or the signature of the `print` method.*/
-
