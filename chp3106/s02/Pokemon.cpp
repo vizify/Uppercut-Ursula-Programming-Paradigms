@@ -77,7 +77,7 @@ public:
     }
 
     Pokemon& ember(Pokemon& other){
-        int HPLoss = -getHPLoss(10, other); //should be 4 for second round
+        int HPLoss = -getHPLoss(15, other); //should be 4 for second round
         other.changeHP(HPLoss);
         return other;
     }
