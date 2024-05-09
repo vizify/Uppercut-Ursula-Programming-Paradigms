@@ -91,7 +91,7 @@ public:
     int hp = getHPLoss(10, other);
     other.changeHP(-hp);
 
-    this->changeHP(std::round(0.5 * hp + 1));
+    this->changeHP(0.5 * hp + 1);
     return *this;
   }
 };
