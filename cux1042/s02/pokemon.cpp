@@ -46,8 +46,20 @@ public:
   void changeStat(const string &stat, int delta) {
     if (stat == "attack") {
       attack += delta;
+      if (attack < 1) {
+        attack = 1;
+      }
+      if (attack > 100) {
+        attack = 100;
+      }
     } else if (stat == "defense") {
       defense += delta;
+      if (defense < 1) {
+        defense = 1;
+      }
+      if (defense > 100) {
+        defense = 100;
+      }
     }
   }
 
