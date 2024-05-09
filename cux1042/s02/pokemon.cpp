@@ -55,7 +55,7 @@ public:
     // formula: hpLoss = floor(max(P * (A - D) / 100.0, 0.0) + 1)
 
     return (int)(std::max((double)power *
-                              (double)(this->attack - other.defense) / 100.0,
+                              (double)((double)this->attack - (double)other.defense) / 100.0,
                           0.0) +
                  1);
   }
@@ -118,6 +118,8 @@ int main() {
     string nebuAttack;
     cout << "----------------------------------------" << endl;
     inputFile >> fukaAttack >> nebuAttack;
+    cout << "Fukano uses " << fukaAttack << endl;
+    cout << "Nebulak uses " << nebuAttack << endl;
     if (fukaAttack == "howl")
       if (fuka.howl(nebu).isKO())
         break;
