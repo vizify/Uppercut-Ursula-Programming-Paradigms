@@ -2,16 +2,16 @@
 using std::cout, std::endl;
 
 class Storage {
-    int nn;                         //use different indicators for the attributes and the functions
-    double xx;
+    int n;                         //use different indicators for the attributes and the functions
+    double x;
 public:
     Storage(int n, double x) {
-        nn = n; xx = x;             
+        this->n = n; this->x = x;             
     }
-    void add(double x) { xx += x; }
-    void add(int n) { nn += n; }
+    void add(double x) { this->x += x; }
+    void add(int n) { this->n += n; }
     void print() const {
-        cout << "n = " << nn << ", x = " << xx << endl;
+        cout << "n = " << this->n << ", x = " << this->x << endl;
     }
 };
 
