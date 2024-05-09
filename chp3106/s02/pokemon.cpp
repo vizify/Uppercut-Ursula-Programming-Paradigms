@@ -42,9 +42,10 @@ public:
     void changeStats(const string& stat, int n) {
         if (stat == "attack"){
             this->attack += n;
-            this->attack = min(max((this->attack += n), 1), 100);
+            this->attack = min(max(this->attack, 1), 100);
         } else if (stat == "defense"){
-            this->defense = min(max((this->defense += n), 1), 100);
+            this->defense += n;
+            this->defense = min(max(this->defense, 1), 100);
         }
     }
 
