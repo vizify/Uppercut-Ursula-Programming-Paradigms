@@ -81,12 +81,11 @@ class Fukano : public Pokemon {
 public:
   Pokemon &howl(Pokemon &other) {
     this->changeStat("attack", 5);
-    return *this;
-    (void)other;
+    return other;
   }
   Pokemon &ember(Pokemon &other) {
     other.changeHP(-getHPLoss(15, other));
-    return *this;
+    return other;
   }
 
   string stats() const { return "Fukano " + Pokemon::stats(); }
@@ -98,14 +97,14 @@ class Nebulak : public Pokemon {
 public:
   Pokemon &scare(Pokemon &other) {
     other.changeStat("defense", -5);
-    return *this;
+    return other;
   }
   Pokemon &suck(Pokemon &other) {
     int hp = getHPLoss(10, other);
     other.changeHP(-hp);
 
     this->changeHP(0.5 * hp + 1);
-    return *this;
+    return other;
   }
 
   string stats() const { return "Nebulak " + Pokemon::stats(); }
@@ -115,33 +114,45 @@ public:
 using std::ifstream;
 
 int main() {
-    Fukano fuka;
-    Nebulak nebu;
+  Fukano fuka;
+  Nebulak nebu;
 
-    ifstream inputFile("fight.txt");
-    if (!inputFile.is_open()) return 1;
-    inputFile >> fuka >> nebu;
-    cout << "Beginning of the fight :" << endl;
-    cout << fuka.stats() << endl; cout << nebu.stats() << endl;
+  ifstream inputFile("fight.txt");
+  if (!inputFile.is_open())
+    return 1;
+  inputFile >> fuka >> nebu;
+  cout << "Beginning of the fight :" << endl;
+  cout << fuka.stats() << endl;
+  cout << nebu.stats() << endl;
 
-    while (!inputFile.eof()) {
-        string fukaAttack;
-        string nebuAttack;
-        cout << "----------------------------------------" << endl;
-        inputFile >> fukaAttack >> nebuAttack;
-        if (fukaAttack == "howl") if (fuka.howl(nebu).isKO()) break;
-        if (fukaAttack == "ember") if (fuka.ember(nebu).isKO()) break;
-        if (nebuAttack == "scare") if (nebu.scare(fuka).isKO()) break;
-        if (nebuAttack == "suck") if (nebu.suck(fuka).isKO()) break;
-        if (fukaAttack.empty() or nebuAttack.empty()) break;
-        cout << fuka.stats() << endl; cout << nebu.stats() << endl;
-    }
+  while (!inputFile.eof()) {
+    string fukaAttack;
+    string nebuAttack;
+    cout << "----------------------------------------" << endl;
+    inputFile >> fukaAttack >> nebuAttack;
+    if (fukaAttack == "howl")
+      if (fuka.howl(nebu).isKO())
+        break;
+    if (fukaAttack == "ember")
+      if (fuka.ember(nebu).isKO())
+        break;
+    if (nebuAttack == "scare")
+      if (nebu.scare(fuka).isKO())
+        break;
+    if (nebuAttack == "suck")
+      if (nebu.suck(fuka).isKO())
+        break;
+    if (fukaAttack.empty() or nebuAttack.empty())
+      break;
+    cout << fuka.stats() << endl;
+    cout << nebu.stats() << endl;
+  }
 
-    if (fuka.isKO()) { 
-        cout << "Winner is : " << nebu.stats() << endl;
-    } else if (nebu.isKO()) { 
-        cout << "Winner is : " << fuka.stats() << endl;
-    } else {
-        cout << "No winner" << endl;
-    }
+  if (fuka.isKO()) {
+    cout << "Winner is : " << nebu.stats() << endl;
+  } else if (nebu.isKO()) {
+    cout << "Winner is : " << fuka.stats() << endl;
+  } else {
+    cout << "No winner" << endl;
+  }
 }
