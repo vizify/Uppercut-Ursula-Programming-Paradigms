@@ -67,13 +67,12 @@ public:
     // formula: hpLoss = floor(max(P * (A - D) / 100.0, 0.0) + 1)
 
     return (int)(std::max((double)power *
-                              (double)((double)this->attack - (double)other.defense) / 100.0,
+                              (double)((double)this->attack -
+                                       (double)other.defense) /
+                              100.0,
                           0.0) +
                  1);
   }
-
-  // friend class Fukano;
-  // friend class Nebulak;
 };
 
 class Fukano : public Pokemon {
@@ -89,6 +88,8 @@ public:
     other.changeHP(-getHPLoss(15, other));
     return *this;
   }
+
+  string stats() const { return "Fukano " + Pokemon::stats(); }
 };
 
 class Nebulak : public Pokemon {
@@ -106,6 +107,8 @@ public:
     this->changeHP(0.5 * hp + 1);
     return *this;
   }
+
+  string stats() const { return "Nebulak " + Pokemon::stats(); }
 };
 
 #include <fstream>
@@ -119,19 +122,15 @@ int main() {
   if (!inputFile.is_open())
     return 1;
   inputFile >> fuka >> nebu;
-
   cout << "Beginning of the fight :" << endl;
-  cout << "Fukano " << fuka.stats() << endl;
-
-  cout << "Nebulak " << nebu.stats() << endl;
+  cout << fuka.stats() << endl;
+  cout << nebu.stats() << endl;
 
   while (!inputFile.eof()) {
     string fukaAttack;
     string nebuAttack;
     cout << "----------------------------------------" << endl;
     inputFile >> fukaAttack >> nebuAttack;
-    cout << "Fukano uses " << fukaAttack << endl;
-    cout << "Nebulak uses " << nebuAttack << endl;
     if (fukaAttack == "howl")
       if (fuka.howl(nebu).isKO())
         break;
@@ -146,8 +145,8 @@ int main() {
         break;
     if (fukaAttack.empty() or nebuAttack.empty())
       break;
-    cout << "Fukano " << fuka.stats() << endl;
-    cout << "Nebulak " << nebu.stats() << endl;
+    cout << fuka.stats() << endl;
+    cout << nebu.stats() << endl;
   }
 
   if (fuka.isKO()) {
