@@ -148,6 +148,8 @@ int main() {
     cout << fuka.stats() << endl;
     cout << nebu.stats() << endl;
   }
+  cout << fuka.stats() << endl;
+  cout << nebu.stats() << endl;
 
   if (fuka.isKO()) {
     cout << "Winner is : " << nebu.stats() << endl;
