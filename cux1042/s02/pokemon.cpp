@@ -130,8 +130,8 @@ int main() {
         break;
     if (fukaAttack.empty() or nebuAttack.empty())
       break;
-    cout << fuka.stats() << endl;
-    cout << nebu.stats() << endl;
+    cout << "Fukano " << fuka.stats() << endl;
+    cout << "Nebulak " << nebu.stats() << endl;
   }
 
   if (fuka.isKO()) {
