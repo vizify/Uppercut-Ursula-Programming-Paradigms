@@ -68,7 +68,7 @@ class Fukano : public Pokemon {
   using Pokemon::Pokemon;
 
 public:
-  Pokemon &howl(Pokemon &other) {
+  Pokemon &howl(Pokemon &other) __attribute__((__unused__)) {
     this->changeStat("attack", 5);
     return *this;
   }
