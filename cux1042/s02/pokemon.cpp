@@ -107,9 +107,9 @@ int main() {
   if (!inputFile.is_open())
     return 1;
   inputFile >> fuka >> nebu;
-  cout << "Beginning of the fight :" << endl;
-  cout << fuka.stats() << endl;
-  cout << nebu.stats() << endl;
+  cout << "Fukano " << fuka.stats() << endl;
+
+  cout << "Nebulak " << nebu.stats() << endl;
 
   while (!inputFile.eof()) {
     string fukaAttack;
