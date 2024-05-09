@@ -35,11 +35,13 @@ public:
     }
 
     void changeHP(int n){
-        this->currentHP = min(max((currentHP +=n), 0), baseHP);
+        this->currentHP += n;
+        this->currentHP = min(max(currentHP, 0), baseHP);
     }
 
     void changeStats(const string& stat, int n) {
         if (stat == "attack"){
+            this->attack += n;
             this->attack = min(max((this->attack += n), 1), 100);
         } else if (stat == "defense"){
             this->defense = min(max((this->defense += n), 1), 100);
