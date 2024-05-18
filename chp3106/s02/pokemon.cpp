@@ -11,7 +11,6 @@ class Pokemon {
     int currentHP;
     int attack;
     int defense;
-
 public:
     Pokemon(int bhp, int att, int def) : baseHP(bhp), currentHP(bhp), attack(att), defense(def) {}
     Pokemon() : baseHP(0), currentHP(0), attack(0), defense(0){}
