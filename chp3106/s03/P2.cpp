@@ -3,7 +3,7 @@ using std::cout, std::endl;
 
 class Pokemon {
 public:
-    virtual void salute() const = 0;
+    virtual void salute() const = 0;    //add const so that salute can be override by Pikachu
 };
 
 class Pokeball {
@@ -16,7 +16,7 @@ public:
 };
 
 class Pikachu : public Pokemon {
-    void salute() const override {
+    void salute() const {
         cout << "Pikaaaa" << endl;
     }
 };

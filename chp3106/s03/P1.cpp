@@ -3,7 +3,7 @@ using std::cout, std::endl;
 
 class Pikachu {
 public:
-    virtual void salute() {
+    virtual void salute() {         //must be virtual to be overridable
         cout << "Pikaaaa" << endl;
     }
 };
@@ -15,7 +15,7 @@ public:
     }
 };
 
-void meeting(Pikachu& p1, Pikachu& p2) {
+void meeting(Pikachu& p1, Pikachu& p2) {    //pass by reference to avoid object slicing
     p1.salute(); p2.salute();
 }
 
