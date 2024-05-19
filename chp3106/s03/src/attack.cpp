@@ -35,7 +35,7 @@ bool Attack::resetFlag(){
 }
 bool Attack::getFlag(){
     return flag;
-};
+}
 
 Ember::Ember():Attack::Attack(20){}
 void Ember::specialEffect(Pokemon& caster, Pokemon& target, int dmg){
