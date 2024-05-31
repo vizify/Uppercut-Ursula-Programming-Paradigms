@@ -35,7 +35,7 @@ int main() {
         string name;
         cin >> name;
         throw Pokeball(name);
-    } catch (const Pokemon& p) {
+    } catch (Pokeball p) {
         cout << "Great ! Caught a new Pokemon : " ; p.print();
     }
 }
