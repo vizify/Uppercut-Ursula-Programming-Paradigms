@@ -1,4 +1,5 @@
 #pragma once
+
 #include <iostream>
 #include <vector>
 #include <string>
@@ -23,6 +24,6 @@ public:
     void capture(unique_ptr <Pokemon> u);
     void capture(unique_ptr <Pokemon> u, int index);
     void print() const;
-    void fight(Pokemon& other);
+    void fight(unique_ptr<Pokemon> u);
     unique_ptr<Pokemon> getPokemonOfType(const int level, Types type);
 };

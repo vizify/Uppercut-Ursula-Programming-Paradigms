@@ -20,25 +20,15 @@ bool Trainer::encounter(const string& name, int level){
         if(pokemons.size() < MAX_POKEBALL){
             capture(move(tempPoke));
         } else if (pokemons.size() == 5){
-            static int index = 0;
 
             pokemons[0]->rest();
-            pokemons[0]->fightWith(*tempPoke);
+            
+            fight(move(tempPoke));
 
-            if(tempPoke->isKO()){
+            if(!tempPoke->isKO()){
                 tempPoke.reset();
-            }else if(pokemons[0]->isKO()){
-                int dead = 0;
-                while(dead < MAX_POKEBALL && !tempPoke->isKO()){
-                    dead++;
-                    tempPoke->resetE();
-                    pokemons[dead]->fightWith(*tempPoke);
-                }
-
+                return true;
             }
-            capture(move(tempPoke), index);
-            index = (index + 1) % MAX_POKEBALL;
-           return true;
         }
     }
     return true;
@@ -78,7 +68,22 @@ void Trainer::destructor(const int &index){
     this->pokemons.erase(pokemons.begin() + index);
 }
 
-void Trainer::fight(Pokemon& other){
-    pokemons[0]->fightWith(other);
+void Trainer::fight(unique_ptr<Pokemon> u){
+    pokemons[0]->fightWith(*u);
+
+    if(u->isKO()){
+        u.reset();
+    }else if(pokemons[0]->isKO()){
+        int dead = 1;
+        pokemons.erase(pokemons.begin());
+        while(dead < MAX_POKEBALL && !u->isKO()){
+            u->resetE();
+            pokemons[0]->fightWith(*u);
+            if(pokemons[0] ->isKO()){
+                dead++;
+                pokemons.erase(pokemons.begin());
+            }
+        }
+    }
 }
 
