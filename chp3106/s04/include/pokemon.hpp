@@ -1,12 +1,13 @@
 #pragma once
 #include "stats.hpp"
 #include "attack.hpp"
+#include <iostream>
 #include <ostream>
 #include <istream>
 #include <vector>
 #include <string>
 
-using std::istream, std::vector, std::string;
+using std::istream, std::vector, std::string, std::cout, std::endl;
 
 class Attack;
 class Pokemon{
@@ -24,6 +25,7 @@ public:
     Stat hp;
     Stat atk;
     Stat def;
+    static int numPoke;
 
 public:
     /*Pokemon(const string& name, int level) : name(name), level(level), currentMove(0){
@@ -44,6 +46,11 @@ public:
     void readStrategy(istream& input);
 
     virtual void setup() = 0;
+
+    static void info();
+    
+    void resetE();
+    ~Pokemon();
 
 };
 

@@ -2,7 +2,11 @@
 #include "attack.hpp"
 #include <iostream>
 
-Pokemon::Pokemon(const string& name, int level): name(name), level(level), currentMove(0), asleep(false), hp(Stat(true)), atk(Stat(false)), def(Stat(false)) {} //corrected
+int Pokemon::numPoke = 0;
+
+Pokemon::Pokemon(const string& name, int level): name(name), level(level), currentMove(0), asleep(false), hp(Stat(true)), atk(Stat(false)), def(Stat(false)) {
+    numPoke++;
+    } //corrected
 string Pokemon::getName() const{
     return this->name;
 }
@@ -58,6 +62,9 @@ bool Pokemon::fightWith(Pokemon& other){
     while (!this->isKO() && !other.isKO() && roundCounter < 200) {
         this->attack(other);
         if (other.isKO() || this->isKO()) {
+            if(other.isKO()){
+                this->levelUp();
+            }
             break;
         }
         other.attack(*this);
@@ -72,6 +79,21 @@ void Pokemon::readStrategy(std::istream& input){
         input >> temp;
         this->strategy.push_back(temp);
     }
+}
+
+Pokemon::~Pokemon(){
+    numPoke--;
+}
+
+void Pokemon::info(){
+    cout << "Number of Pokemon in the area : " << numPoke << endl;
+}
+
+void Pokemon::resetE(){     //reset Encounter Pokemon
+    this->def.reset();
+    this->atk.reset();
+    this->asleep = false;
+    currentMove = 0;
 }
 
 std::ostream& operator <<(std::ostream& output,Pokemon& p){
