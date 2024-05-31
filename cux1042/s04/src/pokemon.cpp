@@ -148,3 +148,8 @@ void Tortank::setup()
 }
 
 int Pokemon::count = 0;
+
+void Pokemon::infos()
+{
+    std::cout << "Number of Pokemons in the area : " + std::to_string(Pokemon::count) + "\n";
+}

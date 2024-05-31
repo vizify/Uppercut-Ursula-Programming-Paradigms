@@ -1,5 +1,5 @@
 CXX       := /usr/bin/g++
-CXX_FLAGS := -std=c++17 -Wall -Wextra -Wpedantic -g -v
+CXX_FLAGS := -std=c++17 -Wall -Wextra -Wpedantic -g
 
 SRC     := src
 INCLUDE := include

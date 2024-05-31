@@ -35,6 +35,7 @@ public:
     void rest();
     void restart();
     void levelUp();
+    static void infos();
 
     bool attack(Pokemon& other);
     bool fightWith(Pokemon& other);

@@ -18,5 +18,5 @@ int main() {
     while (!inputFile.eof() && cont) {
         cont = sacha.encounter(inputFile); 
     }
-    // Pokemon::infos();
+    Pokemon::infos();
 }
