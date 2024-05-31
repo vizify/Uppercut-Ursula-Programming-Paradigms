@@ -153,3 +153,9 @@ void Pokemon::infos()
 {
     std::cout << "Number of Pokemons in the area : " + std::to_string(Pokemon::count) + "\n";
 }
+
+Pokemon::Pokemon(const Pokemon &other)
+{
+    (void)other;
+    std::cout << "Cloning Pokemon is forbidden in this world !!!" << std::endl;
+}

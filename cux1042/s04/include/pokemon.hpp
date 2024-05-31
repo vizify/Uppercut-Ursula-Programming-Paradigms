@@ -29,6 +29,7 @@ public:
 
 public:
     Pokemon(const string& name, int level);
+    Pokemon(const Pokemon& other);
     virtual ~Pokemon();
 
     bool isKO() const;
