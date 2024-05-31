@@ -11,7 +11,11 @@ void Attack::execute(Pokemon& caster, Pokemon& target){
     this->specialEffect(caster, target, dmg);
     flag = true; */
     int dmg = getDamage(caster, target);
-    target.hp.modify(-dmg);
+    if(!target.isProtected){
+        target.hp.modify(-dmg);
+    }else{
+        target.isProtected = false;
+    }
     specialEffect(caster, target, dmg);
 }
 
@@ -95,5 +99,26 @@ Growl::Growl():Attack::Attack(0){}
 void Growl::specialEffect(Pokemon& caster, Pokemon& target, int dmg){
     (void)caster;
     target.atk.modify(-1);
+    (void)dmg;
+}
+
+WaterCanon::WaterCanon():Attack::Attack(15){}
+void WaterCanon::specialEffect(Pokemon& caster, Pokemon& target, int dmg){
+    (void)caster;
+    target.def.modify(-1);
+    (void)dmg;
+}
+
+Carapace::Carapace():Attack::Attack(0){}
+void Carapace::specialEffect(Pokemon& caster, Pokemon& target, int dmg){
+    caster.def.modify(2);
+    (void)target;
+    (void)dmg;
+}
+
+Protect::Protect():Attack::Attack(0){}
+void Protect::specialEffect(Pokemon& caster, Pokemon& target, int dmg){
+    caster.isProtected = true;
+    (void)target;
     (void)dmg;
 }

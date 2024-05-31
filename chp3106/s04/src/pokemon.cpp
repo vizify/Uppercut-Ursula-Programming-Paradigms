@@ -4,7 +4,7 @@
 
 int Pokemon::numPoke = 0;
 
-Pokemon::Pokemon(const string& name, int level): name(name), level(level), currentMove(0), asleep(false), hp(Stat(true)), atk(Stat(false)), def(Stat(false)) {
+Pokemon::Pokemon(const string& name, int level): name(name), level(level), currentMove(0), asleep(false), isProtected(false), hp(Stat(true)), atk(Stat(false)), def(Stat(false)) {
     numPoke++;
     } //corrected
 string Pokemon::getName() const{
@@ -132,4 +132,16 @@ void Florizarre::setup(){
     this->moves.push_back(new Drain());
     this->moves.push_back(new SleepPowder());
     this->moves.push_back(new Growl());
+}
+
+Tortank::Tortank(int lvl):Pokemon::Pokemon("Tortank", lvl){}
+
+void Tortank::setup(){
+    this->hp.setBase(45);
+    this->atk.setBase(40);
+    this->def.setBase(35);
+
+    this->moves.push_back(new WaterCanon());
+    this->moves.push_back(new Carapace());
+    this->moves.push_back(new Protect());
 }

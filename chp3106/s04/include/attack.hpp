@@ -78,3 +78,21 @@ public:
     Growl();
     void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override;
 };
+
+class WaterCanon:public Attack{
+public:
+    WaterCanon();
+    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override;
+};
+
+class Carapace:public Attack{
+public:
+    Carapace();
+    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override;
+};
+
+class Protect:public Attack{
+public:
+    Protect(); 
+    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override;
+};

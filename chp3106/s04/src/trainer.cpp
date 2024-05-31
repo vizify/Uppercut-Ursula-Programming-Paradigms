@@ -7,7 +7,7 @@ unordered_map<string, Types> nameToType{        //able to call classes with the 
     {"Ronflex", Types::Ronflex},
     {"Dracofeu", Types::Dracofeu},
     {"Florizarre", Types::Florizarre},
-    //{"Tortank", Types::Tortank}
+    {"Tortank", Types::Tortank}
 };
 
 bool Trainer::encounter(const string& name, int level){
@@ -44,7 +44,8 @@ unique_ptr <Pokemon> Trainer::getPokemonOfType(const int level, Types type){
             return make_unique<Dracofeu>(level);
         case Types::Florizarre:
             return make_unique<Florizarre>(level);
-        //case Types::Tortank:        
+        case Types::Tortank:
+            return make_unique<Tortank>(level);        
     }
 }
 
@@ -52,11 +53,6 @@ void Trainer::capture(unique_ptr <Pokemon> u){
     pokemons.push_back(move(u));
 
 }
-
-void Trainer::capture(unique_ptr <Pokemon> u, int index){
-    pokemons.at(index) = move(u);
-}
-
 void Trainer::print() const { 
     for (const auto& pokemon : pokemons) {
         cout << pokemon->numPoke << endl;

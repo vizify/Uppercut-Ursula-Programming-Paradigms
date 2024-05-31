@@ -22,6 +22,7 @@ private:
     int currentMove;
 public:
     bool asleep;
+    bool isProtected;
     Stat hp;
     Stat atk;
     Stat def;
@@ -71,5 +72,11 @@ public:
 class Florizarre:public Pokemon{
 public:
     Florizarre(int lvl);
+    void setup() override;
+};
+
+class Tortank:public Pokemon{
+public:
+    Tortank(int lvl);
     void setup() override;
 };
