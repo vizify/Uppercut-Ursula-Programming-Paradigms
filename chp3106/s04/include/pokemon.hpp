@@ -1,16 +1,14 @@
 #pragma once
-#include "stats.hpp"
-#include "attack.hpp"
 #include <iostream>
-#include <ostream>
-#include <istream>
 #include <vector>
 #include <string>
+#include "stats.hpp"
+#include "attack.hpp"
 
-using std::istream, std::vector, std::string, std::cout, std::endl;
+using std::string, std::vector, std::istream;
 
 class Attack;
-class Pokemon{
+class Pokemon {
     string name;
     int level;
 
@@ -20,63 +18,57 @@ protected:
     vector<int> strategy;
 private:
     int currentMove;
+
 public:
     bool asleep;
-    bool isProtected;
+    bool stunned;
     Stat hp;
     Stat atk;
     Stat def;
-    static int numPoke;
+    
 
 public:
-    /*Pokemon(const string& name, int level) : name(name), level(level), currentMove(0){
-        this->name = name;
-        this->level = level;
-    };*/
-    Pokemon(const string&name, int level);
-    string getName() const; 
-    int getLvl() const;
+    Pokemon(const string& name, int level);
+    Pokemon(const Pokemon& other);
+    virtual ~Pokemon();
 
     bool isKO() const;
     void rest();
+    void restart();
     void levelUp();
+    static void infos();
 
     bool attack(Pokemon& other);
     bool fightWith(Pokemon& other);
 
     void readStrategy(istream& input);
-
     virtual void setup() = 0;
 
-    static void info();
-    
-    void resetE();
-    ~Pokemon();
-
+    friend std::ostream& operator<<(std::ostream& os, const Pokemon& p);
+    static int count;
 };
 
-std::ostream& operator <<(std::ostream& output, Pokemon& p);
 
-class Ronflex:public Pokemon{
+class Ronflex: public Pokemon {
 public:
-    Ronflex(int lvl);
-    void setup() override;
+    Ronflex(int level);
+    void setup();  // 60, 45, 30 - Headbutt, Sleep, Snore
 };
 
-class Dracofeu:public Pokemon{
+class Dracofeu: public Pokemon {
 public:
-    Dracofeu(int lvl);
-    void setup() override;
+    Dracofeu(int level);
+    void setup();  // 50, 55, 35 - Ember, Reinforce, Roar
 };
 
-class Florizarre:public Pokemon{
+class Florizarre: public Pokemon {
 public:
-    Florizarre(int lvl);
-    void setup() override;
+    Florizarre(int level);
+    void setup();  // 45, 45, 35 - Drain, SleepPowder, Growl
 };
 
-class Tortank:public Pokemon{
+class Tortank : public Pokemon {
 public:
-    Tortank(int lvl);
+    Tortank(int level);
     void setup() override;
 };

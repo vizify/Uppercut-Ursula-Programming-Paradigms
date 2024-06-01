@@ -9,9 +9,6 @@ all: clean main.exe
 main.exe: main.cpp $(SRC)/*.cpp
 	$(CXX) $(CXX_FLAGS) -I$(INCLUDE) $^ -o $@
 
-test.exe: test.cpp $(SRC)/*.cpp
-	$(CXX) $(CXX_FLAGS) -I$(INCLUDE) $^ -o $@
-
 run: all
 	./main.exe
 

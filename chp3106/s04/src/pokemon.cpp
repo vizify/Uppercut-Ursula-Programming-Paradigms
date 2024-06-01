@@ -1,55 +1,52 @@
 #include "pokemon.hpp"
-#include "attack.hpp"
-#include <iostream>
 
-int Pokemon::numPoke = 0;
+using std::ostream;
 
-Pokemon::Pokemon(const string& name, int level): name(name), level(level), currentMove(0), asleep(false), isProtected(false), hp(Stat(true)), atk(Stat(false)), def(Stat(false)) {
-    numPoke++;
-    } //corrected
-string Pokemon::getName() const{
-    return this->name;
-}
-int Pokemon::getLvl() const{
-    return this->level;
+
+Pokemon::Pokemon(const string& name, int level): name(name), level(level), currentMove(0), asleep(false), hp(Stat(true)), atk(Stat(false)), def(Stat(false)) {
+    Pokemon::count++;
 }
 
-bool Pokemon::isKO()const{
-    return this->hp.current <= 0;
+Pokemon::~Pokemon() {
+    Pokemon::count--;
 }
-void Pokemon::rest(){
-    this->hp.reset();
-    this->def.reset();
-    this->atk.reset();
-    this->asleep = false;
+
+bool Pokemon::isKO() const {
+    return hp.current <= 0;
+}
+
+void Pokemon::rest() {
+    hp.reset();
+    atk.reset();
+    def.reset();
+    asleep = false;
     currentMove = 0;
 }
 
-void Pokemon::levelUp(){
-    ++this->level;
-    ++this->hp;
-    ++this->atk;
-    ++this->def;
+void Pokemon::restart() {
+    atk.reset();
+    def.reset();
+    asleep = false;
+    stunned = false;
+    currentMove = 0;
 }
 
-bool Pokemon::attack(Pokemon& other){
-    if(this->isKO()  ||other.isKO()){
+void Pokemon::levelUp() {
+    ++level;
+    ++hp;
+    ++atk;
+    ++def;
+}
+
+bool::Pokemon::attack(Pokemon& other) {
+    if (this->isKO() || other.isKO()) {
         return false;
     }
-
-    if(this->asleep){
+    if (this->asleep) {
         this->asleep = false;
         return false;
     }
 
-    //Attack thisAttack;    
-    /*if(thisAttack.getFlag()){
-        currentMove++;
-        thisAttack.resetFlag();
-        return true;
-    }else{
-        return false;
-    }*/
     int currentMoveIndex = this->strategy[currentMove];
     this->moves[currentMoveIndex]->execute(*this, other);
 
@@ -57,52 +54,48 @@ bool Pokemon::attack(Pokemon& other){
     return true;
 }
 
-bool Pokemon::fightWith(Pokemon& other){
+
+bool Pokemon::fightWith(Pokemon& other) {
+
     int roundCounter = 0;
     while (!this->isKO() && !other.isKO() && roundCounter < 200) {
+        // std::cout << "    Round " << roundCounter + 1 << "\n     -- ";
+        // std::cout << this->name << ".";
         this->attack(other);
+        // std::cout << " => " << other << ", " << *this << "\n";
         if (other.isKO() || this->isKO()) {
-            if(other.isKO()){
-                this->levelUp();
-            }
+            // std::cout << "    End of the fight\n";
             break;
         }
+        // std::cout << "     -- " << other.name << ".";
         other.attack(*this);
+        // std::cout << " => " << *this << ", " << other << "\n";
         roundCounter++;
     }
     return !this->isKO();
 }
 
-void Pokemon::readStrategy(std::istream& input){
-    int temp;
-    for(int i = 0; i < 3; i++){
-        input >> temp;
-        this->strategy.push_back(temp);
+void Pokemon::readStrategy(istream& input) {
+    int moveIndex;
+    for (int i = 0; i < 3; i++) {
+        input >> moveIndex;
+        this->strategy.push_back(moveIndex);
     }
 }
 
-Pokemon::~Pokemon(){
-    numPoke--;
+
+// overload output operator:
+ostream& operator<<(ostream& os, const Pokemon& p) {
+    os << p.name << " (hp: " << p.hp.toString() << ", atk: " << p.atk.toString() << ", def: " << p.def.toString() << ", lvl: " << p.level << ")";
+    return os;
 }
 
-void Pokemon::info(){
-    cout << "Number of Pokemon in the area : " << numPoke << endl;
+
+Ronflex::Ronflex(int level): Pokemon("Ronflex", level) {
+    this->setup();
 }
 
-void Pokemon::resetE(){     //reset Encounter Pokemon
-    this->def.reset();
-    this->atk.reset();
-    this->asleep = false;
-    currentMove = 0;
-}
-
-std::ostream& operator <<(std::ostream& output,Pokemon& p){
-    output << p.getName() << " (hp: " << p.hp.toString() << ", atk: " << p.atk.toString() << ", def: " << p.def.toString() << ", lvl: " << p.getLvl() << ")";
-    return output;
-}
-
-Ronflex::Ronflex(int lvl):Pokemon::Pokemon("Ronflex", lvl){}
-void Ronflex::setup(){
+void Ronflex::setup() {
     this->hp.setBase(60);
     this->atk.setBase(45);
     this->def.setBase(30);
@@ -112,8 +105,11 @@ void Ronflex::setup(){
     this->moves.push_back(new Snore());
 }
 
-Dracofeu::Dracofeu(int lvl):Pokemon::Pokemon("Dracofeu", lvl){}
-void Dracofeu::setup(){
+Dracofeu::Dracofeu(int level): Pokemon("Dracofeu", level) {
+    this->setup();
+}
+
+void Dracofeu::setup() {
     this->hp.setBase(50);
     this->atk.setBase(55);
     this->def.setBase(35);
@@ -123,8 +119,11 @@ void Dracofeu::setup(){
     this->moves.push_back(new Roar());
 }
 
-Florizarre::Florizarre(int lvl):Pokemon::Pokemon("Florizarre", lvl){}
-void Florizarre::setup(){
+Florizarre::Florizarre(int level): Pokemon("Florizarre", level) {
+    this->setup();
+}
+
+void Florizarre::setup() {
     this->hp.setBase(45);
     this->atk.setBase(45);
     this->def.setBase(35);
@@ -134,14 +133,29 @@ void Florizarre::setup(){
     this->moves.push_back(new Growl());
 }
 
-Tortank::Tortank(int lvl):Pokemon::Pokemon("Tortank", lvl){}
+Tortank::Tortank(int level) : Pokemon("Tortank", level) {}
 
-void Tortank::setup(){
-    this->hp.setBase(45);
-    this->atk.setBase(40);
-    this->def.setBase(35);
+void Tortank::setup()
+{
+    hp.setBase(45);
+    atk.setBase(40);
+    def.setBase(35);
 
-    this->moves.push_back(new WaterCanon());
-    this->moves.push_back(new Carapace());
-    this->moves.push_back(new Protect());
+    moves.resize(3);
+    moves[0] = new WaterCanon();
+    moves[1] = new Carapace();
+    moves[2] = new Protect();
+}
+
+int Pokemon::count = 0;
+
+void Pokemon::infos()
+{
+    std::cout << "Number of Pokemons in the area : " + std::to_string(Pokemon::count) + "\n";
+}
+
+Pokemon::Pokemon(const Pokemon &other)
+{
+    (void)other;
+    std::cout << "Cloning Pokemon is forbidden in this world !!!" << std::endl;
 }

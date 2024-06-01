@@ -1,98 +1,91 @@
 #pragma once
 #include "pokemon.hpp"
-#include <algorithm>
-
-using std::max;
-
 class Pokemon;
-class Attack{
+
+class Attack {
     int power;
-    bool flag;
 public:
-    void setPower(int power){
-        this->power = power;
-    }
-    Attack(int power):power(power){
-        this->power = power;
-    };
-    Attack():power(0), flag(false){};
-
+    Attack();
+    Attack(int power);
     int getDamage(const Pokemon& caster, const Pokemon& target);
-
     void execute(Pokemon& caster, Pokemon& target);
     virtual void specialEffect(Pokemon& caster, Pokemon& target, int dmg);
-    bool resetFlag();
-    bool getFlag();
 };
 
-class Ember:public Attack{
+
+class Ember: public Attack {
+    using Attack::Attack;
 public:
-    Ember();
+    Ember(); // power = 20
+    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override; // does nothing
+};
+
+class Drain: public Attack {
+    using Attack::Attack;
+public:
+    Drain(); // power = 15
+    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override; // add 05*dmg+1 to caster's hp
+};
+
+class Headbutt: public Attack {
+    using Attack::Attack;
+public:
+    Headbutt(); // power = 25
+    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override; // remove 4 HP to the caster, whatever the damage
+};
+
+class Sleep: public Attack {
+    using Attack::Attack;
+public:
+    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override; // give back 14 HP to the caster, but put him in sleep
+};
+
+class Snore: public Attack {
+    using Attack::Attack;
+public:
+    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override; // reduce the DEF of the target by 1
+};
+
+class Reinforce: public Attack {
+    using Attack::Attack;
+public:
+    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override; // increase the DEF of the caster by 1
+};
+
+class Roar: public Attack {
+    using Attack::Attack;
+public:
+    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override; // increase the ATK of the caster by 1
+};
+
+class SleepPowder: public Attack {
+    using Attack::Attack;
+public:
+    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override; // put the target in sleep
+};
+
+class Growl: public Attack {
+    using Attack::Attack;
+public:
+    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override; // reduce the ATK of the target by 1
+};
+
+class Protect : public Attack {
+    using Attack::Attack;
+public:
     void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override;
 };
 
-class Drain:public Attack{
-public:
-    Drain();
-    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override;
-};
 
-class Headbutt:public Attack{
-public:
-    Headbutt();
-    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override;
-};
-
-class Sleep:public Attack{
-public:
-    Sleep();
-    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override;
-};
-
-class Snore:public Attack{
-public:
-    Snore();
-    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override;
-};
-
-class Reinforce:public Attack{
-public:
-    Reinforce();
-    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override;
-};
-
-class Roar:public Attack{
-public:
-    Roar();
-    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override;
-};
-
-class SleepPowder:public Attack{
-public:
-    SleepPowder();
-    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override;
-};
-
-class Growl:public Attack{
-public:
-    Growl();
-    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override;
-};
-
-class WaterCanon:public Attack{
+class WaterCanon : public Attack {
+    using Attack::Attack;
 public:
     WaterCanon();
     void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override;
 };
 
-class Carapace:public Attack{
+class Carapace : public Attack {
+    using Attack::Attack;
 public:
-    Carapace();
-    void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override;
-};
-
-class Protect:public Attack{
-public:
-    Protect(); 
     void specialEffect(Pokemon& caster, Pokemon& target, int dmg) override;
 };

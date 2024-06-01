@@ -1,39 +1,49 @@
 #pragma once
-#include <algorithm>
+
 #include <string>
 
-using std::min, std::max, std::string, std::to_string;
 class Stat {
     int base;
-    int _current;
+    int current_;
     bool limitToBase;
 public:
-    const int& current;
-    Stat() : limitToBase(false), current(_current) {}
-    Stat(bool limitToBase) : limitToBase(limitToBase), current (_current) {}
-    void setBase(int value){
-        this->base = this->_current = value;
-        this->base = min(max(this->base, 0), 100);
-    };
-    void operator ++(){
-        this->base += 2;
-        this->base = min(max(this->base, 0), 100);
-    }
-    void reset(){
-        this->_current = this->base;
+    const int& current; // read-only reference to current_
+    Stat(): limitToBase(false), current(current_) {}
+    Stat(bool limitToBase): limitToBase(limitToBase), current(current_) {}
+
+    void setBase(int value) {
+        this->base = value;
+        this->current_ = value;
     }
 
-    void modify(int delta){
-        this->_current += delta;
-        if (limitToBase){
-            this->_current = min(max(this->current, 0), this->base);
-        }else{
-            this->_current = min(max(this->_current, 0), 100);
+    void operator++() {
+        base += 2;
+    }
+
+    void reset() {
+        current_ = base;
+    }
+
+    void modify(int delta) {
+        current_ += delta;
+
+        if (current_ < 0) {
+            current_ = 0;
+        }
+        if (current_ > 100) {
+            current_ = 100;
+        }
+
+
+        if (limitToBase == true) {
+            if (current_ > base) {
+                current_ = base;
+            }
         }
     }
 
-    string toString() const{
-        return to_string (this->_current) + "/" + to_string(this->base);
+    std::string toString() const {
+        return std::to_string(current_) + "/" + std::to_string(base);
     }
 };
 

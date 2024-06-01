@@ -1,85 +1,66 @@
-#include <iostream>
-
-using std::cout;
 #include "trainer.hpp"
+#include <string>
+#include <iostream>
+#include <fstream>
+using std::cout, std::endl, std::ifstream;
 
-unordered_map<string, Types> nameToType{        //able to call classes with the same name as the string
-    {"Ronflex", Types::Ronflex},
-    {"Dracofeu", Types::Dracofeu},
-    {"Florizarre", Types::Florizarre},
-    {"Tortank", Types::Tortank}
-};
+Trainer::Trainer() {
+    for (int i = 0; i < MAX_POKEBALL; ++i) {
+        this->pokemons[i] = nullptr;
+    }
+}
 
-bool Trainer::encounter(const string& name, int level){
-    if(name != "Ronflex" && name != "Dracofeu" && name != "Florizarre"){
-        cout << "Invalid Pokemon " << name << "!" << endl;
+bool Trainer::encounter(ifstream& world) {
+    Pokemon* p = nullptr;
+    string name; world >> name;
+    int level; world >> level;
+    if (name == "Ronflex") {
+        p = new Ronflex(level);
+    } else if (name == "Dracofeu") {
+        p = new Dracofeu(level);
+    } else if (name == "Florizarre") {
+        p = new Florizarre(level);
+    } else if (name == "Tortank") {
+        p = new Tortank(level);
+    } else {
         return false;
-    }else{
-        Types type = nameToType[name];
-        unique_ptr<Pokemon> tempPoke = getPokemonOfType(level, type);
-        if(pokemons.size() < MAX_POKEBALL){
-            capture(move(tempPoke));
-        } else if (pokemons.size() == 5){
+    }
 
-            pokemons[0]->rest();
-            
-            fight(move(tempPoke));
+    p->readStrategy(world);
+    p->setup();
 
-            if(!tempPoke->isKO()){
-                tempPoke.reset();
-                return true;
+    int i = 0;
+    while (i < MAX_POKEBALL) {
+        if (pokemons[i] == nullptr) {
+            cout << " -- captured : " << *p << endl;
+            pokemons[i] = p;
+            break;
+        }
+        i++;
+    }
+
+    if (i == MAX_POKEBALL) {
+        int n = 0;
+        while (n < MAX_POKEBALL && pokemons[n] != nullptr) {
+            pokemons[n]->rest();
+            bool mainWins = pokemons[n]->fightWith(*p);
+            if (mainWins) {
+                cout << " -- " << *pokemons[n] << " won against " << *p << endl;
+                pokemons[n]->levelUp();
+                delete p; p = nullptr;
+                break;
+            } else {
+                cout << " -- " << *pokemons[n] << " lost against " << *p << endl;
+                delete pokemons[n];
+                for (int c = n; c < MAX_POKEBALL - 1; c++) {
+                    pokemons[c] = pokemons[c + 1];
+                    if (pokemons[c + 1] == nullptr) break; // optional
+                }
+                pokemons[MAX_POKEBALL - 1] = nullptr;
+                p->restart();
             }
         }
     }
+
     return true;
-};
-
-unique_ptr <Pokemon> Trainer::getPokemonOfType(const int level, Types type){
-    switch(type){
-        default:
-            return nullptr;
-        case Types::Ronflex:
-            return make_unique<Ronflex>(level);
-        case Types::Dracofeu:
-            return make_unique<Dracofeu>(level);
-        case Types::Florizarre:
-            return make_unique<Florizarre>(level);
-        case Types::Tortank:
-            return make_unique<Tortank>(level);        
-    }
 }
-
-void Trainer::capture(unique_ptr <Pokemon> u){
-    pokemons.push_back(move(u));
-
-}
-void Trainer::print() const { 
-    for (const auto& pokemon : pokemons) {
-        cout << pokemon->numPoke << endl;
-    }
-    cout << "size:" << pokemons.size() << endl;
-}
-
-void Trainer::destructor(const int &index){
-    this->pokemons.erase(pokemons.begin() + index);
-}
-
-void Trainer::fight(unique_ptr<Pokemon> u){
-    pokemons[0]->fightWith(*u);
-
-    if(u->isKO()){
-        u.reset();
-    }else if(pokemons[0]->isKO()){
-        int dead = 1;
-        pokemons.erase(pokemons.begin());
-        while(dead < MAX_POKEBALL && !u->isKO()){
-            u->resetE();
-            pokemons[0]->fightWith(*u);
-            if(pokemons[0] ->isKO()){
-                dead++;
-                pokemons.erase(pokemons.begin());
-            }
-        }
-    }
-}
-

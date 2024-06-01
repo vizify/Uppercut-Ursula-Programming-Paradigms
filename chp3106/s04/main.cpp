@@ -1,29 +1,22 @@
 #include <iostream>
 #include <fstream>
-using std::cout, std::endl, std::ifstream, std::cin;
+using std::cout, std::endl, std::ifstream;
 
 #include "trainer.hpp"
 
 int main() {
-    Trainer trainer;
-    /*int index = 0;
-    cin >> index;
-    for(auto i = 0; i < index; i++){
-        string name;
-        int level;
-        cin >> name >> level;
-        trainer.encounter(name, level);
+    Trainer sacha;
+
+    ifstream inputFile("world.txt");
+    if (!inputFile.is_open()) {
+        cout << "ERROR : no world.txt file found, exiting ..." << endl;
+        return 1;
     }
-    */
 
-    trainer.encounter("Pikachu", 7);
-    /*Pokemon::info();
-    trainer.print();
-    trainer.destructor(0);
-    Pokemon::info();
-    trainer.print();
-    trainer.print(); */
-
-    
-    return 0;
+    cout << "Wandering in the high grass ..." << endl;
+    bool cont = true;
+    while (!inputFile.eof() && cont) {
+        cont = sacha.encounter(inputFile); 
+    }
+    Pokemon::infos();
 }
