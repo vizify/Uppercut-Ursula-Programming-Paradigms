@@ -1,7 +1,9 @@
 #include "pokemon.hpp"
 #define WARN(x) std::cout << "WARNING : " << x << std::endl;
+#include <array>
 
 using std::ostream;
+
 
 std::array<int, 3> default_strategy{0, 1, 2};
 
