@@ -28,8 +28,8 @@ public:
     
 
 public:
-    Pokemon(const string& name, int level);
     Pokemon(const Pokemon& other);
+    Pokemon(const string& name, int level);
     virtual ~Pokemon();
 
     bool isKO() const;
@@ -56,6 +56,8 @@ public:
 };
 
 class Dracofeu: public Pokemon {
+private:
+    Dracofeu(const Dracofeu& other);
 public:
     Dracofeu(int level);
     void setup();  // 50, 55, 35 - Ember, Reinforce, Roar
