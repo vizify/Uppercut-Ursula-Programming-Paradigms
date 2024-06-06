@@ -78,7 +78,7 @@ void Pokemon::readStrategy(std::vector<std::string> tokens, std::string name) {
     int moveIndex;
     size_t i = 0;
 
-    if (tokens.size() < 3) {
+    if (tokens.size() < 3 && tokens.size() > 0){
         // tokens to string:
         std::string str;
         for (const auto& token : tokens) {
@@ -90,6 +90,10 @@ void Pokemon::readStrategy(std::vector<std::string> tokens, std::string name) {
 
     for (; i < 3; i++) {
         try {
+            if (i >= tokens.size()) {
+                this->strategy.push_back(default_strategy[i]);
+                continue;
+            }
             moveIndex = std::stoi(tokens[i]);
         } 
         catch (const std::exception& e) {

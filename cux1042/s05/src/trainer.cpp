@@ -33,7 +33,7 @@ bool Trainer::encounter(ifstream& world) {
         return false;
     }
     
-    std::vector<std::string> strats;
+    std::vector<std::string> strats = {};
     int level = 1;
     if (tokens.size() == 1) {
         WARN("no level nor strategy given for " + tokens[0] + " in input file, using level=1 and 0 1 2 as default strategy")
