@@ -95,6 +95,9 @@ void Pokemon::readStrategy(std::vector<std::string> tokens, std::string name) {
                 continue;
             }
             moveIndex = std::stoi(tokens[i]);
+            if (moveIndex < 0 || moveIndex > 2) {
+                throw std::invalid_argument("lol");
+            }
         } 
         catch (const std::exception& e) {
             throw std::invalid_argument("wrong strategy input for " + name + " (" + tokens[i] + ")");
