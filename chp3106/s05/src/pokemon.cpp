@@ -3,7 +3,7 @@
 using std::ostream;
 
 
-Pokemon::Pokemon(const string& name, int level): name(name), level(level), currentMove(0), asleep(false), flag(false), hp(Stat(true)), atk(Stat(false)), def(Stat(false)){
+Pokemon::Pokemon(const string& name, int level): name(name), level(level), currentMove(0), asleep(false), defaultFlag(false), incompStrat(false), hp(Stat(true)), atk(Stat(false)), def(Stat(false)){
     Pokemon::count++;
 }
 
@@ -78,16 +78,29 @@ bool Pokemon::fightWith(Pokemon& other) {
 void Pokemon::readStrategy(istream& input) {
     int moveIndex;
     for (int i = 0; i < 3; i++) {
-        if(!(input >> moveIndex) && i == 0){
-            input.clear();
-            for(int j = 0; j < 3; j++){
-                this->strategy.push_back(j);
-                //cout << strategy[j] << endl;
+        if(!(input >> moveIndex)){
+            if(i == 0){
+
+                input.clear();
+                for(int j = 0; j < 3; j++){
+                    this->strategy.push_back(j);
+                    //cout << strategy[j] << endl;
+                }
+                if(this->defaultFlag){
+                    throw string("WARNING : no level nor strategy given for ") + this->name + " in input file, using level=1 and 0 1 2 as default strategy";
+                }
+                throw string("WARNING : no strategy given for ") + this->name + " in input file, using 0 1 2 as default strategy";
+            }else if(this->strategy.size() != 3){
+                this->incompStrat = true;
+                string strat;
+                for(int j = 0; j < int (this->strategy.size()); j++){
+                    strat += to_string(this->strategy[j]);
+                    if (j != (int (this->strategy.size()) - 1)){
+                        strat += " ";
+                    }
+                }
+                throw strat;
             }
-            if(this->flag){
-                throw string("WARNING : no level nor strategy given for ") + this->name + " in input file, using level=1 and 0 1 2 as default strategy";
-            }
-            throw string("WARNING : no strategy given for ") + this->name + " in input file, using 0 1 2 as default strategy";
         }
         else{
             this->strategy.push_back(moveIndex);

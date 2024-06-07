@@ -19,6 +19,8 @@ bool Trainer::encounter(ifstream& world) {
         world.clear();
         level = 1;
         tempFlag = true;
+    } else if(level < 0){
+        throw string("ERROR : negative level for ") + name + ", exiting ...";
     }
     if (name == "Ronflex") {
         p = new Ronflex(level);
@@ -29,16 +31,18 @@ bool Trainer::encounter(ifstream& world) {
     } else if (name == "Tortank") {
         p = new Tortank(level);
     } else {
-        throw name;
-        return false;
+        throw string("ERROR : encountered unknown Pokemon (") + name + "), exiting ...";
     }
     if(tempFlag){
-        p->flag = true;
+        p->defaultFlag = true;
     }
     
     try{
         p->readStrategy(world);
     } catch (const string& readStrat){
+        if(p->incompStrat){
+            throw string("ERROR : incomplete strategy for ") + name + "(" + readStrat + "), exiting ...";
+        }
         cout << readStrat << endl;
     }
     p->setup();

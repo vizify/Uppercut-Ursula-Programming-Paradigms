@@ -23,7 +23,9 @@ private:
 public:
     bool asleep;
     bool stunned;
-    bool flag;
+
+    bool defaultFlag;
+    bool incompStrat;
     Stat hp;
     Stat atk;
     Stat def;
