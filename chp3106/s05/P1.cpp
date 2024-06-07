@@ -23,8 +23,8 @@ public:
     Disappointment() : g(0) {};
     Disappointment(int x) : g(x){};
     void print() const{
-        if(g > 4) cout << "Grade " << g << " : why did you study only two weeks before the exam ?" << endl;
-        else if (g < 1) cout << "naaah, that's bs ..." << endl;
+        if(this->g > 4) cout << "Grade " << g << " : why did you study only two weeks before the exam ?" << endl;
+        else if (this->g < 1) cout << "naaah, that's bs ..." << endl;
         }
 };
 
