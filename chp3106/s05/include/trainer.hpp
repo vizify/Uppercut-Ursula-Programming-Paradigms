@@ -4,7 +4,6 @@
 #include <pokemon.hpp>
 #include <array>
 #include "macros.h"
-#include <sstream>
 
 
 class Pokemon;

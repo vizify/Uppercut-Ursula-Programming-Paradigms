@@ -1,14 +1,19 @@
 #include "pokemon.hpp"
+#define WARN(x) std::cout << "WARNING : " << x << std::endl;
+#include <array>
 
 using std::ostream;
 
 
-Pokemon::Pokemon(const string& name, int level): name(name), level(level), currentMove(0), asleep(false), defaultFlag(false), incompStrat(false), hp(Stat(true)), atk(Stat(false)), def(Stat(false)){
-    Pokemon::count++;
+std::array<int, 3> default_strategy{0, 1, 2};
+
+
+Pokemon::Pokemon(const string& name, int level): name(name), level(level), currentMove(0), asleep(false), hp(Stat(true)), atk(Stat(false)), def(Stat(false)) {
+    Pokemon::number++;
 }
 
 Pokemon::~Pokemon() {
-    Pokemon::count--;
+    Pokemon::number--;
 }
 
 bool Pokemon::isKO() const {
@@ -59,79 +64,56 @@ bool Pokemon::fightWith(Pokemon& other) {
 
     int roundCounter = 0;
     while (!this->isKO() && !other.isKO() && roundCounter < 200) {
-        // std::cout << "    Round " << roundCounter + 1 << "\n     -- ";
-        // std::cout << this->name << ".";
         this->attack(other);
-        // std::cout << " => " << other << ", " << *this << "\n";
         if (other.isKO() || this->isKO()) {
-            // std::cout << "    End of the fight\n";
             break;
         }
-        // std::cout << "     -- " << other.name << ".";
         other.attack(*this);
-        // std::cout << " => " << *this << ", " << other << "\n";
         roundCounter++;
     }
     return !this->isKO();
 }
 
-void Pokemon::readStrategy(istream& input) {
+void Pokemon::readStrategy(std::vector<std::string> tokens, std::string name) {
     int moveIndex;
-    for (int i = 0; i < 3; i++) {
-        if(!(input >> moveIndex)){
-            if(i == 0){
+    size_t i = 0;
 
-                input.clear();
-                for(int j = 0; j < 3; j++){
-                    this->strategy.push_back(j);
-                    //cout << strategy[j] << endl;
-                }
-                if(this->defaultFlag){
-                    throw string("WARNING : no level nor strategy given for ") + this->name + " in input file, using level=1 and 0 1 2 as default strategy";
-                }
-                throw string("WARNING : no strategy given for ") + this->name + " in input file, using 0 1 2 as default strategy";
-            }else if(this->strategy.size() != 3){
-                this->incompStrat = true;
-                string strat;
-                for(int j = 0; j < int (this->strategy.size()); j++){
-                    strat += to_string(this->strategy[j]);
-                    if (j != (int (this->strategy.size()) - 1)){
-                        strat += " ";
-                    }
-                }
-                throw strat;
+    if (tokens.size() < 3 && tokens.size() > 0){
+        // tokens to string:
+        std::string str;
+        for (const auto& token : tokens) {
+            str += token + " ";
+        }
+        str.pop_back();
+        throw std::invalid_argument("incomplete strategy for " + name + " (" + str + ")");
+    }
+
+    for (; i < 3; i++) {
+        try {
+            if (i >= tokens.size()) {
+                this->strategy.push_back(default_strategy[i]);
+                continue;
+            }
+            moveIndex = std::stoi(tokens[i]);
+            if (moveIndex < 0 || moveIndex > 2) {
+                throw std::invalid_argument("lol");
+            }
+        } 
+        catch (const std::exception& e) {
+            throw std::invalid_argument("wrong strategy input for " + name + " (" + tokens[i] + ")");
+        }
+        this->strategy.push_back(moveIndex);
+    }
+    if (tokens.size() > 3) {
+        // WARN("ignoring additional strategy inputs for " + name + " (");
+        std::cout << "WARNING : ignoring additional strategy inputs for " << name << " (";
+        for (size_t j = 3; j < tokens.size(); j++) {
+            std::cout << tokens[j];
+            if (j < tokens.size() - 1) {
+                std::cout << " ";
             }
         }
-        else{
-            this->strategy.push_back(moveIndex);
-
-            if(i == 2 && input.peek() != '\n' && input>>moveIndex){
-                vector<int> temp;
-                temp.push_back(moveIndex);
-                //cout << "extra strat : " << temp[0] << endl;
-                int j = 0;
-                while(input>>moveIndex){
-                    temp.push_back(moveIndex);
-                    //cout << "next input: " << input.peek() << endl;
-                    j++;
-                    //cout << "extra strat : " << temp[j] << endl;
-                }
-                if(input.fail()){
-                    input.clear();
-                }
-                //cout << "next input: " << input.peek() << endl;
-                string tempStr = "WARNING : ignoring additional strategy inputs for " + this->name + " (";
-                for(int k = 0; k <= j; k++){
-                    tempStr += to_string(temp[k]);
-                    if(k != j){
-                        tempStr += " ";
-                    }
-                }
-                tempStr += ")";
-                throw tempStr;
-            } 
-
-        }
+        std::cout << ")" << std::endl;
     }
 }
 
@@ -199,11 +181,11 @@ void Tortank::setup()
     moves[2] = new Protect();
 }
 
-int Pokemon::count = 0;
+int Pokemon::number = 0;
 
 void Pokemon::infos()
 {
-    std::cout << "Number of Pokemons in the area : " + std::to_string(Pokemon::count) + "\n";
+    std::cout << "Number of Pokemons in the area : " + std::to_string(Pokemon::number) + "\n";
 }
 
 Pokemon::Pokemon(const Pokemon &other)

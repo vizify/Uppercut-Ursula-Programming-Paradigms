@@ -4,9 +4,8 @@
 #include <string>
 #include "stats.hpp"
 #include "attack.hpp"
-#include <limits>
 
-using std::string, std::vector, std::istream, std::to_string, std::cout, std::endl, std::numeric_limits, std::max;
+using std::string, std::vector, std::istream;
 
 class Attack;
 class Pokemon {
@@ -23,17 +22,14 @@ private:
 public:
     bool asleep;
     bool stunned;
-
-    bool defaultFlag;
-    bool incompStrat;
     Stat hp;
     Stat atk;
     Stat def;
     
 
 public:
-    Pokemon(const string& name, int level);
     Pokemon(const Pokemon& other);
+    Pokemon(const string& name, int level);
     virtual ~Pokemon();
 
     bool isKO() const;
@@ -45,11 +41,11 @@ public:
     bool attack(Pokemon& other);
     bool fightWith(Pokemon& other);
 
-    void readStrategy(istream& input);
+    void readStrategy(std::vector<string> tokens, std::string name);
     virtual void setup() = 0;
 
     friend std::ostream& operator<<(std::ostream& os, const Pokemon& p);
-    static int count;
+    static int number;
 };
 
 
@@ -60,6 +56,8 @@ public:
 };
 
 class Dracofeu: public Pokemon {
+private:
+    Dracofeu(const Dracofeu& other);
 public:
     Dracofeu(int level);
     void setup();  // 50, 55, 35 - Ember, Reinforce, Roar

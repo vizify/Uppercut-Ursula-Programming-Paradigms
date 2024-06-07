@@ -2,6 +2,10 @@
 #include <string>
 #include <iostream>
 #include <fstream>
+#include <sstream>
+
+#define WARN(x) cout << "WARNING : " << x << endl;
+
 using std::cout, std::endl, std::ifstream;
 
 Trainer::Trainer() {
@@ -12,39 +16,53 @@ Trainer::Trainer() {
 
 bool Trainer::encounter(ifstream& world) {
     Pokemon* p = nullptr;
-    bool tempFlag = false;
-    string name; world >> name;
-    int level; world >> level;
-    if(world.fail()){
-        world.clear();
-        level = 1;
-        tempFlag = true;
-    } else if(level < 0){
-        throw string("ERROR : negative level for ") + name + ", exiting ...";
+
+    //read as line in stringstream:
+    std::string line;
+    std::string token;
+    std::getline(world, line);
+    std::vector<std::string> tokens;
+    std::stringstream ss(line);
+    while (ss >> token)
+    {
+        tokens.push_back(token);
     }
-    if (name == "Ronflex") {
-        p = new Ronflex(level);
-    } else if (name == "Dracofeu") {
-        p = new Dracofeu(level);
-    } else if (name == "Florizarre") {
-        p = new Florizarre(level);
-    } else if (name == "Tortank") {
-        p = new Tortank(level);
-    } else {
-        throw string("ERROR : encountered unknown Pokemon (") + name + "), exiting ...";
-    }
-    if(tempFlag){
-        p->defaultFlag = true;
+
+    if (tokens.size() == 0) {
+        throw std::invalid_argument("encountered empty line");
+        return false;
     }
     
-    try{
-        p->readStrategy(world);
-    } catch (const string& readStrat){
-        if(p->incompStrat){
-            throw string("ERROR : incomplete strategy for ") + name + "(" + readStrat + "), exiting ...";
+    std::vector<std::string> strats = {};
+    int level = 1;
+    if (tokens.size() == 1) {
+        WARN("no level nor strategy given for " + tokens[0] + " in input file, using level=1 and 0 1 2 as default strategy")
+    } else {
+        level = std::stoi(tokens[1]);
+        if (level < 0) {
+            throw std::invalid_argument("negative level for " + tokens[0]);
+        
         }
-        cout << readStrat << endl;
     }
+    if (tokens[0] == "Ronflex") {
+        p = new Ronflex(level);
+    } else if (tokens[0] == "Dracofeu") {
+        p = new Dracofeu(level);
+    } else if (tokens[0] == "Florizarre") {
+        p = new Florizarre(level);
+    } else if (tokens[0] == "Tortank") {
+        p = new Tortank(level);
+    } else {
+        throw std::invalid_argument("encountered unknown Pokemon (" + tokens[0] + ")");
+    }
+    if (tokens.size() == 2) {
+        WARN("no strategy given for " + tokens[0] + " in input file, using 0 1 2 as default strategy")
+    }
+    if (tokens.size() > 2) {
+        strats = std::vector<std::string> (tokens.begin() + 2, tokens.end());
+    }
+
+    p->readStrategy(strats, tokens[0]);
     p->setup();
 
     int i = 0;

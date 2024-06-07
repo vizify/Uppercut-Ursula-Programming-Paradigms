@@ -4,6 +4,7 @@ using std::cout, std::endl, std::ifstream;
 
 #include "trainer.hpp"
 
+
 int main() {
     Trainer sacha;
 
@@ -15,13 +16,15 @@ int main() {
 
     cout << "Wandering in the high grass ..." << endl;
     bool cont = true;
-    try{
-        while (!inputFile.eof() && cont) {
-            cont = sacha.encounter(inputFile);
+        
+    while (!inputFile.eof() && cont) {
+        try {
+            cont = sacha.encounter(inputFile); 
         }
-        Pokemon::infos();
-    }catch(const string& error){
-        cout << error << endl;
-        return 1;
+        catch (const std::exception& e) {
+            cout << "ERROR : " << e.what() << ", exiting ..." << endl;
+            return 1;
+        }
     }
+    Pokemon::infos();
 }
