@@ -53,7 +53,7 @@ bool Trainer::encounter(ifstream& world) {
     } else if (tokens[0] == "Tortank") {
         p = new Tortank(level);
     } else {
-        throw std::invalid_argument("encountered unknown pokemon (" + tokens[0] + ")");
+        throw std::invalid_argument("encountered unknown Pokemon (" + tokens[0] + ")");
     }
     if (tokens.size() == 2) {
         WARN("no strategy given for " + tokens[0] + " in input file, using 0 1 2 as default strategy")
