@@ -3,7 +3,7 @@
 using std::ostream;
 
 
-Pokemon::Pokemon(const string& name, int level): name(name), level(level), currentMove(0), asleep(false), hp(Stat(true)), atk(Stat(false)), def(Stat(false)) {
+Pokemon::Pokemon(const string& name, int level): name(name), level(level), currentMove(0), asleep(false), flag(false), hp(Stat(true)), atk(Stat(false)), def(Stat(false)){
     Pokemon::count++;
 }
 
@@ -84,8 +84,10 @@ void Pokemon::readStrategy(istream& input) {
                 this->strategy.push_back(j);
                 //cout << strategy[j] << endl;
             }
+            if(this->flag){
+                throw string("WARNING : no level nor strategy given for ") + this->name + " in input file, using level=1 and 0 1 2 as default strategy";
+            }
             throw string("WARNING : no strategy given for ") + this->name + " in input file, using 0 1 2 as default strategy";
-
         }
         else{
             this->strategy.push_back(moveIndex);
@@ -93,13 +95,13 @@ void Pokemon::readStrategy(istream& input) {
             if(i == 2 && input.peek() != '\n' && input>>moveIndex){
                 vector<int> temp;
                 temp.push_back(moveIndex);
-                cout << "extra strat : " << temp[0] << endl;
+                //cout << "extra strat : " << temp[0] << endl;
                 int j = 0;
                 while(input>>moveIndex){
                     temp.push_back(moveIndex);
                     //cout << "next input: " << input.peek() << endl;
                     j++;
-                    cout << "extra strat : " << temp[j] << endl;
+                    //cout << "extra strat : " << temp[j] << endl;
                 }
                 if(input.fail()){
                     input.clear();

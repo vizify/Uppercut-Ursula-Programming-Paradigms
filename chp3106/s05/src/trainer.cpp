@@ -12,21 +12,31 @@ Trainer::Trainer() {
 
 bool Trainer::encounter(ifstream& world) {
     Pokemon* p = nullptr;
+    bool tempFlag = false;
+    string name; world >> name;
+    int level; world >> level;
+    if(world.fail()){
+        world.clear();
+        level = 1;
+        tempFlag = true;
+    }
+    if (name == "Ronflex") {
+        p = new Ronflex(level);
+    } else if (name == "Dracofeu") {
+        p = new Dracofeu(level);
+    } else if (name == "Florizarre") {
+        p = new Florizarre(level);
+    } else if (name == "Tortank") {
+        p = new Tortank(level);
+    } else {
+        throw name;
+        return false;
+    }
+    if(tempFlag){
+        p->flag = true;
+    }
+    
     try{
-        string name; world >> name;
-        int level; world >> level;
-        if (name == "Ronflex") {
-            p = new Ronflex(level);
-        } else if (name == "Dracofeu") {
-            p = new Dracofeu(level);
-        } else if (name == "Florizarre") {
-            p = new Florizarre(level);
-        } else if (name == "Tortank") {
-            p = new Tortank(level);
-        } else {
-            return false;
-        }
-
         p->readStrategy(world);
     } catch (const string& readStrat){
         cout << readStrat << endl;

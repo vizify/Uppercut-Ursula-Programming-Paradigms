@@ -15,8 +15,13 @@ int main() {
 
     cout << "Wandering in the high grass ..." << endl;
     bool cont = true;
-    while (!inputFile.eof() && cont) {
-        cont = sacha.encounter(inputFile); 
+    try{
+        while (!inputFile.eof() && cont) {
+            cont = sacha.encounter(inputFile);
+        }
+        Pokemon::infos();
+    }catch(const string& name){
+        cout << "ERROR : encountered unknown Pokemon (" << name << "), exiting ..." << endl;
+        return 1;
     }
-    Pokemon::infos();
 }
