@@ -86,27 +86,36 @@ void Pokemon::readStrategy(istream& input) {
             }
             throw string("WARNING : no strategy given for ") + this->name + " in input file, using 0 1 2 as default strategy";
 
-        }else if(i == 2 && input >> moveIndex){
-            vector<int> temp;
-            temp.push_back(moveIndex);
-            int j = 0;
-            while(input>>moveIndex){
-                temp.push_back(moveIndex);
-                //cout << "extra strat : " << temp[0] << endl;
-                j++;
-            }
-            string tempStr = "WARNING : ignoring additional strategy inputs for " + this->name + " (";
-            for(int k = 0; k <= j; k++){
-                tempStr += to_string(temp[k]);
-                if(k != j){
-                    tempStr += " ";
-                }
-            }
-            tempStr += ")";
-            throw tempStr;
         }
         else{
             this->strategy.push_back(moveIndex);
+
+            if(i == 2 && input.peek() != '\n' && input>>moveIndex){
+                vector<int> temp;
+                temp.push_back(moveIndex);
+                cout << "extra strat : " << temp[0] << endl;
+                int j = 0;
+                while(input>>moveIndex){
+                    temp.push_back(moveIndex);
+                    //cout << "next input: " << input.peek() << endl;
+                    j++;
+                    cout << "extra strat : " << temp[j] << endl;
+                }
+                if(input.fail()){
+                    input.clear();
+                }
+                //cout << "next input: " << input.peek() << endl;
+                string tempStr = "WARNING : ignoring additional strategy inputs for " + this->name + " (";
+                for(int k = 0; k <= j; k++){
+                    tempStr += to_string(temp[k]);
+                    if(k != j){
+                        tempStr += " ";
+                    }
+                }
+                tempStr += ")";
+                throw tempStr;
+            } 
+
         }
     }
 }

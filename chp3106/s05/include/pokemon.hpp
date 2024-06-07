@@ -4,8 +4,9 @@
 #include <string>
 #include "stats.hpp"
 #include "attack.hpp"
+#include <limits>
 
-using std::string, std::vector, std::istream, std::to_string, std::cout, std::endl;
+using std::string, std::vector, std::istream, std::to_string, std::cout, std::endl, std::numeric_limits, std::max;
 
 class Attack;
 class Pokemon {
