@@ -23,6 +23,6 @@ UniqueMessage makeSecret(UniqueMessage msg){
 
 int main() {
     UniqueMessage obj("you can buy bonus points with chocolate");
-    obj = makeSecret(static_cast<UniqueMessage&&>(obj));    //cast obj into rref
+    obj = makeSecret(std::move(obj));    //cast obj into rref
     obj.what();
 }
