@@ -16,6 +16,7 @@ Trainer::Trainer() {
 
 bool Trainer::encounter(ifstream& world) {
     Pokemon* p = nullptr;
+    TeamRocket* t = nullptr;
 
     //read as line in stringstream:
     std::string line;
@@ -53,9 +54,6 @@ bool Trainer::encounter(ifstream& world) {
             p = new Florizarre(level);
         } else if (tokens[0] == "Tortank") {
             p = new Tortank(level);
-        } else if (tokens[0] == "TeamRocket"){
-            TeamRocket* t = new TeamRocket();
-            t->stealPoke(*this);
         }else {
             throw std::invalid_argument("encountered unknown Pokemon (" + tokens[0] + ")");
         }
@@ -102,8 +100,10 @@ bool Trainer::encounter(ifstream& world) {
                 }
             }
         }
+    } else{
+        t = new TeamRocket();
+        t->stealPoke(*this);
     }
-
     return true;
 }
 
@@ -112,7 +112,12 @@ Pokemon* Trainer::steal()
     if(pokemons[0] != nullptr)
     {
         Pokemon* temp = pokemons[0];
-        delete pokemons[0];
+        for(int i = 0; i < int(pokemons.size()) - 1; i ++){
+            pokemons[i] = pokemons[i+1];
+        }
+        pokemons[pokemons.size()-1] = nullptr;
+        //std::cout << "First poke: " << *pokemons[0] << std::endl;
+        //std::cout << "Poke stolen: " << *temp << std::endl;
         return temp;
     }
     else
@@ -132,9 +137,11 @@ TeamRocket::TeamRocket() : Trainer()
 void TeamRocket::infos()
 {
     std::cout << "Pokemon stolen by TeamRocket :" << std::endl;
-    for(auto i = 0; i < stolenNum; i++)
+    for(int i = 0; i < stolenNum; i++)
     {
-        std::cout << stolenPoke[i] << std::endl;
+        if(stolenPoke[i] != nullptr){
+            std::cout << "- " << *stolenPoke[i] << std::endl;
+        }
     }
 }
 
@@ -143,7 +150,7 @@ void TeamRocket::stealPoke(Trainer &t)
     Pokemon* stolenPokemon = t.steal();
     if(stolenPokemon != nullptr)
     {
+        TeamRocket::stolenPoke[stolenNum] = stolenPokemon;
         TeamRocket::stolenNum++;
-        TeamRocket::stolenPoke[TeamRocket::stolenNum] = stolenPokemon;
     }
 }
