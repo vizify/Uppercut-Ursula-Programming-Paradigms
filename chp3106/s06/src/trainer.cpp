@@ -63,7 +63,7 @@ bool Trainer::encounter(ifstream& world) {
         if (tokens.size() > 2) {
             strats = std::vector<std::string> (tokens.begin() + 2, tokens.end());
         }
-
+        //std::cout << "number: " << Pokemon::number << std::endl;
 
         p->readStrategy(strats, tokens[0]);
         p->setup();
@@ -72,6 +72,7 @@ bool Trainer::encounter(ifstream& world) {
         while (i < MAX_POKEBALL) {
             if (pokemons[i] == nullptr) {
                 cout << " -- captured : " << *p << endl;
+                //std::cout << "number: " << Pokemon::number << std::endl;
                 pokemons[i] = p;
                 break;
             }
@@ -90,7 +91,9 @@ bool Trainer::encounter(ifstream& world) {
                     break;
                 } else {
                     cout << " -- " << *pokemons[n] << " lost against " << *p << endl;
+                    //std::cout << "number before: " << Pokemon::number << std::endl;
                     delete pokemons[n];
+                    //std::cout << "number after: " << Pokemon::number << std::endl;
                     for (int c = n; c < MAX_POKEBALL - 1; c++) {
                         pokemons[c] = pokemons[c + 1];
                         if (pokemons[c + 1] == nullptr) break; // optional
@@ -98,6 +101,9 @@ bool Trainer::encounter(ifstream& world) {
                     pokemons[MAX_POKEBALL - 1] = nullptr;
                     p->restart();
                 }
+            }
+            if(pokemons[0] == nullptr) {
+                delete p; p = nullptr;
             }
         }
     } else{
@@ -114,6 +120,7 @@ Pokemon* Trainer::steal()
         Pokemon* temp = pokemons[0];
         for(int i = 0; i < int(pokemons.size()) - 1; i ++){
             pokemons[i] = pokemons[i+1];
+            if(pokemons[i + 1] == nullptr) break;
         }
         pokemons[pokemons.size()-1] = nullptr;
         //std::cout << "First poke: " << *pokemons[0] << std::endl;
@@ -129,10 +136,7 @@ Pokemon* Trainer::steal()
 int TeamRocket::stolenNum = 0;
 std::array<Pokemon*, MAX_POKEBALL>TeamRocket::stolenPoke = {};
 
-TeamRocket::TeamRocket() : Trainer()
-{
-    //leaving this empty
-}
+TeamRocket::TeamRocket() : Trainer(){}
 
 void TeamRocket::infos()
 {
