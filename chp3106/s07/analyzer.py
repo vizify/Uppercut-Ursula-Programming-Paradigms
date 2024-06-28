@@ -45,7 +45,7 @@ try:
                 else:
                     pass
         
-        print(f"Analyze for text.txt\n -- nLines : {a.li}\n -- nWords : {a.w} ({ratio:.2f})\n -- nLetters: {a.a}\n -- most used letter(s) : {', '.join(most_freg)} ({max_var})\n -- number of different letters used : {var}")
+        print(f"Analyze for text.txt\n -- nLines : {a.li}\n -- nWords : {a.w} ({ratio:.2f})\n -- nLetters : {a.a}\n -- most used letter(s) : {', '.join(most_freg)} ({max_var})\n -- number of different letters used : {var}")
 
 except FileNotFoundError:
     print(f"ERROR: could not read the text.txt file")
