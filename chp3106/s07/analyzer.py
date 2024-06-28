@@ -1,4 +1,3 @@
-import os
 class Analyse:
     def __init__(self):
         self.a,self.w, self.li = 0, 0, 0
@@ -15,7 +14,6 @@ class Analyse:
                             self.words[char] += 1
                         else:
                             self.words[char] = 1
-
 
 a = Analyse()
 try:
