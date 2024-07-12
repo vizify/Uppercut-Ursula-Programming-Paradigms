@@ -1,1 +1,0 @@
-MAX_POKEBALL = 6 

@@ -388,3 +388,4 @@ class WaterCanon(Attack):
         super().__init__(15)
     def specialEffect(self, caster: Any, target: Any, dmg):
         target.defense.modify(-1)
+        
