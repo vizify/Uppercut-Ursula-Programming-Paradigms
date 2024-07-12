@@ -173,7 +173,7 @@ class Trainer():
                 else:
                     level = int(allTokens[i][1])
                     if level < 0:
-                        raise ValueError(f"negative level for {tokens[0]}")
+                        raise ValueError(f"ERROR : negative level for {tokens[0]}")
                 
                 if allTokens[i][0] == "Ronflex":
                     p = Ronflex(level)
