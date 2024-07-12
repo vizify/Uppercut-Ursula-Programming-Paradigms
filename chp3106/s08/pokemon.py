@@ -230,7 +230,7 @@ class Trainer():
                 t = TeamRocket()
                 t.stealPoke(self)
 
-                return True
+        return True
     def steal(self):
         if self.pokemons[0] is not None:
             temp = self.pokemons[0]
