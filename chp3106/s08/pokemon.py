@@ -1,6 +1,4 @@
 from abc import ABC, abstractmethod
-from attack import Attack, Ember, Drain, Headbutt, Sleep, Snore, Reinforce, Roar, SleepPowder, Growl, Carapace, Protect, WaterCanon  
-from abc import ABC, abstractmethod
 from typing import Any
 
 MAX_POKEBALL = 6 
