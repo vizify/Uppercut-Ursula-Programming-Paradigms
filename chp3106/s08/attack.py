@@ -1,106 +1,85 @@
-from typing import Tuple
 
-class Pokemon:
-    def __init__(self, atk: int, def_: int, hp: int, level: int):
-        self.atk = Stat(atk)
-        self.def_ = Stat(def_)
-        self.hp = Stat(hp)
-        self.level = level
-        self.asleep = False
-        self.stunned = False
+from abc import ABC, abstractmethod
+from typing import Any
 
-class Stat:
-    def __init__(self, current: int):
-        self.current = current
-    
-    def modify(self, amount: int):
-        self.current = max(0, self.current + amount)
+class Attack(ABC):
+    def __init__(self, p=0):
+        self.power = p
 
-class Attack:
-    def __init__(self, power: int = 0):
-        self.power = power
-    
-    def get_damage(self, caster: Pokemon, target: Pokemon) -> int:
+    def getDamage(self, caster: Any, target: Any):
         if self.power == 0:
             return 0
         P = float(self.power)
-        A = float(caster.atk.current)
-        LA = float(caster.level)
-        D = float(target.def_.current)
-        LD = float(target.level)
-        LM = float((LA + LD) / 2)
-        return max(int(P * (A * LA - D * LD) / (100.0 * LM)), 0) + 1
+        A = float(caster.atk.current(caster))
+        La = int(caster.level)
+        D = float(target.defense.current(target))
+        Ld = float(target.level)
+        Lm = (La + Ld)/2
+        return max(int(P * (A * La - D * Ld) / (100 * Lm), 0)) + 1
     
-    def execute(self, caster: Pokemon, target: Pokemon):
-        dmg = self.get_damage(caster, target)
-        if not caster.stunned:
+    def execute(self, caster: Any, target: Any):
+        dmg = self.getDamage(caster, target)
+        if not caster.stunnded:
             target.hp.modify(-dmg)
-            self.special_effect(caster, target, dmg)
+            self.specialEffect(caster, target, dmg)
         else:
             caster.stunned = False
-            self.special_effect(caster, target, 0)
-    
-    def special_effect(self, caster: Pokemon, target: Pokemon, dmg: int):
+            self.specialEffect(caster, target, 0)
+
+    def specialEffect(self, caster: Any, target: Any, dmg):
         pass
 
 class Ember(Attack):
     def __init__(self):
         super().__init__(20)
-    
-    def special_effect(self, caster: Pokemon, target: Pokemon, dmg: int):
-        pass
 
 class Drain(Attack):
     def __init__(self):
         super().__init__(15)
-    
-    def special_effect(self, caster: Pokemon, target: Pokemon, dmg: int):
-        caster.hp.modify(int(0.5 * dmg + 1))
+    def specialEffect(self, caster : Any, target : Any, dmg):
+        caster.hp.modify(int(0.5*dmg+1))
 
 class Headbutt(Attack):
     def __init__(self):
         super().__init__(25)
-    
-    def special_effect(self, caster: Pokemon, target: Pokemon, dmg: int):
+    def specialEffect(self, caster: Any, target: Any, dmg):
         caster.hp.modify(-4)
 
 class Sleep(Attack):
-    def special_effect(self, caster: Pokemon, target: Pokemon, dmg: int):
+    def specialEffect(self, caster: Any, target: Any, dmg):
         caster.hp.modify(14)
         caster.asleep = True
 
 class Snore(Attack):
-    def special_effect(self, caster: Pokemon, target: Pokemon, dmg: int):
-        target.def_.modify(-1)
+    def specialEffect(self, caster: Any, target: Any, dmg):
+        target.defense.modify(1)
 
 class Reinforce(Attack):
-    def special_effect(self, caster: Pokemon, target: Pokemon, dmg: int):
-        caster.def_.modify(1)
+    def specialEffect(self, caster: Any, target: Any, dmg):
+        caster.defense.modify(1)
 
 class Roar(Attack):
-    def special_effect(self, caster: Pokemon, target: Pokemon, dmg: int):
+    def specialEffect(self, caster: Any, target: Any, dmg):
         caster.atk.modify(1)
 
 class SleepPowder(Attack):
-    def special_effect(self, caster: Pokemon, target: Pokemon, dmg: int):
+    def specialEffect(self, caster: Any, target: Any, dmg):
         target.asleep = True
 
 class Growl(Attack):
-    def special_effect(self, caster: Pokemon, target: Pokemon, dmg: int):
+    def specialEffect(self, caster: Any, target: Any, dmg):
         target.atk.modify(-1)
 
 class Carapace(Attack):
-    def special_effect(self, caster: Pokemon, target: Pokemon, dmg: int):
-        caster.def_.modify(2)
+    def specialEffect(self, caster: Any, target: Any, dmg):
+        caster.defense.modify(2)
 
 class Protect(Attack):
-    def special_effect(self, caster: Pokemon, target: Pokemon, dmg: int):
+    def specialEffect(self, caster: Any, target: Any, dmg):
         target.stunned = True
 
 class WaterCanon(Attack):
     def __init__(self):
         super().__init__(15)
-    
-    def special_effect(self, caster: Pokemon, target: Pokemon, dmg: int):
-        target.def_.modify(-1)
-
+    def specialEffect(self, caster: Any, target: Any, dmg):
+        target.defense.modify(-1)

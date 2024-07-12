@@ -1,5 +1,10 @@
 import sys
 from pokemon import Trainer, Pokemon, TeamRocket 
+import os
+import sys
+
+script_directory = os.path.dirname(os.path.abspath(__file__))
+os.chdir(script_directory)
 
 sacha = Trainer()
 
