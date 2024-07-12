@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any
 
-MAX_POKEBALL = 6 
+MAX_POKEBALL = 3
 
 class Stat():
     def __init__(self, limit_to_base):
@@ -14,7 +14,7 @@ class Stat():
         return self._current
 
     def setBase(self, value: int):
-        self.base = value
+        self._base = value
         self._current = value
         return self
 
@@ -40,9 +40,8 @@ class Stat():
     def __str__(self):
         return f"{self._current}/{self._base}"
     
-class Pokemon(ABC):
+class Pokemon():
     number = 0
-    
     def __init__(self, n: str, l: int):
         Pokemon.number += 1
         self.name = n
@@ -61,7 +60,7 @@ class Pokemon(ABC):
         Pokemon.number -= 1
 
     def isKO(self):
-        return self.hp <= 0
+        return self.hp._current <= 0
     
     def rest(self):
         self.hp.reset()
@@ -84,7 +83,7 @@ class Pokemon(ABC):
         self.defense += 2
 
     def attack(self, other):
-        if self.isKo() or other.isKO():
+        if self.isKO() or other.isKO():
             return False
         if self.asleep:
             self.asleep = False
@@ -153,77 +152,87 @@ class Trainer():
         t = None
 
         lines = world.splitlines()
+        allTokens = []
         for line in lines:
             line = line.strip()
             tokens = line.split()
+            allTokens.append(tokens)
 
         if not tokens:
             raise ValueError("empty line")
         
+        #for token in allTokens:
+            #print(token)
+
         strats = []
         level = 1
-        if tokens[0] != "TeamRocket":
-            if len(tokens) == 1:
-                WARN(f"no level nor strategy given for " + tokens[0] + "in input, file, level=1 and 0 1 2 as default strategy")
-            else:
-                level = int(tokens[1])
-                if level < 0:
-                    raise ValueError(f"negative level for {tokens[0]}")
-            
-            if tokens[0] == "Ronflex":
-                p = Ronflex(level)
-            elif tokens[0] == "Dracofeu":
-                p = Dracofeu(level)
-            elif tokens[0] ==  "Florizarre":
-                p = Florizarre(level)
-            elif tokens[0] == "Tortank":
-                p = Tortank(level)
-            else:
-                raise ValueError(f"encountered unknown Pokemon ({tokens[0]})")
-            
-            if len(tokens) == 2:
-                WARN(f"no strategy given for {tokens[0]} in input file, using 0 1 2 as default strategy")
-            if len(tokens) > 2:
-                strats = tokens[2:]
-            p.readStrategy(strats, tokens[0])
-            p.setup()
+        for i in range(len(allTokens)):
+            if allTokens[i][0] != "TeamRocket":
+                if len(allTokens[i]) == 1:
+                    WARN(f"no level nor strategy given for " + tokens[0] + "in input, file, level=1 and 0 1 2 as default strategy")
+                else:
+                    level = int(allTokens[i][1])
+                    if level < 0:
+                        raise ValueError(f"negative level for {tokens[0]}")
+                
+                if allTokens[i][0] == "Ronflex":
+                    p = Ronflex(level)
+                elif allTokens[i][0] == "Dracofeu":
+                    p = Dracofeu(level)
+                elif allTokens[i][0] ==  "Florizarre":
+                    p = Florizarre(level)
+                elif allTokens[i][0] == "Tortank":
+                    p = Tortank(level)
+                else:
+                    raise ValueError(f"encountered unknown Pokemon ({tokens[0]})")
+                
+                if len(allTokens[i]) == 2:
+                    WARN(f"no strategy given for {allTokens[i][0]} in input file, using 0 1 2 as default strategy")
+                if len(allTokens[i]) > 2:
+                    strats = tokens[2:]
+                p.readStrategy(strats, allTokens[i][0])
+                p.setup()
 
-            i = 0
-            while i < MAX_POKEBALL:
-                if self.pokemons[i] is None:
-                    print(f" -- captured : {p.name}")
-                    self.pokemons[i] = p
-                    break
-                i += 1
-            
-            if i == MAX_POKEBALL:
-                n = 0
-                while n < MAX_POKEBALL and self.pokemons[n] is not None:
-                    self.pokemons[n].rest()
-                    mainWins = self.pokemons[n].fightWith(p)
-                    if mainWins:
-                        print(f" --{self.pokemons[n]} won against {p.name}")
-                        self.pokemon[n].levelUp()
+                j = 0
+                while j < MAX_POKEBALL:
+                    if self.pokemons[j] is None:
+                        print(f" -- captured : {p.name} {p}")
+                        self.pokemons[j] = p
+                        break
+                    j += 1
+                
+                if j == MAX_POKEBALL:
+                    n = 0
+                    while n < MAX_POKEBALL and self.pokemons[n] is not None:
+                        self.pokemons[n].rest()
+                        mainWins = self.pokemons[n].fightWith(p)
+                        if mainWins:
+                            print(f" --{self.pokemons[n]} won against {p.name} {p}")
+                            self.pokemons[n].levelUp()
+                            del p
+                            p = None
+                            break
+                        else:
+                            print(f" -- {self.pokemons[n]} lost against {p}")
+                            del self.pokemons[n]
+                            for c in range(n, MAX_POKEBALL - 1):
+                                self.pokemons[c] = self.pokemons[c + 1]
+                                if self.pokemons[c + 1] is None:
+                                    break
+                            self.pokemons[MAX_POKEBALL - 1] = None
+                            p.restart()
+                    if self.pokemons[0] is None:
                         del p
                         p = None
-                        break
-                    else:
-                        print(f" -- {self.pokemons[n]} lost against {p}")
-                        del self.pokemons[n]
-                        for c in range(n, MAX_POKEBALL - 1):
-                            self.pokemons[c] = self.pokemons[c + 1]
-                            if self.pokemons[c + 1] is None:
-                                break
-                        self.pokemons[MAX_POKEBALL - 1] = None
-                        p.restart()
-                if self.pokemons[0] is None:
-                    del p
-                    p = None
+
+                #for element in self.pokemons:
+                    #print(element)
+                
             else:
                 t = TeamRocket()
                 t.stealPoke(self)
 
-            return True
+                return True
     def steal(self):
         if self.pokemons[0] is not None:
             temp = self.pokemons[0]
