@@ -2,6 +2,8 @@ from abc import ABC, abstractmethod
 from macros import MAX_POKEBALL
 from attack import Attack, Ember, Drain, Headbutt, Sleep, Snore, Reinforce, Roar, SleepPowder, Growl, Carapace, Protect, WaterCanon  
 
+MAX_POKEBALL = 6 
+
 class Stat():
     def __init__(self, limit_to_base):
         self._base = 0
