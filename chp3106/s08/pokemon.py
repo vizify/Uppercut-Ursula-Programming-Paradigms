@@ -255,7 +255,7 @@ class TeamRocket(Trainer):
         print("Pokemon stolen by TeamRocket :")
         for i in range(cls.stolenNum):
             if cls.stolenPoke[i] is not None:
-                print(f"- {cls.stolenPoke[i].name}{cls.stolenPoke[i]}")
+                print(f"- {cls.stolenPoke[i].name} {cls.stolenPoke[i]}")
 
     def stealPoke(self, t):
         stolen_pokemon = t.steal()
