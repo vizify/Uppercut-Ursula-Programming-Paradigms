@@ -196,7 +196,7 @@ class Trainer():
                 j = 0
                 while j < MAX_POKEBALL:
                     if self.pokemons[j] is None:
-                        print(f" -- captured : {p.name} {p}")
+                        print(f"-- captured : {p.name} {p}")
                         self.pokemons[j] = p
                         break
                     j += 1
