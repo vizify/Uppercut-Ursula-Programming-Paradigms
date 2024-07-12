@@ -90,7 +90,7 @@ class Pokemon():
             return False
         
         currentMoveIndex = self.strategy[self.currentMove]
-        #self.moves[currentMoveIndex].execute
+        self.moves[currentMoveIndex].execute(self, other)
         self.currentMove = (self.currentMove + 1) % len(self.strategy)
         return True
     
@@ -213,12 +213,10 @@ class Trainer():
                             p = None
                             break
                         else:
-                            print(f" -- {self.pokemons[n]} lost against {p}")
-                            del self.pokemons[n]
-                            for c in range(n, MAX_POKEBALL - 1):
-                                self.pokemons[c] = self.pokemons[c + 1]
-                                if self.pokemons[c + 1] is None:
-                                    break
+                            print(f" -- {self.pokemons[n].name} {self.pokemons[n]} lost against {p}")
+                            self.pokemons.pop(n)
+                            self.pokemons.append(None)  # Maintain the list size by appending None
+                            p.restart()
                             self.pokemons[MAX_POKEBALL - 1] = None
                             p.restart()
                     if self.pokemons[0] is None:
@@ -317,16 +315,16 @@ class Attack(ABC):
         if self.power == 0:
             return 0
         P = float(self.power)
-        A = float(caster.atk.current(caster))
+        A = float(caster.atk.current)
         La = int(caster.level)
-        D = float(target.defense.current(target))
+        D = float(target.defense.current)
         Ld = float(target.level)
         Lm = (La + Ld)/2
-        return max(int(P * (A * La - D * Ld) / (100 * Lm), 0)) + 1
+        return (max(int(P * (A * La - D * Ld) / (100 * Lm)), 0) + 1)
     
     def execute(self, caster: Any, target: Any):
         dmg = self.getDamage(caster, target)
-        if not caster.stunnded:
+        if not caster.stunned:
             target.hp.modify(-dmg)
             self.specialEffect(caster, target, dmg)
         else:
