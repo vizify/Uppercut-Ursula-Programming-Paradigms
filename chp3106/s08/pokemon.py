@@ -207,7 +207,7 @@ class Trainer():
                         self.pokemons[n].rest()
                         mainWins = self.pokemons[n].fightWith(p)
                         if mainWins:
-                            print(f" --{self.pokemons[n].name} {self.pokemons[n]} won against {p.name} {p}")
+                            print(f" -- {self.pokemons[n].name} {self.pokemons[n]} won against {p.name} {p}")
                             self.pokemons[n].levelUp()
                             del p
                             p = None
