@@ -132,7 +132,7 @@ class Pokemon():
     
     @classmethod
     def infos(cls):
-        print(f"Number of Pokemons in the area: {cls.number}")
+        print(f"Number of Pokemons in the area : {cls.number}")
     
     def __copy__(self):
         print("Cloning Pokemon is forbidden in this world !!!")
@@ -196,7 +196,7 @@ class Trainer():
                 j = 0
                 while j < MAX_POKEBALL:
                     if self.pokemons[j] is None:
-                        print(f" -- captured : {p.name} {p}")
+                        print(f"-- captured : {p.name} {p}")
                         self.pokemons[j] = p
                         break
                     j += 1
@@ -213,7 +213,7 @@ class Trainer():
                             p = None
                             break
                         else:
-                            print(f" -- {self.pokemons[n].name} {self.pokemons[n]} lost against {p}")
+                            print(f" -- {self.pokemons[n].name} {self.pokemons[n]} lost against {p.name} {p}")
                             self.pokemons.pop(n)
                             self.pokemons.append(None)  # Maintain the list size by appending None
                             p.restart()
