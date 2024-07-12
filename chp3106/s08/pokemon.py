@@ -357,7 +357,7 @@ class Sleep(Attack):
 
 class Snore(Attack):
     def specialEffect(self, caster: Any, target: Any, dmg):
-        target.defense.modify(1)
+        target.defense.modify(-1)
 
 class Reinforce(Attack):
     def specialEffect(self, caster: Any, target: Any, dmg):

@@ -1,7 +1,6 @@
 import sys
 from pokemon import Trainer, Pokemon, TeamRocket 
 import os
-import sys
 
 script_directory = os.path.dirname(os.path.abspath(__file__))
 os.chdir(script_directory)
@@ -16,6 +15,7 @@ except Exception:
     sys.exit()
 
 try:
+    print(" Wandering in the high grass ...")
     sacha.encounter(world)
     Pokemon.infos()
     TeamRocket.infos()
