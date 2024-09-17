@@ -67,7 +67,7 @@ Vector Vector::refract(const Vector& normal, double n, double nPr) const{
     return unit_vec * ratio + normal * (ratio * cos_i - cos_t);
 }
 
-bool Sphere::intersect(const Point& s, const Vector& d, Point& intersection) const{
+bool Sphere::intersect(const Point& s, const Vector& d, Point& intersection) const {
     Vector sc = getVec(s, position);
     double d_sc = d.scalar(sc);
     double sc_ns = sc.scalar(sc);
@@ -89,6 +89,32 @@ bool Sphere::intersect(const Point& s, const Vector& d, Point& intersection) con
         }
         return false;
     }
+}
+
+bool HalfSpace::intersect(const Point& s, const Vector& d, Point& intersection) const {
+    double n_d = normal.scalar(d);
+
+    //check if ray is parallel to plane
+    if (n_d == 0){
+        //check if the source point S lies on the plane
+        double n_s = normal.scalar(getVec(Point(), s));
+        if(n_s == normal.scalar(getVec(Point(), position))){
+            intersection = s;
+            return true;
+        }
+        return false;
+    }
+
+    double t = (normal.scalar(getVec(Point(), position)) - normal.scalar(getVec(Point(), s))) / n_d;
+    
+    //check if t is positive
+    if(t > 0) {
+        intersection = Point(s.coordinates[0] + t * d.coordinates[0],
+                            s.coordinates[1] + t * d.coordinates[1],
+                            s.coordinates[2] + t * d.coordinates[2]);
+        return true;
+    }
+    return false;
 }
 
 Vector getVec(Point a, Point b){
