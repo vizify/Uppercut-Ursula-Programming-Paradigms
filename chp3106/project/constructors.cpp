@@ -89,13 +89,13 @@ Scaling::Scaling(Json::Value scl):subject(Sphere(scl["sphere"])){
 
 //Halfspace
 
-HalfSpace::HalfSpace():position(Point()), normal(3, 0), color(Color()), index(0){}
+HalfSpace::HalfSpace():position(Point()), normal(Vector()), color(Color()), index(0){}
 HalfSpace::HalfSpace(Json::Value hs):color(Color(hs["color"])), index(hs["index"].asInt()){
     for (int i = 0; i < 3 && i < hs["position"].size(); ++i){
         position.coordinates[i] = hs["position"][i].isDouble();
     }
-    for (auto const& norm : hs["normal"]){
-        normal.push_back(norm.asInt());
+    for (int i = 0; i < 3 && i < hs["normal"].size(); ++i){
+        normal.coordinates[i] = hs["normal"][i].isDouble();
     }
 }
 

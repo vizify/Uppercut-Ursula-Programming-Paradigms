@@ -78,6 +78,10 @@ public:
 
     Color();
     Color(Json::Value clr);
+    
+    Color calculateAmbient(const Color& ambientLight) const;
+    Color calculateDiffuse(const Color& lightColor, const Vector& l, const Vector& n) const;
+    Color calculateSpecular(const Color& lightColor, const Vector& r, const Vector& v) const;
 };
 
 class Object{
@@ -112,15 +116,16 @@ public:
     Scaling(Json::Value scl);
 };
 
-class HalfSpace{
+class HalfSpace : public Object{
 public:
     Point position;
-    vector<int> normal;
+    Vector normal;
     Color color;
     int index;
 
     HalfSpace();
     HalfSpace(Json::Value hs);
+    bool intersect(const Point& s, const Vector& d, Point& intersection) const override;
 };
 
 class Translation{

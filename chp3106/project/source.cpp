@@ -67,6 +67,33 @@ Vector Vector::refract(const Vector& normal, double n, double nPr) const{
     return unit_vec * ratio + normal * (ratio * cos_i - cos_t);
 }
 
+Color Color::calculateAmbient(const Color& ambientLight) const{
+    Color result;
+    for(int i = 0; i < 3; ++i){
+        result.ambient.push_back(ambient[i] * ambientLight.ambient[i]);
+    }
+    return result;
+}
+
+Color Color::calculateDiffuse(const Color& lightColor, const Vector& l, const Vector&n) const{
+    Color result;
+    double l_n = std::max(0.0, l.scalar(n));
+    for(int i = 0; i < 3; ++i){
+        result.diffuse.push_back(diffuse[i] * lightColor.diffuse[i] * l_n);
+    }
+    return result;
+}
+
+Color Color::calculateSpecular(const Color& lightColor, const Vector& r, const Vector& v) const{
+    Color result;
+    double r_v = std::max(0.0, r.scalar(v));
+    double specularFactor = std::pow(r_v, shininess);
+    for(int i = 0; i < 3; ++i){
+        result.specular.push_back(specular[i] * lightColor.specular[i] * specularFactor);
+    }
+    return result;
+}
+
 bool Sphere::intersect(const Point& s, const Vector& d, Point& intersection) const {
     Vector sc = getVec(s, position);
     double d_sc = d.scalar(sc);
