@@ -1,0 +1,98 @@
+#include "header.hpp"
+
+void Point::operator-=(const Point& other){
+    for(int i = 0; i < 3; i++){
+        this->coordinates[i] -= other.coordinates[i];
+    }
+}
+
+Vector Vector::operator*(const double& n) const{
+    Vector res = *this;
+    for(int i = 0; i < 3; i++){
+        res.coordinates[i] *= n;
+    }
+    return res;
+}
+
+Vector Vector::operator-(const Vector& other) const{
+    Vector res = *this;
+    for(int i =0; i < 3; i++){
+        res.coordinates[i] -= other.coordinates[i];
+    }
+    return res;
+}
+
+Vector Vector::operator+(const Vector& other) const{
+    Vector res = *this;
+    for (int i = 0; i < 3; i++){
+        res.coordinates[i] += other.coordinates[i];
+    }
+    return res;
+}
+
+double Vector::scalar(const Vector&other)const{
+    double res = 0;
+    for(int i = 0; i < 3; i++){
+        res += this->coordinates[i]*other.coordinates[i];
+    }
+    return res;
+}
+
+double Vector::norm()const{
+    return sqrt(scalar(*this));
+}
+
+Vector Vector::unit()const{
+    double n = norm();
+    return Vector(coordinates[0]/n, coordinates[1]/n, coordinates[2]/n);
+}
+
+Vector Vector::reflect(const Vector& normal) const{
+    Vector unit_vec = unit();
+    double dp = unit_vec.scalar(normal);
+    return unit_vec - normal * (2 * dp);
+}
+
+Vector Vector::refract(const Vector& normal, double n, double nPr) const{
+    Vector unit_vec = unit();
+    double cos_i = unit_vec.scalar(normal);
+    double ratio = n / nPr;
+    double sin_t2 = ratio * ratio * (1.0 - cos_i * cos_i);
+
+    if (sin_t2 > 1.0){
+        return reflect(normal);
+    }
+
+    double cos_t = sqrt(1.0 - sin_t2);
+    return unit_vec * ratio + normal * (ratio * cos_i - cos_t);
+}
+
+bool Sphere::intersect(const Point& s, const Vector& d, Point& intersection) const{
+    Vector sc = getVec(s, position);
+    double d_sc = d.scalar(sc);
+    double sc_ns = sc.scalar(sc);
+    double discrim = radius * radius + d_sc * d_sc - sc_ns;
+
+    if (discrim < 0){
+        return false;
+    } else{
+        double sqrt_discrim = sqrt(discrim);
+        double t1 = d_sc + sqrt_discrim;
+        double t2 = d_sc - sqrt_discrim;
+
+        double t = (t1 > 0 && t2 > 0) ? std::min(t1, t2) : std::max(t1, t2);
+        if (t > 0){
+            intersection = Point(s.coordinates[0] + t * d.coordinates[0], 
+                                s.coordinates[1] + t * d.coordinates[1], 
+                                s.coordinates[2] + t * d.coordinates[2]);
+            return true;
+        }
+        return false;
+    }
+}
+
+Vector getVec(Point a, Point b){
+    Point res = a;
+    res -= b;
+    return Vector(res.coordinates[0], res.coordinates[1], res.coordinates[2]);
+}
