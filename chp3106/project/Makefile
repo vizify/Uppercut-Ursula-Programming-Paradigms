@@ -1,35 +1,30 @@
 # Compiler
 CXX = g++
-
-# Compiler flags
-CXXFLAGS = -Iinclude -std=c++11 -Wall `pkg-config --cflags opencv4`
-
-# Linker flags
+CXXFLAGS = -std=c++11 -Wall `pkg-config --cflags opencv4`
 LDFLAGS = `pkg-config --libs opencv4` -ljsoncpp
 
-# Source files
-SRCS = src/source.cpp src/constructors.cpp main.cpp
+# Directories
+INCLUDE_DIR = include
+SRC_DIR = src
 
-# Object files
-OBJS = $(SRCS:.cpp=.o)
+# Source files and object files
+SRC_FILES = $(SRC_DIR)/source.cpp $(SRC_DIR)/constructors.cpp main.cpp
+OBJ_FILES = $(SRC_FILES:.cpp=.o)
 
-# Executable name
-EXEC = test.exe
+# Executable
+TARGET = output.exe
 
-# Default target
-all: $(EXEC)
+# Build target
+all: $(TARGET)
 
-# Link object files to create the executable
-$(EXEC): $(OBJS)
-    $(CXX) $(OBJS) -o $(EXEC) $(LDFLAGS)
+# Rule to link the final executable
+$(TARGET): $(OBJ_FILES)
+	$(CXX) $(OBJ_FILES) -o $(TARGET) $(LDFLAGS)
 
-# Compile source files into object files
+# Rule to compile source files into object files
 %.o: %.cpp
-    $(CXX) $(CXXFLAGS) -c $< -o $@
+	$(CXX) $(CXXFLAGS) -I$(INCLUDE_DIR) -c $< -o $@
 
-# Clean up build files
+# Clean rule
 clean:
-    rm -f $(OBJS) $(EXEC)
-
-# Phony targets
-.PHONY: all clean
+	rm -f $(OBJ_FILES) $(TARGET)

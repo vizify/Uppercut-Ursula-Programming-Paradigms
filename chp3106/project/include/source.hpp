@@ -14,7 +14,7 @@ public:
 
 class Color{
 public:
-    vector<int> ambient;
+    vector<double> ambient;
     vector<int> diffuse;
     vector<int> specular;
     vector<int> reflected;

@@ -1,19 +1,21 @@
 #include "screen.hpp"
 #include <opencv2/highgui/highgui.hpp> //compile using: g++ main.cpp source.cpp -o test.exe `pkg-config --cflags --libs opencv4` -ljsoncpp
+#include <cassert>
+
 using std::cout, std::endl;
 
 //Screen
 
 Screen::Screen():dpi(60),dimensions(2,1), position(Point()), observer(Point()){}
 Screen::Screen(Json::Value root):dpi(root["screen"]["dpi"].asInt()){
+    observer = Point(root["screen"]["observer"][0].asDouble(),
+                    root["screen"]["observer"][1].asDouble(),
+                    root["screen"]["observer"][2].asDouble());
+    position = Point(root["screen"]["position"][0].asDouble(),
+                    root["screen"]["position"][1].asDouble(),
+                    root["screen"]["position"][2].asDouble());
     for (const auto& dim : root["screen"]["dimensions"]){
         dimensions.push_back(dim.asInt());
-    }
-    for (const auto& pos : root["screen"]["position"]) {
-        position.coordinates.push_back(pos.asDouble());
-    }
-    for (int i = 0; i < 3 && i < root["screen"]["observer"].size(); ++i) {
-        observer.coordinates[i] = root["screen"]["observer"][i].asDouble();
     }
 }
 
@@ -21,7 +23,9 @@ Screen::Screen(Json::Value root):dpi(root["screen"]["dpi"].asInt()){
 
 Medium::Medium():ambient(Color()), index(0), recursion(0){}
 Medium::Medium(Json::Value root):index(root["medium"]["index"].asInt()), recursion(root["medium"]["recursion"].asInt()){
-    ambient = Color(root["medium"]["ambient"]);
+    for(int i = 0; i < 3 && i < root["medium"]["ambient"].size(); ++i){
+        ambient.ambient[i] = root["medium"]["ambient"][i].asDouble();
+    }
 }
 
 //Source
@@ -78,18 +82,21 @@ Color::Color(const vector<double>& intensity){
 
 Sphere::Sphere():radius(1.0), color(Color()), index(0), position(Point()){}
 Sphere::Sphere(Json::Value sph):radius(sph["radius"].asDouble()), index(sph["index"].asInt()), color(Color(sph["color"])){
-    for (int i = 0; i < 3 && i < sph["position"].size(); ++i){
-        position.coordinates[i] = sph["position"][i].isDouble();
-    }
+    assert(sph.isMember("position") && sph["position"].isArray() && sph["position"].size() == 3);
+    position = Point(sph["position"][0].asDouble(),
+                    sph["position"][1].asDouble(),
+                    sph["position"][2].asDouble());
 }
 
 //Scaling
 
-Scaling::Scaling():factors(3, 0), subject(Sphere()){}
+Scaling::Scaling():factors(3, 0), subject(Sphere()){assert(factors.size() == 3);}
 Scaling::Scaling(Json::Value scl):subject(Sphere(scl["sphere"])){
+    assert(scl.isMember("factors") && scl["factors"].isArray());
     for(const auto& fact : scl["factors"]){
         factors.push_back(fact.asInt());
     }
+    assert(factors.size() == scl["factors"].size());
 }
 
 //Halfspace
