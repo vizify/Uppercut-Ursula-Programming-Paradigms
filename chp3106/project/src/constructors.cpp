@@ -1,4 +1,4 @@
-#include "header.hpp"
+#include "screen.hpp"
 #include <opencv2/highgui/highgui.hpp> //compile using: g++ main.cpp source.cpp -o test.exe `pkg-config --cflags --libs opencv4` -ljsoncpp
 using std::cout, std::endl;
 
@@ -19,11 +19,9 @@ Screen::Screen(Json::Value root):dpi(root["screen"]["dpi"].asInt()){
 
 //Medium
 
-Medium::Medium():ambient(3, 0), index(0), recursion(0){}
+Medium::Medium():ambient(Color()), index(0), recursion(0){}
 Medium::Medium(Json::Value root):index(root["medium"]["index"].asInt()), recursion(root["medium"]["recursion"].asInt()){
-    for (const auto& amb : root["medium"]["ambient"]){
-        ambient.push_back(amb.asDouble());
-    }
+    ambient = Color(root["medium"]["ambient"]);
 }
 
 //Source
@@ -66,6 +64,13 @@ Color::Color(Json::Value clr):shininess(clr["shininess"].asInt()){
     }
     for (const auto&refr : clr["refracted"]){
         refracted.push_back(refr.asInt());
+    }
+}
+Color::Color(const vector<double>& intensity){
+    for(double value : intensity){
+        ambient.push_back(static_cast<int>(value * 255));
+        diffuse.push_back(static_cast<int>(value * 255));
+        specular.push_back(static_cast<int>(value * 255));
     }
 }
 

@@ -1,4 +1,20 @@
-#include "header.hpp"
+#include "screen.hpp"
+#include "pointvec.hpp"
+
+
+Vector getVec(Point a, Point b){
+    Point res = a;
+    res -= b;
+    return Vector(res.coordinates[0], res.coordinates[1], res.coordinates[2]);
+}
+
+Vector getViewDirection(const Point& intersection, const Point& rayOrigin){
+    return getVec(intersection, rayOrigin).unit();
+}
+
+Vector getRayDir(const Point& observer, const Point& screenPosition){
+    return getVec(observer, screenPosition).unit();
+}
 
 void Point::operator-=(const Point& other){
     for(int i = 0; i < 3; i++){
@@ -118,6 +134,37 @@ bool Sphere::intersect(const Point& s, const Vector& d, Point& intersection) con
     }
 }
 
+Color Sphere::getColorAtInter(const Point& intersection, const Vector& viewDir, const vector<Source>& lightSources, const Color& ambientLight) const{
+    Color resultColor;
+
+    //Ambient
+    resultColor = color.calculateAmbient(ambientLight);
+
+    //Normal at intersection point
+    Vector normal = getVec(intersection, position).unit();
+
+    //view direction (from intersection point to the viewer)
+    Vector v = viewDir.unit();
+
+    //Iterate over light sources
+    for (const auto& light:lightSources){
+        Vector l = getVec(intersection, light.position).unit(); //Light direction from intersection point to light source
+
+        Vector r = (normal * (2 * normal.scalar(l)) - l).unit(); //reflection direction
+
+        Color diffComp = color.calculateDiffuse(Color(light.intensity), l, normal);//diffuse component
+        for(int i = 0; i < 3; ++i){
+            resultColor.diffuse[i] += diffComp.diffuse[i];
+        }
+
+        Color specComp = color.calculateSpecular(Color(light.intensity), r, v);//Specular component
+        for(int i = 0; i < 3; ++i){
+            resultColor.specular[i] += specComp.specular[i];
+        }
+    }
+    return resultColor;
+}
+
 bool HalfSpace::intersect(const Point& s, const Vector& d, Point& intersection) const {
     double n_d = normal.scalar(d);
 
@@ -144,8 +191,3 @@ bool HalfSpace::intersect(const Point& s, const Vector& d, Point& intersection) 
     return false;
 }
 
-Vector getVec(Point a, Point b){
-    Point res = a;
-    res -= b;
-    return Vector(res.coordinates[0], res.coordinates[1], res.coordinates[2]);
-}
