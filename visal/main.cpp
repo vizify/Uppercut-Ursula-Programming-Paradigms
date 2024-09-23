@@ -1,6 +1,10 @@
 #include <iostream>
 #include <fstream>
 #include <jsoncpp/json/json.h>
+#include <vector>
+#include <limits>
+#include <opencv2/highgui/highgui.hpp>
+#include <opencv2/imgcodecs.hpp>
 
 #include "screen.hpp"
 #include "pointvec.hpp"
@@ -8,8 +12,6 @@
 #include "object.hpp"
 #include "source.hpp"
 #include "nonmem.hpp"
-#include <vector>
-#include <limits>
 
 using std::cout, std::endl, std::vector;
 
@@ -92,8 +94,12 @@ int main(int argc, const char** argv) {
     for (int i = 0; i < screen.dimensions[1] * screen.dpi; ++i){
         rays[i].resize(screen.dimensions[0] * screen.dpi, nullptr);
     }
-    cout << rays.size() << endl;
-    cout << rays[0].size() << endl;
+    // cout << rays.size() << endl;
+    // cout << rays[0].size() << endl;
+
+    //Create an OpenCV matrix to store the image
+
+    cv::Mat image(screen.dimensions[1] * screen.dpi, screen.dimensions[0] * screen.dpi, CV_8UC3, cv::Scalar(0, 0, 0));
 
     for(size_t i = 0; i < rays.size(); ++i){
         for(size_t j = 0; j < rays[i].size(); ++j){
@@ -104,20 +110,31 @@ int main(int argc, const char** argv) {
 
     for(size_t i = 0; i < rays.size(); ++i){
         for(size_t j = 0; j < rays[i].size(); ++j){
-            cout << "ray " << i+1 << ", " << j+1 << ": " << rays[i][j]->direction << endl;
-            cout << "pixel coordinates " << i+1 << ", " << j+1 << ": " << screen.pixels[i][j].position << endl;
+            // cout << "ray " << i+1 << ", " << j+1 << ": " << rays[i][j]->direction << endl;
+            // cout << "pixel coordinates " << i+1 << ", " << j+1 << ": " << screen.pixels[i][j].position << endl;
             Point intersection;
             
             if(objects[0]->intersect(rays[i][j]->origin, rays[i][j]->direction, intersection)){
                 Vector viewDir = getViewDirection(intersection, rays[i][j]->origin);
                 // cout << "pixel coordinates " << i+1 << ", " << j+1 << ": " << screen.pixels[i][j].position << endl;
-                cout << "viewDir: "<< viewDir << endl;
+                // cout << "viewDir: "<< viewDir << endl;
                 Color colorAtIntersection = traceRay(*rays[i][j], objects, sources, ambientLight[0]);
                 // Color colorAtIntersection = objects[0]->getColorAtInter(intersection, viewDir, sources, ambientLight);
-                cout << "Color at intersection: " << colorAtIntersection.diffuse[0] << ", " << colorAtIntersection.diffuse[1] << ", " << colorAtIntersection.diffuse[2] << endl;
+                // cout << "Color at intersection: " << colorAtIntersection.diffuse[0] << ", " << colorAtIntersection.diffuse[1] << ", " << colorAtIntersection.diffuse[2] << endl;
+
+                image.at<cv::Vec3b>(i, j) = cv::Vec3b(
+                    static_cast<unsigned char>(colorAtIntersection.diffuse[2]),
+                    static_cast<unsigned char>(colorAtIntersection.diffuse[1]),
+                    static_cast<unsigned char>(colorAtIntersection.diffuse[0])
+                );
+                cout << "Imaged saved" << endl;
             }
         }
     }
+
+    // Save the image as a PNG file
+    cv::imwrite("output.png", image);
+
     //clean up dynamic allocation
     for (auto& row : rays) {
         for (auto& ray : row) {

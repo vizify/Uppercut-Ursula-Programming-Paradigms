@@ -1,8 +1,8 @@
 {
     "screen": {
-        "dpi": 4,
+        "dpi": 160,
         "dimensions": [4, 2],
-        "position": [-1, -2, -10],
+        "position": [-2, -2, -10],
         "observer": [0, 0, -20]
     },
     
@@ -14,7 +14,7 @@
 
     "sources": [
         {
-            "position": [-10, -2, -1],
+            "position": [-1, -20, -30],
             "intensity": [1, 1, 1]
         }
     ],
@@ -22,11 +22,11 @@
     "objects": [
         {"union": [
                 {"scaling": {
-                    "factors": [4, 4, 4],
+                    "factors": [2, 3, 4],
                     "subject": {
                         "sphere": {
-                            "position": [0, 0, 0],
-                            "radius":3.0,
+                            "position": [0, -2, 0],
+                            "radius":2.0,
                             "color": {
                                 "ambient": [1, 1, 1],
                                 "diffuse": [1, 1, 1],
@@ -85,7 +85,7 @@
                     "subject": {
                         "sphere": {
                             "position": [-5, -2, -1],
-                            "radius":6.0,
+                            "radius":5.0,
                             "color": {
                                 "ambient": [1, 1, 1],
                                 "diffuse": [1, 1, 1],
