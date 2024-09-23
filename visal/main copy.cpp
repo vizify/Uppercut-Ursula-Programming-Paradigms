@@ -1,0 +1,148 @@
+#include <iostream>
+#include <fstream>
+#include <jsoncpp/json/json.h>
+#include <vector>
+#include <limits>
+#include <opencv2/highgui/highgui.hpp>
+#include <opencv2/imgcodecs.hpp>
+
+#include "screen.hpp"
+#include "pointvec.hpp"
+#include "ray.hpp"
+#include "object.hpp"
+#include "source.hpp"
+#include "nonmem.hpp"
+
+using std::cout, std::endl, std::vector;
+
+int main(int argc, const char** argv) {
+    // Open the JSON file
+    std::ifstream file("input.json", std::ifstream::binary);
+
+    // Parse the JSON data
+    Json::Value root; //"root" is used to hold the whole json data after parsing
+    file >> root;
+
+        // Check if required keys exist
+    if (!root.isMember("screen") || !root["screen"].isMember("observer") || !root["screen"].isMember("position")) {
+        std::cerr << "Missing screen data" << endl;
+        return 1;
+    }
+    if (!root.isMember("medium") || !root["medium"].isMember("ambient")) {
+        std::cerr << "Missing medium data" << endl;
+        return 1;
+    }
+    if (!root.isMember("sources") || root["sources"].empty()) {
+        std::cerr << "Missing sources data" << endl;
+        return 1;
+    }
+    if (!root.isMember("objects") || root["objects"].empty()) {
+        std::cerr << "Missing objects data" << endl;
+        return 1;
+    }
+
+    // Screen data
+    cout << "Parsing screen data..." << endl;
+    Screen screen(root);
+    //cout << "screen pos: " << screen.position << endl;
+    cout << "Screen data parsed successfully." << endl;
+
+    // Medium data
+    cout << "Parsing medium data..." << endl;
+    Medium medium(root);
+    cout << "Medium data parsed successfully." << endl;
+
+    // Sources data
+    cout << "Parsing sources data..." << endl;
+    vector<Source> sources;
+    for(unsigned int i = 0; i < root["sources"].size(); ++i){
+        sources.push_back(Source(root["sources"][i]));
+    }
+    cout << "Sources data parsed successfully." << endl;
+
+    //Object data
+    cout << "Parsing objects data..." << endl;
+
+
+    // Color ambientLight(root["objects"][0]["union"][0]["scaling"]["subject"]["sphere"]["color"]);
+    // cout << "Ambient: " << ambientLight.ambient[0] << ", " << ambientLight.ambient[1] << ", " << ambientLight.ambient[2] << endl;
+
+    vector<Object*> objects;
+    vector<Color> ambientLight;
+    for (const auto& object : root["objects"]) {
+        for (const auto& unionObj : object["union"]) {
+            if (unionObj.isMember("scaling")) {
+                ambientLight.push_back(Color(unionObj["scaling"]["subject"]["sphere"]["color"]));
+                const auto& subject = unionObj["scaling"]["subject"];
+                if (subject.isMember("sphere")) {
+                    objects.push_back(new Sphere(subject["sphere"]));
+                    Sphere* sphPtr = dynamic_cast<Sphere*>(objects.back());
+                    if (sphPtr) {
+                        cout << "Radius: " << sphPtr->radius << endl;
+                    }
+                }
+            }
+        }
+    }
+    cout << "Objects data parsed successfully." << endl;
+
+    file.close();
+
+    vector<vector<Ray*>> rays;
+
+    rays.resize(screen.dimensions[1] * screen.dpi);
+    for (int i = 0; i < screen.dimensions[1] * screen.dpi; ++i){
+        rays[i].resize(screen.dimensions[0] * screen.dpi, nullptr);
+    }
+    // cout << rays.size() << endl;
+    // cout << rays[0].size() << endl;
+
+    //Create an OpenCV matrix to store the image
+
+    cv::Mat image(screen.dimensions[1] * screen.dpi, screen.dimensions[0] * screen.dpi, CV_8UC3, cv::Scalar(0, 0, 0));
+
+    for(size_t i = 0; i < rays.size(); ++i){
+        for(size_t j = 0; j < rays[i].size(); ++j){
+            rays[i][j] = new Ray(screen.observer, getRayDir(screen.observer, screen.pixels[i][j].position));
+        }
+    }
+
+
+    for(size_t i = 0; i < rays.size(); ++i){
+        for(size_t j = 0; j < rays[i].size(); ++j){
+            // cout << "ray " << i+1 << ", " << j+1 << ": " << rays[i][j]->direction << endl;
+            // cout << "pixel coordinates " << i+1 << ", " << j+1 << ": " << screen.pixels[i][j].position << endl;
+            Point intersection;
+            
+            if(objects[0]->intersect(rays[i][j]->origin, rays[i][j]->direction, intersection)){
+                Vector viewDir = getViewDirection(intersection, rays[i][j]->origin);
+                // cout << "pixel coordinates " << i+1 << ", " << j+1 << ": " << screen.pixels[i][j].position << endl;
+                // cout << "viewDir: "<< viewDir << endl;
+                Color colorAtIntersection = traceRay(*rays[i][j], objects, sources, ambientLight[0]);
+                // Color colorAtIntersection = objects[0]->getColorAtInter(intersection, viewDir, sources, ambientLight);
+                // cout << "Color at intersection: " << colorAtIntersection.diffuse[0] << ", " << colorAtIntersection.diffuse[1] << ", " << colorAtIntersection.diffuse[2] << endl;
+
+                image.at<cv::Vec3b>(i, j) = cv::Vec3b(
+                    static_cast<unsigned char>(colorAtIntersection.diffuse[2]),
+                    static_cast<unsigned char>(colorAtIntersection.diffuse[1]),
+                    static_cast<unsigned char>(colorAtIntersection.diffuse[0])
+                );
+                cout << "Imaged saved" << endl;
+            }
+        }
+    }
+
+    // Save the image as a PNG file
+    cv::imwrite("output.png", image);
+
+    //clean up dynamic allocation
+    for (auto& row : rays) {
+        for (auto& ray : row) {
+            delete ray;
+        }
+    }
+    for (auto& object : objects) {
+        delete object;
+    }   
+    return 0;
+}

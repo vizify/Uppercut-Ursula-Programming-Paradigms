@@ -39,7 +39,7 @@ bool Sphere::intersect(const Point& s, const Vector& d, Point& intersection) con
     double d_sc = d.scalar(sc);
     double sc_ns = sc.scalar(sc);
     double discrim = radius * radius + d_sc * d_sc - sc_ns;
-    cout << "discrim: " << discrim << endl;
+    // cout << "discrim: " << discrim << endl;
 
     if (discrim < 0){
         return false;
@@ -53,10 +53,10 @@ bool Sphere::intersect(const Point& s, const Vector& d, Point& intersection) con
             intersection = std::move(Point(s.coordinates[0] + t * d.coordinates[0], 
                                 s.coordinates[1] + t * d.coordinates[1], 
                                 s.coordinates[2] + t * d.coordinates[2]));
-            cout << "intersected" << endl;
+            // cout << "intersected" << endl;
             return true;
         }
-        cout << "not intersected" << endl;
+        // cout << "not intersected" << endl;
         return false;
     }
 }

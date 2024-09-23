@@ -112,14 +112,14 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
 
     //shadow ray tracing
     for(const auto& light : lightSources){
-        cout << "Checking shadow for light at position: " << light.position.coordinates[0] << ", " << light.position.coordinates[1] << ", " << light.position.coordinates[2] << endl;
+        // cout << "Checking shadow for light at position: " << light.position.coordinates[0] << ", " << light.position.coordinates[1] << ", " << light.position.coordinates[2] << endl;
         if(isInShadow(intersection, light, objects, hitObject)){
-            cout << "Intersection is in shadow." << endl;
+            // cout << "Intersection is in shadow." << endl;
             colorAtInter.diffuse *= 0.5;
             colorAtInter.specular *= 0.5;
         }
         else{
-            cout << "Intersection is not in shadow." << endl;
+            // cout << "Intersection is not in shadow." << endl;
         }
     }
     return colorAtInter;

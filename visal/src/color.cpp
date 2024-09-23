@@ -90,10 +90,10 @@ Color Color::calculateAmbient(const Color& ambientLight) const{
 Color Color::calculateDiffuse(const Color& lightColor, const Vector& l, const Vector&n) const{
     Color result;
     result.diffuse.resize(3);
-    cout << "original Color diffuse: " << lightColor.diffuse[0] << ", " << lightColor.diffuse[1] << ", " << lightColor.diffuse[2] << endl;
+    // cout << "original Color diffuse: " << lightColor.diffuse[0] << ", " << lightColor.diffuse[1] << ", " << lightColor.diffuse[2] << endl;
 
     double l_n = std::max(0.0, l.scalar(n));
-    cout << "l_n: " << l_n << endl;
+    // cout << "l_n: " << l_n << endl;
     for(int i = 0; i < 3; ++i){
         result.diffuse[i] = diffuse[i] * lightColor.diffuse[i] * l_n;
         // cout << "result.diffuse[" << i << "]: " << result.diffuse[i] << endl;
