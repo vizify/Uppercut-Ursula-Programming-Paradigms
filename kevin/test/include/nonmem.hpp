@@ -12,6 +12,8 @@
 using std::vector;
 
 struct Screen;
+struct Object;
+struct Ray;
 
 Vector getVec(const Point& a, const Point& b);
 
@@ -24,5 +26,7 @@ void renderScene(Screen& screen, const vector<Object*>& objects, const vector<So
 Point calculatePixPos(const Screen& screen, int x, int y);
 
 Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& lightSources, const Color& ambientLight);
+
+bool isInShadow(const Point& intersection, const Source& light, const vector<Object*>& objects, const Object* hitObject);
 
 #endif

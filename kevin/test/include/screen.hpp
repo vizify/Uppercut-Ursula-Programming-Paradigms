@@ -4,14 +4,15 @@
 #include <vector>
 #include <jsoncpp/json/json.h>
 #include <cmath>
+#include <ostream>
 
 #include "pointvec.hpp"
-#include "nonmem.hpp"
 #include "source.hpp"
-#include "object.hpp"
-#include "ray.hpp"
+#include "color.hpp"
 
 using std::vector;
+
+struct Screen;
 
 struct Pixel{
     Point position;

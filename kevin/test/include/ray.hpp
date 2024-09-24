@@ -1,11 +1,11 @@
 #ifndef RAY_HPP
 #define RAY_HPP
 
-#include "screen.hpp"
 #include "pointvec.hpp"
+#include "screen.hpp"
+#include "nonmem.hpp"
 
 struct Ray{
-
     Point origin;
     Vector direction;
 

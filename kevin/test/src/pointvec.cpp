@@ -1,3 +1,5 @@
+#include <cassert>
+
 #include "pointvec.hpp"
 
 //Point
@@ -10,10 +12,30 @@ Point::Point(double x, double y, double z): coordinates{x, y, z, 1.0f}{}
 Vector::Vector(): coordinates(4, 0){}
 Vector::Vector(double a, double b, double c): coordinates{a, b, c, 0}{}
 
+//Operator overloading
+
+std::ostream& operator<< (std::ostream& out, const Point& vec){
+        out << "[" << vec.coordinates[0] << ", " << vec.coordinates[1] << ", " << vec.coordinates[2] << "]";
+        return out;
+}
+
+std::ostream& operator<< (std::ostream& out, const Vector& vec){
+        out << "[" << vec.coordinates[0] << ", " << vec.coordinates[1] << ", " << vec.coordinates[2] << "]";
+        return out;
+}
+
 void Point::operator-=(const Point& other){
     for(int i = 0; i < 3; i++){
         this->coordinates[i] -= other.coordinates[i];
     }
+}
+
+Point Point::operator+ (const Vector& vec) const{
+    Point res = *this;
+    for(int i = 0; i < 3; i++){
+        res.coordinates[i] += vec.coordinates[i];
+    } 
+    return res;
 }
 
 Vector Vector::operator*(const double& n) const{
@@ -39,6 +61,8 @@ Vector Vector::operator+(const Vector& other) const{
     }
     return res;
 }
+
+//Methods definition
 
 double Vector::scalar(const Vector&other)const{
     assert(sizeof(coordinates)/sizeof(coordinates[0]) == 3);
