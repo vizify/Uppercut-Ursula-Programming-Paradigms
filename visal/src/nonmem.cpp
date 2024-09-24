@@ -116,24 +116,45 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
 
     //return def color of no hit
     if (!hitObject){
-        return Color();
+        return Color(); //defualt color (black)
     }
 
-    //calculate color at intersection point
+    //calculate view direction (from intersection point to viewer)
     Vector viewDir = getViewDirection(intersection, ray.origin);
+    //initialize the color at the intersection with ambient contribution
     Color colorAtInter = hitObject->getColorAtInter(intersection, viewDir, lightSources, ambientLight);
 
-    // Add ambient light contribution
     Sphere* sphere = dynamic_cast<Sphere*>(hitObject);
+    
     if (sphere) {
+        // Add ambient light contribution
         colorAtInter = sphere->getColorAtInter(intersection, viewDir, lightSources, ambientLight);
-        colorAtInter.diffuse += ambientLight.diffuse * sphere->color.ambient;
+        colorAtInter.ambient = sphere->color.calculateAmbient(ambientLight).ambient;
+        // colorAtInter.diffuse += ambientLight.diffuse * sphere->color.ambient;
+
+        //Iterate over light sources to add diffuse and specular components
         for (const auto& light : lightSources) {
+            //calculate diffuse lighting
+            Vector lightDir = getVec(intersection, light.position).unit();
+            Color diffuseComp = sphere->color.calculateDiffuse(Color(light.intensity), lightDir, getVec(intersection, sphere->position).unit());
+            for(int i = 0; i < 3; ++i){
+                colorAtInter.diffuse[i] += diffuseComp.diffuse[i];
+            }
+
+            //calculate specular lighting
+            Vector reflectDir = (getVec(intersection, sphere->position).unit() * (2 * getVec(intersection, sphere->position).unit().scalar(lightDir)) - lightDir).unit();
+            Color specularComp = sphere->color.calculateSpecular(Color(light.intensity), reflectDir, viewDir);
+            for(int i = 0; i < 3; ++i){
+                colorAtInter.specular[i] += specularComp.specular[i];
+            }
+
             // Shadow ray tracing
             if (isInShadow(intersection, light, objects, sphere)) {
                 // cout << "intersection is in shadow" << endl;
-                colorAtInter.diffuse *= 0.5;
-                colorAtInter.specular *= 0.5;
+                for(int i = 0; i < 3; ++i){
+                    colorAtInter.diffuse *= 0.5;
+                    colorAtInter.specular *= 0.5;
+                }
             }
             //else{
             // cout << "intersection not in shadow" << endl;

@@ -88,7 +88,7 @@ int main(int argc, const char** argv) {
             else if(unionObj.isMember("scaling") && unionObj["scaling"].isMember("alt_subject")){   //checks if the object has the member "alt_subject" inside the "scaling" member
                 const auto& altSubject = unionObj["scaling"]["alt_subject"];
                 if(altSubject.isMember("sphere")){ //checks if the object has the member "sphere"
-                    altAmbientLight.push_back(Color(unionObj["scaling"]["altSubject"]["sphere"]["color"]));
+                    altAmbientLight.push_back(Color(altSubject["sphere"]["color"]));
                     altObjects.push_back(new Sphere(altSubject["sphere"]));
                     Sphere* altSphPtr = dynamic_cast<Sphere*>(altObjects.back());
                     if(altSphPtr){
@@ -124,11 +124,26 @@ int main(int argc, const char** argv) {
 
     for(size_t i = 0; i < rays.size(); ++i){
         for(size_t j = 0; j < rays[i].size(); ++j){
+            Point intersection;
+            Object* closestObject = nullptr;
+            double closestT = std::numeric_limits<double>::max();
+
+            for (Object* obj : objects) {  // Iterate over all objects
+                Point tempIntersection;
+                if (obj->intersect(rays[i][j]->origin, rays[i][j]->direction, tempIntersection)) {
+                    // Compute t value to check the closest intersection
+                    double t = (tempIntersection.coordinates[0] - rays[i][j]->origin.coordinates[0]) / rays[i][j]->direction.coordinates[0];
+                    if (t < closestT) {
+                        closestT = t;
+                        intersection = tempIntersection;
+                        closestObject = obj;
+                    }
+                }
+            }
             // cout << "ray " << i+1 << ", " << j+1 << ": " << rays[i][j]->direction << endl;
             // cout << "pixel coordinates " << i+1 << ", " << j+1 << ": " << screen.pixels[i][j].position << endl;
-            Point intersection;
             
-            if(objects[0]->intersect(rays[i][j]->origin, rays[i][j]->direction, intersection)){
+            if(closestObject){
                 Vector viewDir = getViewDirection(intersection, rays[i][j]->origin);
                 // cout << "pixel coordinates " << i+1 << ", " << j+1 << ": " << screen.pixels[i][j].position << endl;
                 // cout << "viewDir: "<< viewDir << endl;
@@ -136,6 +151,7 @@ int main(int argc, const char** argv) {
                 // Color colorAtIntersection = objects[0]->getColorAtInter(intersection, viewDir, sources, ambientLight);
                 // cout << "Color at intersection: " << colorAtIntersection.diffuse[0] << ", " << colorAtIntersection.diffuse[1] << ", " << colorAtIntersection.diffuse[2] << endl;
 
+                //update image with the calculated color
                 image.at<cv::Vec3b>(i, j) = cv::Vec3b(
                     static_cast<unsigned char>(colorAtIntersection.diffuse[2]),
                     static_cast<unsigned char>(colorAtIntersection.diffuse[1]),
