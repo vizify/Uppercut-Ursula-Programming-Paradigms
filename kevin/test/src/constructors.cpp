@@ -2,7 +2,11 @@
 #include <cassert>
 
 #include "screen.hpp"
+#include "pointvec.hpp"
+#include "ray.hpp"
 #include "object.hpp"
+#include "source.hpp"
+#include "nonmem.hpp"
 
 using std::cout, std::endl;
 
@@ -40,12 +44,12 @@ using std::cout, std::endl;
 
 //Medium
 
-Medium::Medium():ambient(Color()), index(0), recursion(0){}
-Medium::Medium(Json::Value root):index(root["medium"]["index"].asInt()), recursion(root["medium"]["recursion"].asInt()){
-    for(unsigned int i = 0; i < 3 && i < root["medium"]["ambient"].size(); ++i){
-        ambient.ambient[i] = root["medium"]["ambient"][i].asDouble();
-    }
-}
+// Medium::Medium():ambient(Color()), index(0), recursion(0){}
+// Medium::Medium(Json::Value root):index(root["medium"]["index"].asInt()), recursion(root["medium"]["recursion"].asInt()){
+//     for(unsigned int i = 0; i < 3 && i < root["medium"]["ambient"].size(); ++i){
+//         ambient.ambient[i] = root["medium"]["ambient"][i].asDouble();
+//     }
+// }
 
 // //Source
 

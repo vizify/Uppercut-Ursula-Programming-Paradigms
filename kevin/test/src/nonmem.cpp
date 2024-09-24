@@ -1,59 +1,43 @@
 #include <limits>
 #include <vector>
 #include <cassert>
+#include <iostream>
 
 #include "nonmem.hpp"
-#include "pointvec.hpp"
 
-//Source
+using std::cout, std::endl;
 
-Source::Source():position(Point()), intensity(3,0){}
-Source::Source(Json::Value src){
-    for (unsigned int i = 0; i < 3 && i < src["position"].size(); ++i){
-        position.coordinates[i] = src["position"][i].asDouble();
-    }
-    for (const auto& inten : src["intensity"]){
-        intensity.push_back(inten.asInt());
-    }
+//Operator overloading
+
+vector<double> operator *(const vector<double>& vec, const double& scalar){
+    vector<double> res(vec.size());
+    std::transform(vec.begin(), vec.end(), res.begin(), [scalar](double val){
+        return val * scalar;
+    });
+    return res;
 }
 
-//Point
-
-Point::Point(): coordinates{0, 0, 0, 1}{}
-Point::Point(double x, double y, double z): coordinates{x, y, z, 1.0f}{}
-
-//Vector
-
-Vector::Vector(): coordinates(4, 0){}
-Vector::Vector(double a, double b, double c): coordinates{a, b, c, 0}{}
-
-//Color
-
-Color::Color():ambient(3, 0), diffuse(3, 0), specular(3, 0), reflected(3, 0), refracted(3, 0), shininess(1){}
-Color::Color(Json::Value clr):shininess(clr["shininess"].asInt()){
-    for (const auto& amb : clr["ambient"]){
-        ambient.push_back(amb.asInt());
-    }
-    for (const auto& dif : clr["diffuse"]){
-        diffuse.push_back(dif.asInt());
-    }
-    for (const auto& spec : clr["specular"]){
-        specular.push_back(spec.asInt());
-    }
-    for (const auto&refl : clr["reflected"]){
-        reflected.push_back(refl.asInt());
-    }
-    for (const auto&refr : clr["refracted"]){
-        refracted.push_back(refr.asInt());
-    }
+vector<double>& operator*=(vector<double>& vec, double scalar) {
+    std::transform(vec.begin(), vec.end(), vec.begin(), [scalar](double& val) {
+        return val * scalar;
+    });
+    return vec;
 }
-Color::Color(const vector<double>& intensity){
-    for(double value : intensity){
-        ambient.push_back(static_cast<int>(value * 255));
-        diffuse.push_back(static_cast<int>(value * 255));
-        specular.push_back(static_cast<int>(value * 255));
+
+vector<double> operator*(const vector<double>& vec, const vector<double>& vec2) {
+    vector<double> res(vec.size());
+    for (size_t i = 0; i < vec.size() && i < vec2.size(); ++i) {
+        res[i] = vec[i] * vec2[i];
     }
+    return res;
 }
+
+vector<double>& operator*=(vector<double>& vec, const vector<double>& vec2) {
+    vec = vec * vec2;
+    return vec;
+}
+
+//methods
 
 Vector getVec(const Point& a, const Point& b){
     Point res = a;
@@ -67,6 +51,25 @@ Vector getViewDirection(const Point& intersection, const Point& rayOrigin){
 
 Vector getRayDir(const Point& observer, const Point& screenPosition){
     return getVec(observer, screenPosition).unit();
+}
+
+void renderScene(Screen& screen, const vector<Object*>& objects, const vector<Source>& lightSources, const Color& ambientLight){
+    int width = screen.dimensions[0] * screen.dpi;
+    int height = screen.dimensions[1] * screen.dpi;
+
+    for(int y = 0; y < height; ++y){
+        for(int x = 0; x < width; ++x){
+            //calculate the pos of pixels in the screen
+            Point pixelPosition = calculatePixPos(screen, x, y);
+            //generate a ray through the pixel
+            Ray ray(screen.observer, getRayDir(screen.observer, pixelPosition));
+            //trace ray and set the color of the pixel
+            Color pixelColor = traceRay(ray, objects, lightSources, ambientLight);
+
+            //set color of pixel on the screen
+            screen.setPixCol(x, y, pixelColor);
+        }
+    }
 }
 
 Point calculatePixPos(const Screen& screen, int x, int y){
@@ -105,24 +108,33 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
 
     //calculate color at intersection point
     Vector viewDir = getViewDirection(intersection, ray.origin);
-    return hitObject->getColorAtInter(intersection, viewDir, lightSources, ambientLight);
-}
+    Color colorAtInter = hitObject->getColorAtInter(intersection, viewDir, lightSources, ambientLight);
 
-void renderScene(Screen& screen, const vector<Object*>& objects, const vector<Source>& lightSources, const Color& ambientLight){
-    int width = screen.dimensions[0] * screen.dpi;
-    int height = screen.dimensions[1] * screen.dpi;
-
-    for(int y = 0; y < height; ++y){
-        for(int x = 0; x < width; ++x){
-            //calculate the pos of pixels in the screen
-            Point pixelPosition = calculatePixPos(screen, x, y);
-            //generate a ray through the pixel
-            Ray ray(screen.observer, getRayDir(screen.observer, pixelPosition));
-            //trace ray and set the color of the pixel
-            Color pixelColor = traceRay(ray, objects, lightSources, ambientLight);
-
-            //set color of pixel on the screen
-            screen.setPixCol(x, y, pixelColor);
+    //shadow ray tracing
+    for(const auto& light : lightSources){
+        // cout << "Checking shadow for light at position: " << light.position.coordinates[0] << ", " << light.position.coordinates[1] << ", " << light.position.coordinates[2] << endl;
+        if(isInShadow(intersection, light, objects, hitObject)){
+            // cout << "Intersection is in shadow." << endl;
+            colorAtInter.diffuse *= 0.5;
+            colorAtInter.specular *= 0.5;
+        }
+        else{
+            // cout << "Intersection is not in shadow." << endl;
         }
     }
+    return colorAtInter;
+}
+
+bool isInShadow(const Point& intersection, const Source& light, const vector<Object*>& objects, const Object* hitObject){
+    Vector lightDir = getVec(intersection, light.position).unit();
+    Point shadowRayOrigin = intersection + lightDir * 1e-4;
+    Ray shadowRay(intersection, lightDir);
+
+    for(const auto& object : objects){
+        Point shadowIntersection;
+        if(object != hitObject && object->intersect(shadowRay.origin, shadowRay.direction, shadowIntersection)){
+            return true;
+        }
+    }
+    return false;
 }

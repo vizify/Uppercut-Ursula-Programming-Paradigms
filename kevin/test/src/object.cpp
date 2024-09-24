@@ -1,18 +1,10 @@
+#include <cassert>
+
 #include "object.hpp"
 
 //Object
 
 Object::~Object(){}
-
-//Point
-
-Point::Point(): coordinates{0, 0, 0, 1}{}
-Point::Point(double x, double y, double z): coordinates{x, y, z, 1.0f}{}
-
-//Vector
-
-Vector::Vector(): coordinates(4, 0){}
-Vector::Vector(double a, double b, double c): coordinates{a, b, c, 0}{}
 
 //Intersection
 
@@ -35,50 +27,10 @@ HalfSpace::HalfSpace(Json::Value hs):color(Color(hs["color"])), index(hs["index"
 
 Sphere::Sphere():radius(1.0), color(Color()), index(0), position(Point()){}
 Sphere::Sphere(Json::Value sph):radius(sph["radius"].asDouble()), index(sph["index"].asInt()), color(Color(sph["color"])){
-    assert(sph.isMember("position") && sph["position"].isArray() && sph["position"].size() == 3);
+    //assert(sph.isMember("position") && sph["position"].isArray() && sph["position"].size() == 3);
     position = Point(sph["position"][0].asDouble(),
                     sph["position"][1].asDouble(),
                     sph["position"][2].asDouble());
-}
-
-//Source
-
-Source::Source():position(Point()), intensity(3,0){}
-Source::Source(Json::Value src){
-    for (unsigned int i = 0; i < 3 && i < src["position"].size(); ++i){
-        position.coordinates[i] = src["position"][i].asDouble();
-    }
-    for (const auto& inten : src["intensity"]){
-        intensity.push_back(inten.asInt());
-    }
-}
-
-//Color
-
-Color::Color():ambient(3, 0), diffuse(3, 0), specular(3, 0), reflected(3, 0), refracted(3, 0), shininess(1){}
-Color::Color(Json::Value clr):shininess(clr["shininess"].asInt()){
-    for (const auto& amb : clr["ambient"]){
-        ambient.push_back(amb.asInt());
-    }
-    for (const auto& dif : clr["diffuse"]){
-        diffuse.push_back(dif.asInt());
-    }
-    for (const auto& spec : clr["specular"]){
-        specular.push_back(spec.asInt());
-    }
-    for (const auto&refl : clr["reflected"]){
-        reflected.push_back(refl.asInt());
-    }
-    for (const auto&refr : clr["refracted"]){
-        refracted.push_back(refr.asInt());
-    }
-}
-Color::Color(const vector<double>& intensity){
-    for(double value : intensity){
-        ambient.push_back(static_cast<int>(value * 255));
-        diffuse.push_back(static_cast<int>(value * 255));
-        specular.push_back(static_cast<int>(value * 255));
-    }
 }
 
 bool Sphere::intersect(const Point& s, const Vector& d, Point& intersection) const {
@@ -87,7 +39,7 @@ bool Sphere::intersect(const Point& s, const Vector& d, Point& intersection) con
     double d_sc = d.scalar(sc);
     double sc_ns = sc.scalar(sc);
     double discrim = radius * radius + d_sc * d_sc - sc_ns;
-    cout << discrim << endl;
+    // cout << "discrim: " << discrim << endl;
 
     if (discrim < 0){
         return false;
@@ -101,19 +53,21 @@ bool Sphere::intersect(const Point& s, const Vector& d, Point& intersection) con
             intersection = std::move(Point(s.coordinates[0] + t * d.coordinates[0], 
                                 s.coordinates[1] + t * d.coordinates[1], 
                                 s.coordinates[2] + t * d.coordinates[2]));
-            cout << "intersected" << endl;
+            // cout << "intersected" << endl;
             return true;
         }
-        cout << "not intersected" << endl;
+        // cout << "not intersected" << endl;
         return false;
     }
 }
 
 Color Sphere::getColorAtInter(const Point& intersection, const Vector& viewDir, const vector<Source>& lightSources, const Color& ambientLight) const{
     Color resultColor;
-
+    //Color colorAtInter = hitObject->getColorAtInter(intersection, viewDir, lightSources, ambientLight);
     //Ambient
     resultColor = color.calculateAmbient(ambientLight);
+
+    // cout << "Color: " << resultColor.ambient[0] << ", " << resultColor.ambient[1] << ", " << resultColor.ambient[2] << endl;
 
     //Normal at intersection point
     Vector normal = getVec(intersection, position).unit();
@@ -128,6 +82,7 @@ Color Sphere::getColorAtInter(const Point& intersection, const Vector& viewDir, 
         Vector r = (normal * (2 * normal.scalar(l)) - l).unit(); //reflection direction
 
         Color diffComp = color.calculateDiffuse(Color(light.intensity), l, normal);//diffuse component
+        // cout << "Color diffuse: " << resultColor.diffuse[0] << ", " << resultColor.diffuse[1] << ", " << resultColor.diffuse[2] << endl;
         for(int i = 0; i < 3; ++i){
             resultColor.diffuse[i] += diffComp.diffuse[i];
         }
@@ -137,6 +92,8 @@ Color Sphere::getColorAtInter(const Point& intersection, const Vector& viewDir, 
             resultColor.specular[i] += specComp.specular[i];
         }
     }
+
+    // cout << "Color: " << resultColor.ambient[0] << ", " << resultColor.ambient[1] << ", " << resultColor.ambient[2] << endl;
     return resultColor;
 }
 

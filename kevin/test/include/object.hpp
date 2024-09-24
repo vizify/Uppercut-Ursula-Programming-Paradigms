@@ -1,9 +1,10 @@
 #ifndef OBJECT_HPP
 #define OBJECT_HPP
 
-#include "screen.hpp"
 #include "pointvec.hpp"
+#include "screen.hpp"
 #include "source.hpp"
+#include "nonmem.hpp"
 
 
 struct Object{
