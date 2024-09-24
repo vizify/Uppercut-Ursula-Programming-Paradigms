@@ -37,6 +37,18 @@ vector<double>& operator*=(vector<double>& vec, const vector<double>& vec2) {
     return vec;
 }
 
+vector<double>& operator+=(std::vector<double>& lhs, const std::vector<double>& rhs) {
+    if (lhs.size() != rhs.size()) {
+        throw std::invalid_argument("Vectors must be of the same size");
+    }
+
+    for (size_t i = 0; i < lhs.size(); ++i) {
+        lhs[i] += rhs[i];
+    }
+
+    return lhs;
+}
+
 //methods
 
 Vector getVec(const Point& a, const Point& b){
@@ -53,7 +65,7 @@ Vector getRayDir(const Point& observer, const Point& screenPosition){
     return getVec(observer, screenPosition).unit();
 }
 
-void renderScene(Screen& screen, const vector<Object*>& objects, const vector<Source>& lightSources, const Color& ambientLight){
+void renderScene(Screen& screen, const vector<Object*>& mObjects,  const vector<Object*>& objects, const vector<Source>& lightSources, const Color& ambientLight){
     int width = screen.dimensions[0] * screen.dpi;
     int height = screen.dimensions[1] * screen.dpi;
 
@@ -73,12 +85,13 @@ void renderScene(Screen& screen, const vector<Object*>& objects, const vector<So
 }
 
 Point calculatePixPos(const Screen& screen, int x, int y){
-        double pixelWidth = 1.0 / screen.dpi;
+    //Calculating the pixel dimensions
+    double pixelWidth = 1.0 / screen.dpi;
     double pixelHeight = 1.0 / screen.dpi;
-
-    double screenX = screen.position.coordinates[0] + (x + 0.5) * pixelWidth;
+    //calculating the pixel positions (screenX and screenY are calculated by adding pixel's offset, scaled by its width and hight, to the screen's position)
+    double screenX = screen.position.coordinates[0] + (x + 0.5) * pixelWidth;   //0.5 offset centers the pixel
     double screenY = screen.position.coordinates[1] + (y + 0.5) * pixelHeight;
-    double screenZ = screen.position.coordinates[2];
+    double screenZ = screen.position.coordinates[2];    //screenZ remained unchanged
     
     return Point(screenX, screenY, screenZ);
 }
@@ -92,7 +105,7 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
     for(const auto& object:objects){
         Point tempIntersection;
         if(object->intersect(ray.origin, ray.direction, tempIntersection)){
-            double t = (tempIntersection.coordinates[0] - ray.origin.coordinates[0] / ray.direction.coordinates[0]);
+            double t = (tempIntersection.coordinates[0] - ray.origin.coordinates[0]) / ray.direction.coordinates[0];
             if(t < closestT){
                 closestT = t;
                 intersection = tempIntersection;
@@ -110,29 +123,35 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
     Vector viewDir = getViewDirection(intersection, ray.origin);
     Color colorAtInter = hitObject->getColorAtInter(intersection, viewDir, lightSources, ambientLight);
 
-    //shadow ray tracing
-    for(const auto& light : lightSources){
-        // cout << "Checking shadow for light at position: " << light.position.coordinates[0] << ", " << light.position.coordinates[1] << ", " << light.position.coordinates[2] << endl;
-        if(isInShadow(intersection, light, objects, hitObject)){
-            // cout << "Intersection is in shadow." << endl;
-            colorAtInter.diffuse *= 0.5;
-            colorAtInter.specular *= 0.5;
-        }
-        else{
-            // cout << "Intersection is not in shadow." << endl;
+    // Add ambient light contribution
+    Sphere* sphere = dynamic_cast<Sphere*>(hitObject);
+    if (sphere) {
+        colorAtInter = sphere->getColorAtInter(intersection, viewDir, lightSources, ambientLight);
+        colorAtInter.diffuse += ambientLight.diffuse * sphere->color.ambient;
+        for (const auto& light : lightSources) {
+            // Shadow ray tracing
+            if (isInShadow(intersection, light, objects, sphere)) {
+                // cout << "intersection is in shadow" << endl;
+                colorAtInter.diffuse *= 0.5;
+                colorAtInter.specular *= 0.5;
+            }
+            //else{
+            // cout << "intersection not in shadow" << endl;
+            //}
         }
     }
     return colorAtInter;
 }
 
-bool isInShadow(const Point& intersection, const Source& light, const vector<Object*>& objects, const Object* hitObject){
+
+bool isInShadow(const Point& intersection, const Source& light, const vector<Object*>& objects, const Object* hitObject) {
     Vector lightDir = getVec(intersection, light.position).unit();
     Point shadowRayOrigin = intersection + lightDir * 1e-4;
-    Ray shadowRay(intersection, lightDir);
+    Ray shadowRay(shadowRayOrigin, lightDir);
 
-    for(const auto& object : objects){
+    for (const auto& object : objects) {
         Point shadowIntersection;
-        if(object != hitObject && object->intersect(shadowRay.origin, shadowRay.direction, shadowIntersection)){
+        if (object != hitObject && object->intersect(shadowRay.origin, shadowRay.direction, shadowIntersection)) {
             return true;
         }
     }

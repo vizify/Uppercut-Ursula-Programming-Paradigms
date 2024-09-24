@@ -1,7 +1,7 @@
 {
     "screen": {
-        "dpi": 160,
-        "dimensions": [4, 2],
+        "dpi": 110,
+        "dimensions": [8, 4],
         "position": [-2, -2, -10],
         "observer": [0, 0, -20]
     },
@@ -14,7 +14,7 @@
 
     "sources": [
         {
-            "position": [-1, -20, -30],
+            "position": [-1, -1, -10],
             "intensity": [1, 1, 1]
         }
     ],
@@ -25,11 +25,11 @@
                     "factors": [2, 3, 4],
                     "subject": {
                         "sphere": {
-                            "position": [0, -2, 0],
-                            "radius":2.0,
+                            "position": [2, 0, 0],
+                            "radius":3,
                             "color": {
-                                "ambient": [1, 1, 1],
-                                "diffuse": [1, 1, 1],
+                                "ambient": [1, 0, 1],
+                                "diffuse": [1, 1, 0],
                                 "specular": [1, 1, 1],
                                 "reflected": [1, 1, 1],
                                 "refracted": [1, 1, 1],
@@ -84,17 +84,17 @@
                     "factors": [5, 5, 5],
                     "subject": {
                         "sphere": {
-                            "position": [-5, -2, -1],
-                            "radius":5.0,
+                            "position": [-2, -2, -1],
+                            "radius":2.0,
                             "color": {
-                                "ambient": [1, 1, 1],
-                                "diffuse": [1, 1, 1],
+                                "ambient": [0, 1, 1],
+                                "diffuse": [0, 0, 1],
                                 "specular": [1, 1, 1],
                                 "reflected": [1, 1, 1],
                                 "refracted": [1, 1, 1],
                                 "shininess": 1
                                 },
-                            "index": 1
+                            "index": 2
                             }
                         }
                     }

@@ -6,8 +6,8 @@
 #include <opencv2/highgui/highgui.hpp>
 #include <opencv2/imgcodecs.hpp>
 
-#include "screen.hpp"
 #include "pointvec.hpp"
+#include "screen.hpp"
 #include "ray.hpp"
 #include "object.hpp"
 #include "source.hpp"
@@ -23,7 +23,7 @@ int main(int argc, const char** argv) {
     Json::Value root; //"root" is used to hold the whole json data after parsing
     file >> root;
 
-        // Check if required keys exist
+    // Check if required keys exist
     if (!root.isMember("screen") || !root["screen"].isMember("observer") || !root["screen"].isMember("position")) {
         std::cerr << "Missing screen data" << endl;
         return 1;
@@ -68,17 +68,31 @@ int main(int argc, const char** argv) {
     // cout << "Ambient: " << ambientLight.ambient[0] << ", " << ambientLight.ambient[1] << ", " << ambientLight.ambient[2] << endl;
 
     vector<Object*> objects;
+    vector<Object*> altObjects;
     vector<Color> ambientLight;
+    vector<Color> altAmbientLight;
     for (const auto& object : root["objects"]) {
         for (const auto& unionObj : object["union"]) {
-            if (unionObj.isMember("scaling")) {
-                ambientLight.push_back(Color(unionObj["scaling"]["subject"]["sphere"]["color"]));
+            //parsing all 
+            if (unionObj.isMember("scaling")) { //checks if the object has a member "scaling"
                 const auto& subject = unionObj["scaling"]["subject"];
-                if (subject.isMember("sphere")) {
+                if (subject.isMember("sphere")) {   //checks if the object has the member "sphere"
+                    ambientLight.push_back(Color(unionObj["scaling"]["subject"]["sphere"]["color"]));
                     objects.push_back(new Sphere(subject["sphere"]));
                     Sphere* sphPtr = dynamic_cast<Sphere*>(objects.back());
                     if (sphPtr) {
                         cout << "Radius: " << sphPtr->radius << endl;
+                    }
+                }
+            }
+            else if(unionObj.isMember("scaling") && unionObj["scaling"].isMember("alt_subject")){   //checks if the object has the member "alt_subject" inside the "scaling" member
+                const auto& altSubject = unionObj["scaling"]["alt_subject"];
+                if(altSubject.isMember("sphere")){ //checks if the object has the member "sphere"
+                    altAmbientLight.push_back(Color(unionObj["scaling"]["altSubject"]["sphere"]["color"]));
+                    altObjects.push_back(new Sphere(altSubject["sphere"]));
+                    Sphere* altSphPtr = dynamic_cast<Sphere*>(altObjects.back());
+                    if(altSphPtr){
+                        cout << "Radius: " << altSphPtr->radius << endl;
                     }
                 }
             }
@@ -127,7 +141,7 @@ int main(int argc, const char** argv) {
                     static_cast<unsigned char>(colorAtIntersection.diffuse[1]),
                     static_cast<unsigned char>(colorAtIntersection.diffuse[0])
                 );
-                cout << "Imaged saved" << endl;
+                // cout << "Imaged saved" << endl;
             }
         }
     }
@@ -143,6 +157,10 @@ int main(int argc, const char** argv) {
     }
     for (auto& object : objects) {
         delete object;
-    }   
+    }  
+    
+    for (auto& object : altObjects) {
+        delete object;
+    }    
     return 0;
 }

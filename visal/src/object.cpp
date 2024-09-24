@@ -13,8 +13,8 @@ Intersection::Intersection(Json::Value intrs):scaling(Scaling(intrs["scaling"]))
 
 //Halfspace
 
-HalfSpace::HalfSpace():position(Point()), normal(Vector()), color(Color()), index(0){}
-HalfSpace::HalfSpace(Json::Value hs):color(Color(hs["color"])), index(hs["index"].asInt()){
+HalfSpace::HalfSpace():position(Point()), normal(Vector()), index(0), color(Color()){}
+HalfSpace::HalfSpace(Json::Value hs):index(hs["index"].asInt()), color(Color(hs["color"])){
     for (unsigned int i = 0; i < 3 && i < hs["position"].size(); ++i){
         position.coordinates[i] = hs["position"][i].isDouble();
     }
@@ -25,7 +25,7 @@ HalfSpace::HalfSpace(Json::Value hs):color(Color(hs["color"])), index(hs["index"
 
 //Sphere
 
-Sphere::Sphere():radius(1.0), color(Color()), index(0), position(Point()){}
+Sphere::Sphere():radius(1.0), position(Point()), index(0), color(Color()){}
 Sphere::Sphere(Json::Value sph):radius(sph["radius"].asDouble()), index(sph["index"].asInt()), color(Color(sph["color"])){
     //assert(sph.isMember("position") && sph["position"].isArray() && sph["position"].size() == 3);
     position = Point(sph["position"][0].asDouble(),
@@ -34,29 +34,34 @@ Sphere::Sphere(Json::Value sph):radius(sph["radius"].asDouble()), index(sph["ind
 }
 
 bool Sphere::intersect(const Point& s, const Vector& d, Point& intersection) const {
+    // Calculate the vector from the ray origin to the sphere's center
     Vector sc = getVec(s, position);
-    //cout << "got position" << endl;
+
+    // Calculate the dot products needed for the quadratic equation
     double d_sc = d.scalar(sc);
     double sc_ns = sc.scalar(sc);
-    double discrim = radius * radius + d_sc * d_sc - sc_ns;
-    // cout << "discrim: " << discrim << endl;
 
-    if (discrim < 0){
+    // Calculate the discriminant of the quadratic equation
+    double discrim = radius * radius + d_sc * d_sc - sc_ns;
+
+    // Check for intersection
+    if (discrim < 0) {
         return false;
-    } else{
+    } else {
+        // Calculate the two possible intersection points
         double sqrt_discrim = sqrt(discrim);
         double t1 = d_sc + sqrt_discrim;
         double t2 = d_sc - sqrt_discrim;
 
+        // Select the closest positive intersection
         double t = (t1 > 0 && t2 > 0) ? std::min(t1, t2) : std::max(t1, t2);
-        if (t > 0){
-            intersection = std::move(Point(s.coordinates[0] + t * d.coordinates[0], 
-                                s.coordinates[1] + t * d.coordinates[1], 
-                                s.coordinates[2] + t * d.coordinates[2]));
-            // cout << "intersected" << endl;
+        if (t > 0) {
+            // Calculate the intersection point
+            intersection = Point(s.coordinates[0] + t * d.coordinates[0], 
+                                 s.coordinates[1] + t * d.coordinates[1], 
+                                 s.coordinates[2] + t * d.coordinates[2]);
             return true;
         }
-        // cout << "not intersected" << endl;
         return false;
     }
 }
