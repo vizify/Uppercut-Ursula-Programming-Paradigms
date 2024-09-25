@@ -146,17 +146,14 @@ int main(int argc, const char** argv) {
                 
                 if(closestObject){
                     Vector viewDir = getViewDirection(intersection, rays[i][j]->origin);
-                    // cout << "pixel coordinates " << i+1 << ", " << j+1 << ": " << screen.pixels[i][j].position << endl;
-                    // cout << "viewDir: "<< viewDir << endl;
+
                     Color colorAtIntersection = traceRay(*rays[i][j], objects, sources, ambientLight[0]);
-                    // Color colorAtIntersection = objects[0]->getColorAtInter(intersection, viewDir, sources, ambientLight);
-                    // cout << "Color at intersection: " << colorAtIntersection.diffuse[0] << ", " << colorAtIntersection.diffuse[1] << ", " << colorAtIntersection.diffuse[2] << endl;
 
                     //update image with the calculated color
                     image.at<cv::Vec3b>(i, j) = cv::Vec3b(
-                        static_cast<unsigned char>(std::min(255, static_cast<int>(colorAtIntersection.diffuse[0] + colorAtIntersection.specular[0] + colorAtIntersection.ambient[0]))),
-                        static_cast<unsigned char>(std::min(255, static_cast<int>(colorAtIntersection.diffuse[1] + colorAtIntersection.specular[1] + colorAtIntersection.ambient[1]))),
-                        static_cast<unsigned char>(std::min(255, static_cast<int>(colorAtIntersection.diffuse[0] + colorAtIntersection.specular[0] + colorAtIntersection.ambient[0])))
+                        static_cast<unsigned char>(std::min(255, static_cast<int>(colorAtIntersection.ambient[2]))),
+                        static_cast<unsigned char>(std::min(255, static_cast<int>(colorAtIntersection.ambient[1]))),
+                        static_cast<unsigned char>(std::min(255, static_cast<int>(colorAtIntersection.ambient[0])))
                     );
                     // cout << "Imaged saved" << endl;
                 }

@@ -2,8 +2,6 @@
 #include <vector>
 #include <cassert>
 #include <iostream>
-#include <opencv2/highgui/highgui.hpp>
-#include <opencv2/imgcodecs.hpp>
 
 #include "nonmem.hpp"
 
@@ -67,37 +65,24 @@ Vector getRayDir(const Point& observer, const Point& screenPosition){
     return getVec(observer, screenPosition).unit();
 }
 
-// void renderScene(Screen& screen, const vector<Object*>& mObjects,  const vector<Object*>& objects, const vector<Source>& lightSources, const Color& ambientLight){
-//     int width = screen.dimensions[0] * screen.dpi;
-//     int height = screen.dimensions[1] * screen.dpi;
+void renderScene(Screen& screen, const vector<Object*>& mObjects,  const vector<Object*>& objects, const vector<Source>& lightSources, const Color& ambientLight){
+    int width = screen.dimensions[0] * screen.dpi;
+    int height = screen.dimensions[1] * screen.dpi;
 
-//     //Create an OpenCV matrix to store the image
-//     cv::Mat image(height, width, CV_8UC3, cv::Scalar(0, 0, 0));
+    for(int y = 0; y < height; ++y){
+        for(int x = 0; x < width; ++x){
+            //calculate the pos of pixels in the screen
+            Point pixelPosition = calculatePixPos(screen, x, y);
+            //generate a ray through the pixel
+            Ray ray(screen.observer, getRayDir(screen.observer, pixelPosition));
+            //trace ray and set the color of the pixel
+            Color pixelColor = traceRay(ray, objects, lightSources, ambientLight);
 
-//     //loop through every pixel
-//     for(int y = 0; y < height; ++y){
-//         for(int x = 0; x < width; ++x){
-//             //calculate the pos of pixels in the screen
-//             Point pixelPosition = calculatePixPos(screen, x, y);
-//             //generate a ray through the pixel
-//             Ray ray(screen.observer, getRayDir(screen.observer, pixelPosition));
-//             //trace ray and set the color of the pixel
-//             Color pixelColor = traceRay(ray, objects, lightSources, ambientLight);
-
-//             // Update the image with the calculated color
-//             image.at<cv::Vec3b>(y, x) = cv::Vec3b(
-//                 static_cast<unsigned char>(pixelColor.diffuse[2]),
-//                 static_cast<unsigned char>(pixelColor.diffuse[1]),
-//                 static_cast<unsigned char>(pixelColor.diffuse[0])
-//             );
-
-//             //set color of pixel on the screen
-//             // screen.setPixCol(x, y, pixelColor);
-//         }
-//     }
-//     // Save the image as a PNG file
-//     cv::imwrite("output.png", image);
-// }
+            //set color of pixel on the screen
+            screen.setPixCol(x, y, pixelColor);
+        }
+    }
+}
 
 Point calculatePixPos(const Screen& screen, int x, int y){
     //Calculating the pixel dimensions
@@ -138,15 +123,12 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
     Vector viewDir = getViewDirection(intersection, ray.origin);
 
     //initialize the color at the intersection with ambient contribution
-    Color finalColor = hitObject->getColorAtInter(intersection, viewDir, lightSources, ambientLight);
+    Color finalColor;
 
     Sphere* sphere = dynamic_cast<Sphere*>(hitObject);
     
     if (sphere) {
-        // Add ambient light contribution
-        finalColor.ambient = sphere->color.calculateAmbient(ambientLight).ambient;
-        // finalColor.diffuse += ambientLight.diffuse * sphere->color.ambient;
-
+        finalColor = sphere->getColorAtInter(intersection, viewDir, lightSources, ambientLight);
         //Iterate over light sources to add diffuse and specular components
         for (const auto& light : lightSources) {
             //calculate light direction
@@ -161,7 +143,7 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
                 continue; //skips to the next light source if this one is blocked
             }
 
-            //calculate diffuse lighting (based on Lambert's cosine law)
+            // calculate diffuse lighting (based on Lambert's cosine law)
             Color diffuseComp = sphere->color.calculateDiffuse(Color(light.intensity), lightDir, getVec(intersection, sphere->position).unit());
             for(int i = 0; i < 3; ++i){
                 finalColor.diffuse[i] += diffuseComp.diffuse[i]; //Accumulate diffuse light contribution
@@ -173,9 +155,9 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
             for(int i = 0; i < 3; ++i){
                 finalColor.specular[i] += specularComp.specular[i]; //Accumulate specular light contribution
             }
-            //else{
+            // else{
             // cout << "intersection not in shadow" << endl;
-            //}
+            // }
         }
     }
     return finalColor;
@@ -194,4 +176,8 @@ bool isInShadow(const Point& intersection, const Source& light, const vector<Obj
         }
     }
     return false; //No object blocks the light source
+}
+
+double colorComb(const double& one, const double& two){
+    return 1 - (1 - one) * (1 - two);
 }
