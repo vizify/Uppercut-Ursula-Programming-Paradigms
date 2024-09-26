@@ -2,7 +2,7 @@
 #define COLOR_HPP
 
 #include <vector>
-#include <jsoncpp/json/json.h>
+#include <json/json.h>
 
 #include "pointvec.hpp"
 
