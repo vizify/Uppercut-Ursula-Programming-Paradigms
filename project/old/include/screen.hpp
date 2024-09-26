@@ -1,38 +1,40 @@
 #ifndef HEADER_HPP
 #define HEADER_HPP
 
-#include <iostream>
-#include <fstream>
 #include <vector>
 #include <jsoncpp/json/json.h>
 #include <cmath>
-#include "pointvec.hpp"
-#include "get.hpp"
-#include "source.hpp"
-#include "object.hpp"
+#include <ostream>
 
+#include "pointvec.hpp"
+#include "source.hpp"
+#include "color.hpp"
 
 using std::vector;
 
-class Screen{
-public:
+struct Screen;
+
+struct Pixel{
+    Point position;
+    Color color;
+
+    Pixel();
+    Pixel(Screen scr, Color col = Color(), int dpi = 1);
+};
+
+struct Screen{
     int dpi;
     vector<int> dimensions;
     Point position;
     Point observer;
+    vector<vector<Pixel>> pixels; //2D vector of pixels (representing a 2D screen)
 
     Screen();
     Screen(Json::Value root);
-};
 
-class Medium{
-public:
-    Color ambient;
-    int index;
-    int recursion;
-
-    Medium();
-    Medium(Json::Value root);
+    void initPix();
+    void setPixCol(int x, int y, const Color& color);
+    Color getPixCol(int x, int y) const;
 };
 
 

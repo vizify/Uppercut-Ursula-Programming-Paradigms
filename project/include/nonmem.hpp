@@ -29,4 +29,6 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
 
 bool isInShadow(const Point& intersection, const Source& light, const vector<Object*>& objects, const Object* hitObject);
 
+double colorComb(const double& one, const double& two);
+
 #endif

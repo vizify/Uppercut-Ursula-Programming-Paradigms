@@ -6,6 +6,6 @@ Source::Source(Json::Value src){
         position.coordinates[i] = src["position"][i].asDouble();
     }
     for (const auto& inten : src["intensity"]){
-        intensity.push_back(inten.asInt());
+        intensity.push_back(inten.asDouble());
     }
 }

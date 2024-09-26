@@ -81,6 +81,9 @@ double Vector::norm()const{
 
 Vector Vector::unit()const{
     double n = norm();
+    if(n == 0){
+        throw std::runtime_error("zero vector cannot be normalized.");
+    }
     return Vector(coordinates[0]/n, coordinates[1]/n, coordinates[2]/n);
 }
 

@@ -1,12 +1,17 @@
 #ifndef OBJECT_HPP
 #define OBJECT_HPP
-#include "screen.hpp"
+
 #include "pointvec.hpp"
+#include "screen.hpp"
+#include "source.hpp"
+#include "nonmem.hpp"
 
 
-class Object{
-public:
+struct Object{
+    virtual ~Object();
     virtual bool intersect(const Point& s, const Vector& d, Point& intersection) const = 0;
+    virtual Color getColorAtInter(const Point& intersection, const Vector& viewDir, const vector<Source>& lightSources, const Color& ambientLight) const = 0;
+
     // Union unionObj;
     // Intersection intersectionObj;
     // Difference differenceObj;
@@ -15,20 +20,19 @@ public:
     // Object(Json::Value root);
 };
 
-class Sphere : public Object{
-public:
+struct Sphere : Object{
     Point position;
     double radius;
-    Color color;
     int index;
+    Color color;
 
     Sphere();
     Sphere(Json::Value sph);
     bool intersect(const Point& s, const Vector& d, Point& intersection) const override;
-    Color getColorAtInter(const Point& intersection, const Vector& viewDir, const vector<Source>& lightSources, const Color& ambientLight) const;
+    Color getColorAtInter(const Point& intersection, const Vector& viewDir, const vector<Source>& lightSources, const Color& ambientLight) const override;
 };
 
-class Scaling{
+struct Scaling{
 public:
     vector<int> factors;
     Sphere subject;
@@ -37,8 +41,7 @@ public:
     Scaling(Json::Value scl);
 };
 
-class HalfSpace : public Object{
-public:
+struct HalfSpace : Object{
     Point position;
     Vector normal;
     Color color;
@@ -47,10 +50,10 @@ public:
     HalfSpace();
     HalfSpace(Json::Value hs);
     bool intersect(const Point& s, const Vector& d, Point& intersection) const override;
+    Color getColorAtInter(const Point& intersection, const Vector& viewDir, const vector<Source>& lightSources, const Color& ambientLight) const override;
 };
 
-class Translation{
-public:
+struct Translation{
     vector<double> factors;
     HalfSpace subject;
 
@@ -58,8 +61,7 @@ public:
     Translation(Json::Value trnsl);
 };
 
-class Rotation{
-public:
+struct Rotation{
     double angle;
     Vector direction;
     Sphere subject;
@@ -68,8 +70,7 @@ public:
     Rotation(Json::Value rot);
 };
 
-class Union{
-public:
+struct Union{
     Scaling scaling;
     Translation translation;
 
@@ -77,8 +78,7 @@ public:
     Union(Json::Value un);
 };
 
-class Intersection{
-public:
+struct Intersection{
     Scaling scaling;
     Translation translation;
 
@@ -86,8 +86,7 @@ public:
     Intersection(Json::Value intrs);
 };
 
-class Difference{
-public:
+struct Difference{
     Scaling scaling;
     Translation translation;
 

@@ -8,6 +8,8 @@
 
 
 struct Object{
+public:
+    
     virtual ~Object();
     virtual bool intersect(const Point& s, const Vector& d, Point& intersection) const = 0;
     virtual Color getColorAtInter(const Point& intersection, const Vector& viewDir, const vector<Source>& lightSources, const Color& ambientLight) const = 0;
@@ -21,8 +23,8 @@ struct Object{
 };
 
 struct Sphere : Object{
-    Point position;
     double radius;
+    Point position;
     int index;
     Color color;
 
@@ -44,8 +46,8 @@ public:
 struct HalfSpace : Object{
     Point position;
     Vector normal;
-    Color color;
     int index;
+    Color color;
 
     HalfSpace();
     HalfSpace(Json::Value hs);
