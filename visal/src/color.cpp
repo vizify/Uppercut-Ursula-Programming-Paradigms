@@ -5,7 +5,7 @@
 Color::Color():ambient(3, 0), diffuse(3, 0), specular(3, 0), reflected(3, 0), refracted(3, 0), shininess(1){}
 Color::Color(Json::Value clr):shininess(clr["shininess"].asInt()){
     for (const auto& amb : clr["ambient"]){
-        ambient.push_back(amb.asDouble());
+        ambient.push_back(1 - amb.asDouble());
     }
     for (const auto& dif : clr["diffuse"]){
         diffuse.push_back(dif.asDouble());
@@ -22,7 +22,7 @@ Color::Color(Json::Value clr):shininess(clr["shininess"].asInt()){
 }
 Color::Color(const vector<double>& intensity){
     for(double value : intensity){
-        ambient.push_back(value * 255);
+        ambient.push_back((1 - value)* 255);
         diffuse.push_back(value * 255);
         specular.push_back(value * 255);
     }
@@ -58,7 +58,7 @@ Color Color::calculateSpecular(const Color& lightColor, const Vector& r, const V
     result.specular.resize(3);
 
     double r_v = std::max(0.0, r.scalar(v));
-    double specularFactor = std::pow(r_v, shininess);
+    double specularFactor = std::pow(r_v, 3 * shininess);
     for(int i = 0; i < 3; ++i){
         result.specular[i] = specular[i] * lightColor.specular[i] * specularFactor;
     }

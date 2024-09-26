@@ -116,7 +116,7 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
 
     //return def color of no hit
     if (!hitObject){
-        return Color(); //defualt color (black)
+        return Color(); //default color (black)
     }
 
     //calculate view direction (from intersection point to viewer)
@@ -124,9 +124,9 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
 
     //initialize the color at the intersection with ambient contribution
     Color finalColor;
-
-    Sphere* sphere = dynamic_cast<Sphere*>(hitObject);
     
+    //Check if the hit object is a sphere
+    Sphere* sphere = dynamic_cast<Sphere*>(hitObject);
     if (sphere) {
         finalColor = sphere->getColorAtInter(intersection, viewDir, lightSources, ambientLight);
         //Iterate over light sources to add diffuse and specular components
@@ -152,6 +152,42 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
             //calculate specular lighting
             Vector reflectDir = (getVec(intersection, sphere->position).unit() * (2 * getVec(intersection, sphere->position).unit().scalar(lightDir)) - lightDir).unit();
             Color specularComp = sphere->color.calculateSpecular(Color(light.intensity), reflectDir, viewDir);
+            for(int i = 0; i < 3; ++i){
+                finalColor.specular[i] += specularComp.specular[i]; //Accumulate specular light contribution
+            }
+            // else{
+            // cout << "intersection not in shadow" << endl;
+            // }
+        }
+    }
+
+    //Checks if the hit object is a half space
+    HalfSpace* halfSpace = dynamic_cast<HalfSpace*>(hitObject);
+    if (halfSpace){
+        finalColor = halfSpace->getColorAtInter(intersection, viewDir, lightSources, ambientLight);
+        //iterates over all light sources;
+        for (const auto& light : lightSources) {
+            //calculate light direction
+            Vector lightDir = getVec(intersection, light.position).unit();
+            
+            //shadow ray tracing
+            if(isInShadow(intersection, light, objects, halfSpace)){
+                for(int i = 0; i < 3; ++i){
+                    finalColor.diffuse[i] *= 0.5; //half the intensity
+                    finalColor.specular[i] *= 0.5;
+                }
+                continue; //skips to the next light source if this one is blocked
+            }
+
+            // calculate diffuse lighting (based on Lambert's cosine law)
+            Color diffuseComp = halfSpace->color.calculateDiffuse(Color(light.intensity), lightDir, getVec(intersection, halfSpace->position).unit());
+            for(int i = 0; i < 3; ++i){
+                finalColor.diffuse[i] += diffuseComp.diffuse[i]; //Accumulate diffuse light contribution
+            }
+
+            //calculate specular lighting
+            Vector reflectDir = (getVec(intersection, halfSpace->position).unit() * (2 * getVec(intersection, halfSpace->position).unit().scalar(lightDir)) - lightDir).unit();
+            Color specularComp = halfSpace->color.calculateSpecular(Color(light.intensity), reflectDir, viewDir);
             for(int i = 0; i < 3; ++i){
                 finalColor.specular[i] += specularComp.specular[i]; //Accumulate specular light contribution
             }

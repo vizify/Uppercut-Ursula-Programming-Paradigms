@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <jsoncpp/json/json.h>
+//#include <json/json.h> //for MacOS
 #include <cmath>
 #include <ostream>
 

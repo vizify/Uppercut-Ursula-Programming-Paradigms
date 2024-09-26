@@ -1,7 +1,7 @@
 # Compiler
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall -g `pkg-config --cflags opencv4`
-LDFLAGS = `pkg-config --libs opencv4` -ljsoncpp
+CXXFLAGS = -std=c++17 -Wall -g `pkg-config --cflags opencv4 jsoncpp`
+LDFLAGS = `pkg-config --libs opencv4 jsoncpp` -ljsoncpp
 
 # Directories
 INCLUDE_DIR = include

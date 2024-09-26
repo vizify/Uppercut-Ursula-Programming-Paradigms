@@ -16,17 +16,45 @@ Intersection::Intersection(Json::Value intrs):scaling(Scaling(intrs["scaling"]))
 
 HalfSpace::HalfSpace():position(Point()), normal(Vector()), index(0), color(Color()){}
 HalfSpace::HalfSpace(Json::Value hs):index(hs["index"].asInt()), color(Color(hs["color"])){
-    for (unsigned int i = 0; i < 3 && i < hs["position"].size(); ++i){
-        position.coordinates[i] = hs["position"][i].isDouble();
+    position = Point(hs["position"][0].asDouble(),
+                    hs["position"][1].asDouble(),
+                    hs["position"][2].asDouble());
+    normal = Vector(hs["normal"][0].asDouble(),
+                    hs["normal"][1].asDouble(),
+                    hs["normal"][2].asDouble());
+}
+
+bool HalfSpace::intersect(const Point& s, const Vector& d, Point& intersection) const {
+    //Compute the dot product of normal and the ray direction
+    double n_d = normal.scalar(d);
+
+    //check if ray is parallel to plane
+    if (std::abs(n_d) < 1e-6){
+        //check if the source point S lies on the plane
+        double n_s = normal.scalar(getVec(Point(), s));
+    if((n_s == normal.scalar(getVec(Point(), position))) < 1e-6){
+            intersection = s; //intersection is at the ray's origin
+            return true;
+        }
+        //otherwise, there is no intersection
+        return false;
     }
-    for (unsigned int i = 0; i < 3 && i < hs["normal"].size(); ++i){
-        normal.coordinates[i] = hs["normal"][i].isDouble();
+
+    double t = (normal.scalar(getVec(Point(), position)) - normal.scalar(getVec(Point(), s))) / n_d;
+    
+    //check if t is positive
+    if(t > 0) {
+        intersection = Point(s.coordinates[0] + t * d.coordinates[0],
+                            s.coordinates[1] + t * d.coordinates[1],
+                            s.coordinates[2] + t * d.coordinates[2]);
+        return true;
     }
+    return false;
 }
 
 //Sphere
 
-Sphere::Sphere():radius(1.0), position(Point()), index(0), color(Color()){}
+Sphere::Sphere():radius(1.0), position(Point()), index(1), color(Color()){}
 Sphere::Sphere(Json::Value sph):radius(sph["radius"].asDouble()), index(sph["index"].asInt()), color(Color(sph["color"])){
     //assert(sph.isMember("position") && sph["position"].isArray() && sph["position"].size() == 3);
     position = Point(sph["position"][0].asDouble(),
@@ -73,8 +101,6 @@ Color Sphere::getColorAtInter(const Point& intersection, const Vector& viewDir, 
     //Ambient
     resultColor = color.calculateAmbient(ambientLight);
 
-    // cout << "Color: " << resultColor.ambient[0] << ", " << resultColor.ambient[1] << ", " << resultColor.ambient[2] << endl;
-
     //Normal at intersection point
     Vector normal = getVec(position, intersection).unit();
 
@@ -101,31 +127,6 @@ Color Sphere::getColorAtInter(const Point& intersection, const Vector& viewDir, 
     return resultColor;
 }
 
-bool HalfSpace::intersect(const Point& s, const Vector& d, Point& intersection) const {
-    double n_d = normal.scalar(d);
-
-    //check if ray is parallel to plane
-    if (n_d == 0){
-        //check if the source point S lies on the plane
-        double n_s = normal.scalar(getVec(Point(), s));
-        if(n_s == normal.scalar(getVec(Point(), position))){
-            intersection = s;
-            return true;
-        }
-        return false;
-    }
-
-    double t = (normal.scalar(getVec(Point(), position)) - normal.scalar(getVec(Point(), s))) / n_d;
-    
-    //check if t is positive
-    if(t > 0) {
-        intersection = Point(s.coordinates[0] + t * d.coordinates[0],
-                            s.coordinates[1] + t * d.coordinates[1],
-                            s.coordinates[2] + t * d.coordinates[2]);
-        return true;
-    }
-    return false;
-}
 
 Color HalfSpace::getColorAtInter(const Point& intersection, const Vector& viewDir, const vector<Source>& lightSources, const Color& ambientLight) const{
     Color resultColor;

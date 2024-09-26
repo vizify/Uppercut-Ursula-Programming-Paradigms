@@ -21,6 +21,36 @@
 
     "objects": [
         {"union": [
+            {
+            "sphere": {
+                "position": [2, 0, 0],
+                "radius":3,
+                "color": {
+                    "ambient": [1, 0, 0],
+                    "diffuse": [1, 0, 0],
+                    "specular": [1, 0, 0],
+                    "reflected": [0, 0, 0],
+                    "refracted": [0, 0, 0],
+                    "shininess": 50
+                    },
+                "index": 1
+                }
+            },
+            {
+            "halfSpace": {
+                "position": [0, 0, 0],
+                "normal": [1, 1, 1],
+                "color": {
+                    "ambient": [1, 0, 0],
+                    "diffuse": [1, 1, 1],
+                    "specular": [1, 1, 1],
+                    "reflected": [1, 1, 1],
+                    "refracted": [1, 1, 1],
+                    "shininess": 1
+                    },
+                "index": 1
+                }
+            },
                 {"scaling": {
                     "factors": [4, 4, 4],
                     "subject": {
@@ -40,7 +70,6 @@
                         }
                     }
                 },
-
                 {"translation": {
                     "factors": [0, 0, 2.5],
                     "subject": {
@@ -62,131 +91,6 @@
                 },
                 {"rotation" : {
                     "angle" : 45.0,
-                    "direction" : [0, 1, 3],
-                    "subject" : {
-                        "sphere" : {
-                            "position" : [0, 0, 0],
-                            "radius" : 1.0,
-                            "color" : {
-                                "ambient" : [1, 1, 1],
-                                "diffuse" : [1, 1, 1],
-                                "specular" : [1, 1, 1],
-                                "reflected" : [1, 1, 1],
-                                "refracted" : [1, 1, 1],
-                                "shininess" : 1
-                                },
-                                "index" : 1
-                            }
-                        }
-                    }
-                }
-            ]
-        },
-        {"intersection": [
-                {"scaling": {
-                    "factors": [4, 4, 4],
-                    "subject": {
-                        "sphere": {
-                            "position": [0, 0, 0],
-                            "radius": 1.0,
-                            "color": {
-                                "ambient": [1, 1, 1],
-                                "diffuse": [1, 1, 1],
-                                "specular": [1, 1, 1],
-                                "reflected": [1, 1, 1],
-                                "refracted": [1, 1, 1],
-                                "shininess": 1
-                                },
-                            "index": 1
-                            }
-                        }
-                    }
-                },
-
-                {"translation": {
-                    "factors": [0, 0, 2.5],
-                    "subject": {
-                        "halfSpace": {
-                            "position": [0, 0, 0],
-                            "normal": [1, 0, 0],
-                            "color": {
-                                "ambient": [1, 1, 1],
-                                "diffuse": [1, 1, 1],
-                                "specular": [1, 1, 1],
-                                "reflected": [1, 1, 1],
-                                "refracted": [1, 1, 1],
-                                "shininess": 1
-                                },
-                            "index": 1
-                            }
-                        }
-                    }
-                },
-
-                {"rotation" : {
-                    "angle" : 45,
-                    "direction" : [0, 1, 3],
-                    "subject" : {
-                        "sphere" : {
-                            "position" : [0, 0, 0],
-                            "radius" : 1.0,
-                            "color" : {
-                                "ambient" : [1, 1, 1],
-                                "diffuse" : [1, 1, 1],
-                                "specular" : [1, 1, 1],
-                                "reflected" : [1, 1, 1],
-                                "refracted" : [1, 1, 1],
-                                "shininess" : 1
-                                },
-                                "index" : 1
-                            }
-                        }
-                    }
-                }
-            ]
-        },
-        {"difference": [
-                {"scaling": {
-                    "factors": [4, 4, 4],
-                    "subject": {
-                        "sphere": {
-                            "position": [0, 0, 0],
-                            "radius": 1.0,
-                            "color": {
-                                "ambient": [1, 1, 1],
-                                "diffuse": [1, 1, 1],
-                                "specular": [1, 1, 1],
-                                "reflected": [1, 1, 1],
-                                "refracted": [1, 1, 1],
-                                "shininess": 1
-                                },
-                            "index": 1
-                            }
-                        }
-                    }
-                },
-
-                {"translation": {
-                    "factors": [0, 0, 2.5],
-                    "subject": {
-                        "halfSpace": {
-                            "position": [0, 0, 0],
-                            "normal": [1, 0, 0],
-                            "color": {
-                                "ambient": [1, 1, 1],
-                                "diffuse": [1, 1, 1],
-                                "specular": [1, 1, 1],
-                                "reflected": [1, 1, 1],
-                                "refracted": [1, 1, 1],
-                                "shininess": 1
-                                },
-                            "index": 1
-                            }
-                        }
-                    }
-                },
-                {"rotation" : {
-                    "angle" : 45,
                     "direction" : [0, 1, 3],
                     "subject" : {
                         "sphere" : {
