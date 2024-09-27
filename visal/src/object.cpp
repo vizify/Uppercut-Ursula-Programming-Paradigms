@@ -32,7 +32,7 @@ bool HalfSpace::intersect(const Point& s, const Vector& d, Point& intersection) 
     if (std::abs(n_d) < 1e-6){
         //check if the source point S lies on the plane
         double n_s = normal.scalar(getVec(Point(), s));
-    if((n_s == normal.scalar(getVec(Point(), position))) < 1e-6){
+    if(std::abs(n_s - normal.scalar(getVec(Point(), position))) < 1e-6){
             intersection = s; //intersection is at the ray's origin
             return true;
         }
@@ -47,6 +47,7 @@ bool HalfSpace::intersect(const Point& s, const Vector& d, Point& intersection) 
         intersection = Point(s.coordinates[0] + t * d.coordinates[0],
                             s.coordinates[1] + t * d.coordinates[1],
                             s.coordinates[2] + t * d.coordinates[2]);
+        // cout << "intersected halfspace: " << intersection << endl;
         return true;
     }
     return false;
@@ -105,7 +106,9 @@ Color Sphere::getColorAtInter(const Point& intersection, const Vector& viewDir, 
     Vector normal = getVec(position, intersection).unit();
 
     //view direction (from intersection point to the viewer)
+    // cout << "original viewDir: " << viewDir.unit() << endl;
     Vector v = viewDir.unit();
+    // cout << "viewDir after: " << v << endl;
 
     Point tempColor;
     //Iterate over light sources
@@ -135,7 +138,7 @@ Color HalfSpace::getColorAtInter(const Point& intersection, const Vector& viewDi
     resultColor = color.calculateAmbient(ambientLight);
 
     //Normal at intersection point
-    Vector normal = getVec(intersection, position).unit();
+    Vector normal = this->normal;
 
     //view direction (from intersection point to the viewer)
     Vector v = viewDir.unit();

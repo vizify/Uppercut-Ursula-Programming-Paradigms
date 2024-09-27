@@ -106,3 +106,11 @@ Vector Vector::refract(const Vector& normal, double n, double nPr) const{
     double cos_t = sqrt(1.0 - sin_t2);
     return unit_vec * ratio + normal * (ratio * cos_i - cos_t);
 }
+
+Vector Vector::reverse() const {
+    Vector res;
+    for(int i = 0; i < 3; ++i){
+        res.coordinates[i] = -1 * this->coordinates[i];
+    }
+    return res;
+}

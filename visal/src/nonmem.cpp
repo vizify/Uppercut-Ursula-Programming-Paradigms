@@ -165,6 +165,7 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
     HalfSpace* halfSpace = dynamic_cast<HalfSpace*>(hitObject);
     if (halfSpace){
         finalColor = halfSpace->getColorAtInter(intersection, viewDir, lightSources, ambientLight);
+        // cout << finalColor.ambient[2] << endl;
         //iterates over all light sources;
         for (const auto& light : lightSources) {
             //calculate light direction

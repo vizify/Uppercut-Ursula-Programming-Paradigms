@@ -36,6 +36,7 @@ struct Vector{
     Vector unit()const;
     Vector reflect(const Vector& normal) const;
     Vector refract(const Vector& normal, double n, double nPr) const;
+    Vector reverse()const ;
 };
 
 #endif

@@ -1,6 +1,6 @@
 {
     "screen": {
-        "dpi": 120,
+        "dpi": 2,
         "dimensions": [8, 4],
         "position": [-2, -2, -10],
         "observer": [0, 0, -20]
@@ -38,7 +38,7 @@
             },
             {
             "halfSpace": {
-                "position": [0, 0, 0],
+                "position": [0, 0, 20],
                 "normal": [1, 1, 1],
                 "color": {
                     "ambient": [1, 0, 0],

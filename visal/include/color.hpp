@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <jsoncpp/json/json.h>
+#include <iostream>
 //#include <json/json.h> //for MacOS
 
 #include "pointvec.hpp"
@@ -16,6 +17,8 @@ struct Color{
     vector<double> reflected;
     vector<double> refracted;
     double shininess;
+
+    friend std::ostream& operator<<(std::ostream& out, const Color& color);
 
     Color();
     Color(Json::Value clr);

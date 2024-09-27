@@ -85,12 +85,11 @@ int main(int argc, const char** argv) {
                 objects.push_back(new HalfSpace(subject));
                 HalfSpace* hsPtr = dynamic_cast<HalfSpace*>(objects.back());
                 if(hsPtr){
-                    cout << "normal " <<  hsPtr->normal << endl;
+                    cout << "Ambient " <<  hsPtr->color.ambient[0] << ", " << hsPtr->color.ambient[1] << ", " << hsPtr->color.ambient[2] << endl;
                 }
             }
         }
     }
-
 
     cout << "Objects data parsed successfully." << endl;
 
@@ -102,9 +101,6 @@ int main(int argc, const char** argv) {
         for (int i = 0; i < screen.dimensions[1] * screen.dpi; ++i){
             rays[i].resize(screen.dimensions[0] * screen.dpi, nullptr);
         }
-        // cout << rays.size() << endl;
-        // cout << rays[0].size() << endl;
-
         //Create an OpenCV matrix to store the image
 
         cv::Mat image(screen.dimensions[1] * screen.dpi, screen.dimensions[0] * screen.dpi, CV_8UC3, cv::Scalar(0, 0, 0));
@@ -118,33 +114,10 @@ int main(int argc, const char** argv) {
 
         for(size_t i = 0; i < rays.size(); ++i){
             for(size_t j = 0; j < rays[i].size(); ++j){
-                Point intersection;
-                Object* closestObject = nullptr;
-                double closestT = std::numeric_limits<double>::max();
-
-                for (Object* obj : objects) {  // Iterate over all objects
-                    Point tempIntersection;
-                    if (obj->intersect(rays[i][j]->origin, rays[i][j]->direction, tempIntersection)) {
-                        // Compute t value to check the closest intersection
-                        double t = (tempIntersection.coordinates[0] - rays[i][j]->origin.coordinates[0]) / rays[i][j]->direction.coordinates[0];
-                        if (t < closestT) {
-                            closestT = t;
-                            intersection = tempIntersection;
-                            closestObject = obj;
-                        }
-                        // if(i <= 12 && j == 4){
-                        //     cout << i << j << "intersected" << endl;
-                        // }
-                    }
-                }
-                // cout << "ray " << i+1 << ", " << j+1 << ": " << rays[i][j]->direction << endl;
-                // cout << "pixel coordinates " << i+1 << ", " << j+1 << ": " << screen.pixels[i][j].position << endl;
-                
-                if(closestObject){
-                    Vector viewDir = getViewDirection(intersection, rays[i][j]->origin);
-
                     Color colorAtIntersection = traceRay(*rays[i][j], objects, sources, ambientLight[0]);
-
+                    if(i == 4){
+                        cout << j << ", " << colorAtIntersection << endl;
+                    }
                     //update image with the calculated color
                     image.at<cv::Vec3b>(i, j) = cv::Vec3b(
                         static_cast<unsigned char> (colorAtIntersection.ambient[2]),
@@ -152,7 +125,6 @@ int main(int argc, const char** argv) {
                         static_cast<unsigned char> (colorAtIntersection.ambient[0])
                     );
                     // cout << "Imaged saved" << endl;
-                }
             }
         }
 
@@ -170,9 +142,6 @@ int main(int argc, const char** argv) {
             delete object;  // Clean up objects
         }
 
-        // for (auto& object : altObjects) {
-        //     delete object;  // Clean up altObjects
-        // }
     }catch(std::runtime_error& e){cout << e.what() << endl;};
 
     cout << "Program terminated normally" << endl;
