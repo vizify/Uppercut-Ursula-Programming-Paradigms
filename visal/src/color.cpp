@@ -78,3 +78,27 @@ Color Color::calculateSpecular(const Color& lightColor, const Vector& r, const V
     }
     return result;
 }
+
+Color Color::calculateReflected(const Color& reflectedLight) const {
+    Color result;
+    result.reflected.resize(3);
+
+    for (int i = 0; i < 3; ++i) {
+        // E_r = K_r * I_r
+        result.reflected[i] = reflected[i] * reflectedLight.reflected[i];
+    }
+    
+    return result;
+}
+
+Color Color::calculateRefracted(const Color& refractedLight) const {
+    Color result;
+    result.refracted.resize(3);
+
+    for (int i = 0; i < 3; ++i) {
+        // E_t = K_t * I_t
+        result.refracted[i] = refracted[i] * refractedLight.refracted[i];
+    }
+    
+    return result;
+}

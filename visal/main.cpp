@@ -115,10 +115,6 @@ int main(int argc, const char** argv) {
         for(size_t i = 0; i < rays.size(); ++i){
             for(size_t j = 0; j < rays[i].size(); ++j){
                     Color colorAtIntersection = traceRay(*rays[i][j], objects, sources, ambientLight[0]);
-                    if(i == 4){
-                        cout << j << ", " << colorAtIntersection << endl;
-                    }
-                    //update image with the calculated color
                     image.at<cv::Vec3b>(i, j) = cv::Vec3b(
                         static_cast<unsigned char> (colorAtIntersection.ambient[2]),
                         static_cast<unsigned char> (colorAtIntersection.ambient[1]),

@@ -65,24 +65,24 @@ Vector getRayDir(const Point& observer, const Point& screenPosition){
     return getVec(observer, screenPosition).unit();
 }
 
-void renderScene(Screen& screen, const vector<Object*>& mObjects,  const vector<Object*>& objects, const vector<Source>& lightSources, const Color& ambientLight){
-    int width = screen.dimensions[0] * screen.dpi;
-    int height = screen.dimensions[1] * screen.dpi;
+// void renderScene(Screen& screen, const vector<Object*>& mObjects,  const vector<Object*>& objects, const vector<Source>& lightSources, const Color& ambientLight){
+//     int width = screen.dimensions[0] * screen.dpi;
+//     int height = screen.dimensions[1] * screen.dpi;
 
-    for(int y = 0; y < height; ++y){
-        for(int x = 0; x < width; ++x){
-            //calculate the pos of pixels in the screen
-            Point pixelPosition = calculatePixPos(screen, x, y);
-            //generate a ray through the pixel
-            Ray ray(screen.observer, getRayDir(screen.observer, pixelPosition));
-            //trace ray and set the color of the pixel
-            Color pixelColor = traceRay(ray, objects, lightSources, ambientLight);
+//     for(int y = 0; y < height; ++y){
+//         for(int x = 0; x < width; ++x){
+//             //calculate the pos of pixels in the screen
+//             Point pixelPosition = calculatePixPos(screen, x, y);
+//             //generate a ray through the pixel
+//             Ray ray(screen.observer, getRayDir(screen.observer, pixelPosition));
+//             //trace ray and set the color of the pixel
+//             Color pixelColor = traceRay(ray, objects, lightSources, ambientLight);
 
-            //set color of pixel on the screen
-            screen.setPixCol(x, y, pixelColor);
-        }
-    }
-}
+//             //set color of pixel on the screen
+//             screen.setPixCol(x, y, pixelColor);
+//         }
+//     }
+// }
 
 Point calculatePixPos(const Screen& screen, int x, int y){
     //Calculating the pixel dimensions
@@ -101,12 +101,30 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
     Object* hitObject = nullptr;
     double closestT = std::numeric_limits<double>::max();
 
-    //find closest intersection
-    for(const auto& object:objects){
+    // Find closest intersection
+    for (const auto& object : objects) {
         Point tempIntersection;
-        if(object->intersect(ray.origin, ray.direction, tempIntersection)){
-            double t = (tempIntersection.coordinates[0] - ray.origin.coordinates[0]) / ray.direction.coordinates[0];
-            if(t < closestT){
+        if (object->intersect(ray.origin, ray.direction, tempIntersection)) {
+            double tX = std::numeric_limits<double>::max();
+            double tY = std::numeric_limits<double>::max();
+            double tZ = std::numeric_limits<double>::max();
+
+            if (ray.direction.coordinates[0] != 0) {
+                tX = (tempIntersection.coordinates[0] - ray.origin.coordinates[0]) / ray.direction.coordinates[0];
+            }
+            if (ray.direction.coordinates[1] != 0) {
+                tY = (tempIntersection.coordinates[1] - ray.origin.coordinates[1]) / ray.direction.coordinates[1];
+            }
+            if (ray.direction.coordinates[2] != 0) {
+                tZ = (tempIntersection.coordinates[2] - ray.origin.coordinates[2]) / ray.direction.coordinates[2];
+            }
+
+            // Choose the smallest positive t
+            double t = std::min({tX, tY, tZ}, [](double a, double b) {
+                return (a > 0 && a < b) || b <= 0;
+            });
+
+            if (t > 0 && t < closestT) {
                 closestT = t;
                 intersection = tempIntersection;
                 hitObject = object;
@@ -128,7 +146,10 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
     //Check if the hit object is a sphere
     Sphere* sphere = dynamic_cast<Sphere*>(hitObject);
     if (sphere) {
+        // cout << "sphere intersected " << endl;
         finalColor = sphere->getColorAtInter(intersection, viewDir, lightSources, ambientLight);
+
+
         //Iterate over light sources to add diffuse and specular components
         for (const auto& light : lightSources) {
             //calculate light direction
@@ -164,8 +185,10 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
     //Checks if the hit object is a half space
     HalfSpace* halfSpace = dynamic_cast<HalfSpace*>(hitObject);
     if (halfSpace){
+        // std::cout << "HalfSpace intersected at: " << intersection.coordinates[0] << ", " << intersection.coordinates[1] << ", " << intersection.coordinates[2] << std::endl;
         finalColor = halfSpace->getColorAtInter(intersection, viewDir, lightSources, ambientLight);
-        // cout << finalColor.ambient[2] << endl;
+
+
         //iterates over all light sources;
         for (const auto& light : lightSources) {
             //calculate light direction
@@ -197,6 +220,7 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
             // }
         }
     }
+    // cout << finalColor << endl;
     return finalColor;
 }
 

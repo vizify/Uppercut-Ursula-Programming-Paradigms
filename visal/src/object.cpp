@@ -98,7 +98,6 @@ bool Sphere::intersect(const Point& s, const Vector& d, Point& intersection) con
 
 Color Sphere::getColorAtInter(const Point& intersection, const Vector& viewDir, const vector<Source>& lightSources, const Color& ambientLight) const{
     Color resultColor;
-    //Color colorAtInter = hitObject->getColorAtInter(intersection, viewDir, lightSources, ambientLight);
     //Ambient
     resultColor = color.calculateAmbient(ambientLight);
 
@@ -106,9 +105,7 @@ Color Sphere::getColorAtInter(const Point& intersection, const Vector& viewDir, 
     Vector normal = getVec(position, intersection).unit();
 
     //view direction (from intersection point to the viewer)
-    // cout << "original viewDir: " << viewDir.unit() << endl;
     Vector v = viewDir.unit();
-    // cout << "viewDir after: " << v << endl;
 
     Point tempColor;
     //Iterate over light sources
@@ -134,7 +131,7 @@ Color Sphere::getColorAtInter(const Point& intersection, const Vector& viewDir, 
 Color HalfSpace::getColorAtInter(const Point& intersection, const Vector& viewDir, const vector<Source>& lightSources, const Color& ambientLight) const{
     Color resultColor;
 
-    //Ambient
+    //Ambient contribution
     resultColor = color.calculateAmbient(ambientLight);
 
     //Normal at intersection point
@@ -143,21 +140,28 @@ Color HalfSpace::getColorAtInter(const Point& intersection, const Vector& viewDi
     //view direction (from intersection point to the viewer)
     Vector v = viewDir.unit();
 
+    //Temporary color to accumulate colors
+    Point tempColor;
+
     //Iterate over light sources
-    for (const auto& light:lightSources){
-        Vector l = getVec(intersection, light.position).unit(); //Light direction from intersection point to light source
+    for (size_t i = 0; i < lightSources.size(); ++i){
+        Vector l = getVec(intersection, lightSources[i].position).unit(); // Light direction from intersection point to light source
 
-        Vector r = (normal * (2 * normal.scalar(l)) - l).unit(); //reflection direction
+        Vector r = (normal * (2 * normal.scalar(l)) - l).unit(); // Reflection direction
 
-        Color diffComp = color.calculateDiffuse(Color(light.intensity), l, normal);//diffuse component
-        for(int i = 0; i < 3; ++i){
-            resultColor.diffuse[i] += diffComp.diffuse[i];
+        //calculate Diffuse and Specular components
+        Color diffComp = color.calculateDiffuse(Color(lightSources[i].intensity), l, normal); // Diffuse component
+        Color specComp = color.calculateSpecular(Color(lightSources[i].intensity), r, v); // Specular component
+        
+        //Combine Diffuse and Specular contributions
+        for(int j = 0; j < 3; ++j){
+            tempColor.coordinates[j] += colorComb(diffComp.diffuse[i], specComp.specular[i]);
         }
+    }
 
-        Color specComp = color.calculateSpecular(Color(light.intensity), r, v);//Specular component
-        for(int i = 0; i < 3; ++i){
-            resultColor.specular[i] += specComp.specular[i];
-        }
+    // Combine ambient, diffuse, and specular components
+    for (int i = 0; i < 3; ++i) {
+        resultColor.ambient[i] = colorComb(resultColor.ambient[i], tempColor.coordinates[i]);
     }
     return resultColor;
 }

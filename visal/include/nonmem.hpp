@@ -31,4 +31,6 @@ bool isInShadow(const Point& intersection, const Source& light, const vector<Obj
 
 double colorComb(const double& one, const double& two);
 
+bool calculateRefractDir(const Vector& incident, const Vector& normal, double n1, double n2, Vector& refracted);
+
 #endif

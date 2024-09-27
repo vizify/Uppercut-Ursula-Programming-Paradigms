@@ -27,6 +27,8 @@ struct Color{
     Color calculateAmbient(const Color& ambientLight) const;
     Color calculateDiffuse(const Color& lightColor, const Vector& l, const Vector& n) const;
     Color calculateSpecular(const Color& lightColor, const Vector& r, const Vector& v) const;
+    Color calculateReflected(const Color& reflectedLight) const;
+    Color calculateRefracted(const Color& refractedLight) const;
 };
 
 #endif
