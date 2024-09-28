@@ -133,9 +133,10 @@ Color HalfSpace::getColorAtInter(const Point& intersection, const Vector& viewDi
 
     //Ambient contribution
     resultColor = color.calculateAmbient(ambientLight);
+    // cout << resultColor << endl;
 
     //Normal at intersection point
-    Vector normal = this->normal;
+    Vector normal = this->normal.unit();
 
     //view direction (from intersection point to the viewer)
     Vector v = viewDir.unit();
@@ -153,7 +154,7 @@ Color HalfSpace::getColorAtInter(const Point& intersection, const Vector& viewDi
         Color diffComp = color.calculateDiffuse(Color(lightSources[i].intensity), l, normal); // Diffuse component
         Color specComp = color.calculateSpecular(Color(lightSources[i].intensity), r, v); // Specular component
         
-        //Combine Diffuse and Specular contributions
+         //Combine Diffuse and Specular contributions
         for(int j = 0; j < 3; ++j){
             tempColor.coordinates[j] += colorComb(diffComp.diffuse[i], specComp.specular[i]);
         }

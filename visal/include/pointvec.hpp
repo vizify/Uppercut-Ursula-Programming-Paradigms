@@ -17,7 +17,14 @@ struct Point{
 
     friend std::ostream& operator <<(std::ostream& out, const Point& vec);
     void operator-= (const Point& other);
-    Point operator+ (const Vector& vec) const;
+    void operator+= (const Point& other);
+    Point operator+ (const Point& other) const;
+    Point operator - (const Point& other) const;
+    Point operator+ (const Vector& other) const;
+
+    double scalar(const Point& other) const;
+    double norm() const;
+
 };
 
 struct Vector{

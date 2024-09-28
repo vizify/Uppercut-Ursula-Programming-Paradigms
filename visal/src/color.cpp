@@ -58,8 +58,8 @@ Color Color::calculateDiffuse(const Color& lightColor, const Vector& l, const Ve
     result.diffuse.resize(3);
     // cout << "original Color diffuse: " << lightColor.diffuse[0] << ", " << lightColor.diffuse[1] << ", " << lightColor.diffuse[2] << endl;
 
-    double l_n = std::max(0.0, l.scalar(n));
-    // cout << "l_n: " << l_n << endl;
+    double l_n = std::max(0.0, n.scalar(l));
+
     for(int i = 0; i < 3; ++i){
         result.diffuse[i] = diffuse[i] * lightColor.diffuse[i] * l_n;
         // cout << "result.diffuse[" << i << "]: " << result.diffuse[i] << endl;
@@ -72,7 +72,7 @@ Color Color::calculateSpecular(const Color& lightColor, const Vector& r, const V
     result.specular.resize(3);
 
     double r_v = std::max(0.0, r.scalar(v));
-    double specularFactor = std::pow(r_v, 3 * shininess);
+    double specularFactor = std::pow(r_v, 3 * shininess); //3* shininess is only there to intensify the shininess, can be removed if needed
     for(int i = 0; i < 3; ++i){
         result.specular[i] = specular[i] * lightColor.specular[i] * specularFactor;
     }

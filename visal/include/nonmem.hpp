@@ -21,16 +21,10 @@ Vector getViewDirection(const Point& intersection, const Point& rayOrigin);
 
 Vector getRayDir(const Point& observer, const Point& screenPosition);
 
-void renderScene(Screen& screen, const vector<Object*>& objects, const vector<Source>& lightSources, const Color& ambientLight);
-
-Point calculatePixPos(const Screen& screen, int x, int y);
-
-Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& lightSources, const Color& ambientLight);
+Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& lightSources, const vector<Color>& ambientLight);
 
 bool isInShadow(const Point& intersection, const Source& light, const vector<Object*>& objects, const Object* hitObject);
 
 double colorComb(const double& one, const double& two);
-
-bool calculateRefractDir(const Vector& incident, const Vector& normal, double n1, double n2, Vector& refracted);
 
 #endif

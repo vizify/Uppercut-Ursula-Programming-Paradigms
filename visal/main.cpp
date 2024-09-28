@@ -81,7 +81,7 @@ int main(int argc, const char** argv) {
             }
             else if(unionObj.isMember("halfSpace")){
                 const auto& subject = unionObj["halfSpace"];
-                ambientLight.push_back(Color(subject["halfSpace"]));
+                ambientLight.push_back(Color(subject["color"]));
                 objects.push_back(new HalfSpace(subject));
                 HalfSpace* hsPtr = dynamic_cast<HalfSpace*>(objects.back());
                 if(hsPtr){
@@ -114,7 +114,7 @@ int main(int argc, const char** argv) {
 
         for(size_t i = 0; i < rays.size(); ++i){
             for(size_t j = 0; j < rays[i].size(); ++j){
-                    Color colorAtIntersection = traceRay(*rays[i][j], objects, sources, ambientLight[0]);
+                    Color colorAtIntersection = traceRay(*rays[i][j], objects, sources, ambientLight);
                     image.at<cv::Vec3b>(i, j) = cv::Vec3b(
                         static_cast<unsigned char> (colorAtIntersection.ambient[2]),
                         static_cast<unsigned char> (colorAtIntersection.ambient[1]),
@@ -124,7 +124,7 @@ int main(int argc, const char** argv) {
             }
         }
 
-        // Save the image as a PNG file
+        // Save the image in a PNG file
         cv::imwrite("output.png", image);
         
         // Clean up allocated memory
@@ -138,7 +138,7 @@ int main(int argc, const char** argv) {
             delete object;  // Clean up objects
         }
 
-    }catch(std::runtime_error& e){cout << e.what() << endl;};
+    }catch(std::runtime_error& e){cout << e.what() << endl;}; // error handling;
 
     cout << "Program terminated normally" << endl;
     return 0;
