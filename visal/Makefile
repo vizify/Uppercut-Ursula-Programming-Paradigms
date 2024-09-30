@@ -8,7 +8,7 @@ INCLUDE_DIR = include
 SRC_DIR = src
 
 # Source files and object files
-SRC_FILES = $(SRC_DIR)/constructors.cpp $(SRC_DIR)/nonmem.cpp $(SRC_DIR)/object.cpp $(SRC_DIR)/pointvec.cpp $(SRC_DIR)/ray.cpp $(SRC_DIR)/screen.cpp $(SRC_DIR)/source.cpp $(SRC_DIR)/color.cpp main.cpp
+SRC_FILES = $(SRC_DIR)/nonmem.cpp $(SRC_DIR)/object.cpp $(SRC_DIR)/pointvec.cpp $(SRC_DIR)/ray.cpp $(SRC_DIR)/screen.cpp $(SRC_DIR)/source.cpp $(SRC_DIR)/color.cpp main.cpp
 # SRC_FILES = $(SRC_DIR)/constructors.cpp $(SRC_DIR)/source.cpp main.cpp
 OBJ_FILES = $(SRC_FILES:.cpp=.o)
 

@@ -1,0 +1,5 @@
+<map id="Object" name="Object">
+<area shape="rect" id="node1" title="Forward declaration of the Object struct." alt="" coords="68,5,132,32"/>
+<area shape="rect" id="node2" href="$structHalfSpace.html" title="Class representing a half&#45;space object in the scene." alt="" coords="5,80,93,107"/>
+<area shape="rect" id="node3" href="$structSphere.html" title="Class representing a spherical object in the scene." alt="" coords="117,80,184,107"/>
+</map>

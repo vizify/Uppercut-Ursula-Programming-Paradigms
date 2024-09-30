@@ -1,0 +1,266 @@
+\hypertarget{structPoint}{}\doxysection{Point Struct Reference}
+\label{structPoint}\index{Point@{Point}}
+
+
+A struct representing a 3D point.  
+
+
+
+
+{\ttfamily \#include $<$pointvec.\+hpp$>$}
+
+
+
+Collaboration diagram for Point\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=193pt]{structPoint__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structPoint_ad92f2337b839a94ce97dcdb439b4325a}{Point}} ()
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPoint_a4d43f5247afe8c85c6da1aa39dbcc738}{Point}} (double x, double y, double z)
+\begin{DoxyCompactList}\small\item\em Parameterized constructor. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{structPoint_a23def15aa66a9ebeb1b995c0ac02fc27}{operator-\/=}} (const \mbox{\hyperlink{structPoint}{Point}} \&other)
+\begin{DoxyCompactList}\small\item\em Subtracts another point from this point. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{structPoint_aa6f9abb88fdccdbe015f70fc77510d6b}{operator+=}} (const \mbox{\hyperlink{structPoint}{Point}} \&other)
+\begin{DoxyCompactList}\small\item\em Adds another point to this point. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPoint}{Point}} \mbox{\hyperlink{structPoint_a8bc39ec95c27d83d84e1df3fd8124fa2}{operator+}} (const \mbox{\hyperlink{structPoint}{Point}} \&other) const
+\begin{DoxyCompactList}\small\item\em Adds another point to this point and returns the result. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPoint}{Point}} \mbox{\hyperlink{structPoint_a17b65599126120074e6295ddad1ca906}{operator-\/}} (const \mbox{\hyperlink{structPoint}{Point}} \&other) const
+\begin{DoxyCompactList}\small\item\em Subtracts another point from this point and returns the result. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPoint}{Point}} \mbox{\hyperlink{structPoint_ac458c3ac8973a637fba981ed0f88a729}{operator+}} (const \mbox{\hyperlink{structVector}{Vector}} \&vec) const
+\begin{DoxyCompactList}\small\item\em Adds a vector to this point and returns the result. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{structPoint_a0c1c902f537b9081a0571bbcf92bd6d0}{scalar}} (const \mbox{\hyperlink{structPoint}{Point}} \&other) const
+\begin{DoxyCompactList}\small\item\em Computes the dot product (scalar product) with another point. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{structPoint_a1de1fcf72ec8d46bf347fd2cde72cc0d}{norm}} () const
+\begin{DoxyCompactList}\small\item\em Computes the norm (magnitude) of the point. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+vector$<$ double $>$ \mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}
+\begin{DoxyCompactList}\small\item\em Coordinates of the point. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+std\+::ostream \& \mbox{\hyperlink{structPoint_a740878e2cf30377ed94438befd1fc162}{operator$<$$<$}} (std\+::ostream \&out, const \mbox{\hyperlink{structPoint}{Point}} \&vec)
+\begin{DoxyCompactList}\small\item\em Outputs the point to an output stream. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A struct representing a 3D point. 
+
+This struct models a 3D point in homogeneous coordinates. It provides various operations for point arithmetic, scalar products, and distance calculations. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{structPoint_ad92f2337b839a94ce97dcdb439b4325a}\label{structPoint_ad92f2337b839a94ce97dcdb439b4325a}} 
+\index{Point@{Point}!Point@{Point}}
+\index{Point@{Point}!Point@{Point}}
+\doxysubsubsection{\texorpdfstring{Point()}{Point()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Point\+::\+Point (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Default constructor. 
+
+Initializes the point at the origin (0, 0, 0). \mbox{\Hypertarget{structPoint_a4d43f5247afe8c85c6da1aa39dbcc738}\label{structPoint_a4d43f5247afe8c85c6da1aa39dbcc738}} 
+\index{Point@{Point}!Point@{Point}}
+\index{Point@{Point}!Point@{Point}}
+\doxysubsubsection{\texorpdfstring{Point()}{Point()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Point\+::\+Point (\begin{DoxyParamCaption}\item[{double}]{x,  }\item[{double}]{y,  }\item[{double}]{z }\end{DoxyParamCaption})}
+
+
+
+Parameterized constructor. 
+
+Initializes the point with the specified x, y, and z coordinates.
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & The x-\/coordinate. \\
+\hline
+{\em y} & The y-\/coordinate. \\
+\hline
+{\em z} & The z-\/coordinate. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{structPoint_a1de1fcf72ec8d46bf347fd2cde72cc0d}\label{structPoint_a1de1fcf72ec8d46bf347fd2cde72cc0d}} 
+\index{Point@{Point}!norm@{norm}}
+\index{norm@{norm}!Point@{Point}}
+\doxysubsubsection{\texorpdfstring{norm()}{norm()}}
+{\footnotesize\ttfamily double Point\+::norm (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Computes the norm (magnitude) of the point. 
+
+The norm is the distance from the origin to the point, computed as the square root of the scalar product of the point with itself.
+
+\begin{DoxyReturn}{Returns}
+The norm (magnitude) of the point. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{structPoint_a8bc39ec95c27d83d84e1df3fd8124fa2}\label{structPoint_a8bc39ec95c27d83d84e1df3fd8124fa2}} 
+\index{Point@{Point}!operator+@{operator+}}
+\index{operator+@{operator+}!Point@{Point}}
+\doxysubsubsection{\texorpdfstring{operator+()}{operator+()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPoint}{Point}} Point\+::operator+ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{other }\end{DoxyParamCaption}) const}
+
+
+
+Adds another point to this point and returns the result. 
+
+Performs component-\/wise addition between this point and another point, and returns the resulting point.
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The point to add. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The resulting point after addition. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{structPoint_ac458c3ac8973a637fba981ed0f88a729}\label{structPoint_ac458c3ac8973a637fba981ed0f88a729}} 
+\index{Point@{Point}!operator+@{operator+}}
+\index{operator+@{operator+}!Point@{Point}}
+\doxysubsubsection{\texorpdfstring{operator+()}{operator+()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPoint}{Point}} Point\+::operator+ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structVector}{Vector}} \&}]{vec }\end{DoxyParamCaption}) const}
+
+
+
+Adds a vector to this point and returns the result. 
+
+Performs component-\/wise addition of the vector\textquotesingle{}s components to this point\textquotesingle{}s components.
+
+
+\begin{DoxyParams}{Parameters}
+{\em vec} & The vector to add. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The resulting point after addition. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{structPoint_aa6f9abb88fdccdbe015f70fc77510d6b}\label{structPoint_aa6f9abb88fdccdbe015f70fc77510d6b}} 
+\index{Point@{Point}!operator+=@{operator+=}}
+\index{operator+=@{operator+=}!Point@{Point}}
+\doxysubsubsection{\texorpdfstring{operator+=()}{operator+=()}}
+{\footnotesize\ttfamily void Point\+::operator+= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{other }\end{DoxyParamCaption})}
+
+
+
+Adds another point to this point. 
+
+Performs component-\/wise addition between this point and another point.
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The point to add. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{structPoint_a17b65599126120074e6295ddad1ca906}\label{structPoint_a17b65599126120074e6295ddad1ca906}} 
+\index{Point@{Point}!operator-\/@{operator-\/}}
+\index{operator-\/@{operator-\/}!Point@{Point}}
+\doxysubsubsection{\texorpdfstring{operator-\/()}{operator-()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPoint}{Point}} Point\+::operator-\/ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{other }\end{DoxyParamCaption}) const}
+
+
+
+Subtracts another point from this point and returns the result. 
+
+Performs component-\/wise subtraction between this point and another point, and returns the resulting point.
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The point to subtract. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The resulting point after subtraction. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{structPoint_a23def15aa66a9ebeb1b995c0ac02fc27}\label{structPoint_a23def15aa66a9ebeb1b995c0ac02fc27}} 
+\index{Point@{Point}!operator-\/=@{operator-\/=}}
+\index{operator-\/=@{operator-\/=}!Point@{Point}}
+\doxysubsubsection{\texorpdfstring{operator-\/=()}{operator-=()}}
+{\footnotesize\ttfamily void Point\+::operator-\/= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{other }\end{DoxyParamCaption})}
+
+
+
+Subtracts another point from this point. 
+
+Performs component-\/wise subtraction between this point and another point.
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The point to subtract. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{structPoint_a0c1c902f537b9081a0571bbcf92bd6d0}\label{structPoint_a0c1c902f537b9081a0571bbcf92bd6d0}} 
+\index{Point@{Point}!scalar@{scalar}}
+\index{scalar@{scalar}!Point@{Point}}
+\doxysubsubsection{\texorpdfstring{scalar()}{scalar()}}
+{\footnotesize\ttfamily double Point\+::scalar (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{other }\end{DoxyParamCaption}) const}
+
+
+
+Computes the dot product (scalar product) with another point. 
+
+The scalar product is the sum of the component-\/wise multiplications of two points.
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The other point. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The scalar product of the two points. 
+\end{DoxyReturn}
+
+
+\doxysubsection{Friends And Related Function Documentation}
+\mbox{\Hypertarget{structPoint_a740878e2cf30377ed94438befd1fc162}\label{structPoint_a740878e2cf30377ed94438befd1fc162}} 
+\index{Point@{Point}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!Point@{Point}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$}{operator<<}}
+{\footnotesize\ttfamily std\+::ostream\& operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{out,  }\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{vec }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+Outputs the point to an output stream. 
+
+This function allows a point to be printed to the standard output or any other output stream.
+
+
+\begin{DoxyParams}{Parameters}
+{\em out} & The output stream. \\
+\hline
+{\em vec} & The point to output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The output stream. 
+\end{DoxyReturn}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}\label{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}} 
+\index{Point@{Point}!coordinates@{coordinates}}
+\index{coordinates@{coordinates}!Point@{Point}}
+\doxysubsubsection{\texorpdfstring{coordinates}{coordinates}}
+{\footnotesize\ttfamily vector$<$double$>$ Point\+::coordinates}
+
+
+
+Coordinates of the point. 
+
+The point contains four components where the first three represent the x, y, and z coordinates, and the fourth is used for homogeneous coordinates (typically set to 1 for points). 
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/pointvec.\+hpp\item 
+src/pointvec.\+cpp\end{DoxyCompactItemize}

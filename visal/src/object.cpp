@@ -7,11 +7,6 @@
 
 Object::~Object(){}
 
-//Intersection
-
-Intersection::Intersection():scaling(Scaling()), translation(Translation()){}
-Intersection::Intersection(Json::Value intrs):scaling(Scaling(intrs["scaling"])), translation(Translation(intrs["translation"])){}
-
 //Halfspace
 
 HalfSpace::HalfSpace():position(Point()), normal(Vector()), index(0), color(Color()){}
@@ -47,7 +42,6 @@ bool HalfSpace::intersect(const Point& s, const Vector& d, Point& intersection) 
         intersection = Point(s.coordinates[0] + t * d.coordinates[0],
                             s.coordinates[1] + t * d.coordinates[1],
                             s.coordinates[2] + t * d.coordinates[2]);
-        // cout << "intersected halfspace: " << intersection << endl;
         return true;
     }
     return false;

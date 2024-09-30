@@ -1,0 +1,150 @@
+\hypertarget{structScreen}{}\doxysection{Screen Struct Reference}
+\label{structScreen}\index{Screen@{Screen}}
+
+
+Forward declaration of the \mbox{\hyperlink{structScreen}{Screen}} struct.  
+
+
+
+
+{\ttfamily \#include $<$nonmem.\+hpp$>$}
+
+
+
+Collaboration diagram for Screen\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structScreen__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structScreen_ae7576476fc6e6a6eaa66389fdc41fe72}{Screen}} ()
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structScreen_aef87120597f0e44887b6588361fc6ff3}{Screen}} (Json\+::\+Value root)
+\begin{DoxyCompactList}\small\item\em Parameterized constructor. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{structScreen_a75f4ef33e4c71c7a4852d6927d02049c}{init\+Pix}} ()
+\begin{DoxyCompactList}\small\item\em Initializes the pixels on the screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{structScreen_a76e19af723a110980d0804636055992c}{set\+Pix\+Col}} (int x, int y, const \mbox{\hyperlink{structColor}{Color}} \&color)
+\begin{DoxyCompactList}\small\item\em Sets the color of a pixel at a specific position. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structColor}{Color}} \mbox{\hyperlink{structScreen_a38d1f024f49fbbef5e8926582460f576}{get\+Pix\+Col}} (int x, int y) const
+\begin{DoxyCompactList}\small\item\em Gets the color of a pixel at a specific position. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{structScreen_a0f9aac1e7771b5c8e98a59c579a1970c}\label{structScreen_a0f9aac1e7771b5c8e98a59c579a1970c}} 
+int \mbox{\hyperlink{structScreen_a0f9aac1e7771b5c8e98a59c579a1970c}{dpi}}
+\begin{DoxyCompactList}\small\item\em The dots per inch (DPI) of the screen. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{structScreen_aea8fe5d3b20e1a411efd47550b484a7f}\label{structScreen_aea8fe5d3b20e1a411efd47550b484a7f}} 
+vector$<$ int $>$ \mbox{\hyperlink{structScreen_aea8fe5d3b20e1a411efd47550b484a7f}{dimensions}}
+\begin{DoxyCompactList}\small\item\em The dimensions of the screen (width and height in pixels). \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{structScreen_ab58dbfd11b6d1528ac8d2f8fac6f7a8d}\label{structScreen_ab58dbfd11b6d1528ac8d2f8fac6f7a8d}} 
+\mbox{\hyperlink{structPoint}{Point}} \mbox{\hyperlink{structScreen_ab58dbfd11b6d1528ac8d2f8fac6f7a8d}{position}}
+\begin{DoxyCompactList}\small\item\em The position of the screen in 3D space. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{structScreen_a91b46cb3b64e01faec5efaaee31b8348}\label{structScreen_a91b46cb3b64e01faec5efaaee31b8348}} 
+\mbox{\hyperlink{structPoint}{Point}} \mbox{\hyperlink{structScreen_a91b46cb3b64e01faec5efaaee31b8348}{observer}}
+\begin{DoxyCompactList}\small\item\em The position of the observer (camera) in 3D space. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{structScreen_af886fcc476b735dc9267e8c6176e19b9}\label{structScreen_af886fcc476b735dc9267e8c6176e19b9}} 
+vector$<$ vector$<$ \mbox{\hyperlink{structPixel}{Pixel}} $>$ $>$ \mbox{\hyperlink{structScreen_af886fcc476b735dc9267e8c6176e19b9}{pixels}}
+\begin{DoxyCompactList}\small\item\em A 2D vector representing the pixels on the screen. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Forward declaration of the \mbox{\hyperlink{structScreen}{Screen}} struct. 
+
+A struct representing a 2D screen in 3D space.
+
+This struct models a screen that consists of a grid of pixels, defined by its dimensions, position, observer, and DPI. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{structScreen_ae7576476fc6e6a6eaa66389fdc41fe72}\label{structScreen_ae7576476fc6e6a6eaa66389fdc41fe72}} 
+\index{Screen@{Screen}!Screen@{Screen}}
+\index{Screen@{Screen}!Screen@{Screen}}
+\doxysubsubsection{\texorpdfstring{Screen()}{Screen()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Screen\+::\+Screen (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Default constructor. 
+
+Initializes the screen with a DPI of 60, default dimensions, and default position and observer points. \mbox{\Hypertarget{structScreen_aef87120597f0e44887b6588361fc6ff3}\label{structScreen_aef87120597f0e44887b6588361fc6ff3}} 
+\index{Screen@{Screen}!Screen@{Screen}}
+\index{Screen@{Screen}!Screen@{Screen}}
+\doxysubsubsection{\texorpdfstring{Screen()}{Screen()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Screen\+::\+Screen (\begin{DoxyParamCaption}\item[{Json\+::\+Value}]{root }\end{DoxyParamCaption})}
+
+
+
+Parameterized constructor. 
+
+Initializes the screen from a JSON object, extracting details like DPI, dimensions, observer, and position.
+
+
+\begin{DoxyParams}{Parameters}
+{\em root} & The JSON object containing screen properties. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{structScreen_a38d1f024f49fbbef5e8926582460f576}\label{structScreen_a38d1f024f49fbbef5e8926582460f576}} 
+\index{Screen@{Screen}!getPixCol@{getPixCol}}
+\index{getPixCol@{getPixCol}!Screen@{Screen}}
+\doxysubsubsection{\texorpdfstring{getPixCol()}{getPixCol()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structColor}{Color}} Screen\+::get\+Pix\+Col (\begin{DoxyParamCaption}\item[{int}]{x,  }\item[{int}]{y }\end{DoxyParamCaption}) const}
+
+
+
+Gets the color of a pixel at a specific position. 
+
+Retrieves the color of the pixel at the given (x, y) coordinates on the screen.
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & The x-\/coordinate of the pixel. \\
+\hline
+{\em y} & The y-\/coordinate of the pixel. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The color of the pixel, or a default color if the coordinates are out of bounds. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{structScreen_a75f4ef33e4c71c7a4852d6927d02049c}\label{structScreen_a75f4ef33e4c71c7a4852d6927d02049c}} 
+\index{Screen@{Screen}!initPix@{initPix}}
+\index{initPix@{initPix}!Screen@{Screen}}
+\doxysubsubsection{\texorpdfstring{initPix()}{initPix()}}
+{\footnotesize\ttfamily void Screen\+::init\+Pix (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Initializes the pixels on the screen. 
+
+This method sets up the pixel grid based on the screen\textquotesingle{}s dimensions and DPI, positioning the pixels accordingly. \mbox{\Hypertarget{structScreen_a76e19af723a110980d0804636055992c}\label{structScreen_a76e19af723a110980d0804636055992c}} 
+\index{Screen@{Screen}!setPixCol@{setPixCol}}
+\index{setPixCol@{setPixCol}!Screen@{Screen}}
+\doxysubsubsection{\texorpdfstring{setPixCol()}{setPixCol()}}
+{\footnotesize\ttfamily void Screen\+::set\+Pix\+Col (\begin{DoxyParamCaption}\item[{int}]{x,  }\item[{int}]{y,  }\item[{const \mbox{\hyperlink{structColor}{Color}} \&}]{color }\end{DoxyParamCaption})}
+
+
+
+Sets the color of a pixel at a specific position. 
+
+Updates the color of the pixel at the given (x, y) coordinates on the screen.
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & The x-\/coordinate of the pixel. \\
+\hline
+{\em y} & The y-\/coordinate of the pixel. \\
+\hline
+{\em color} & The color to set. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/screen.\+hpp\item 
+src/screen.\+cpp\end{DoxyCompactItemize}
