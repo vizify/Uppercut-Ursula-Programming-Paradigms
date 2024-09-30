@@ -1,0 +1,41 @@
+\hypertarget{screen_8hpp}{}\doxysection{include/screen.hpp File Reference}
+\label{screen_8hpp}\index{include/screen.hpp@{include/screen.hpp}}
+
+
+Defines the \mbox{\hyperlink{structScreen}{Screen}} and \mbox{\hyperlink{structPixel}{Pixel}} structs and their associated methods for managing a 2D screen in 3D space.  
+
+
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$jsoncpp/json/json.\+h$>$}\newline
+{\ttfamily \#include $<$cmath$>$}\newline
+{\ttfamily \#include $<$ostream$>$}\newline
+{\ttfamily \#include \char`\"{}pointvec.\+hpp\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}source.\+hpp\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}color.\+hpp\char`\"{}}\newline
+Include dependency graph for screen.\+hpp\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{screen_8hpp__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{screen_8hpp__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structPixel}{Pixel}}
+\begin{DoxyCompactList}\small\item\em A struct representing a pixel on the screen. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structScreen}{Screen}}
+\begin{DoxyCompactList}\small\item\em Forward declaration of the \mbox{\hyperlink{structScreen}{Screen}} struct. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines the \mbox{\hyperlink{structScreen}{Screen}} and \mbox{\hyperlink{structPixel}{Pixel}} structs and their associated methods for managing a 2D screen in 3D space. 
+
+This header file provides the \mbox{\hyperlink{structScreen}{Screen}} and \mbox{\hyperlink{structPixel}{Pixel}} structs, which encapsulate the properties and operations for a 2D screen composed of pixels in a 3D space. The \mbox{\hyperlink{structScreen}{Screen}} struct models a screen with dimensions, position, observer, and DPI, while the \mbox{\hyperlink{structPixel}{Pixel}} struct models individual pixels with positions and colors. These structs include methods for initializing pixels, setting and getting pixel colors, and are designed to be used in conjunction with ray tracing algorithms and other 3D rendering techniques. 

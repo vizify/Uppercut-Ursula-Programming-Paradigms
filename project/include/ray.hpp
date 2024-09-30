@@ -1,3 +1,14 @@
+/**
+ * @file ray.hpp
+ * @brief Defines the Ray struct and its associated methods for representing rays in 3D space.
+ *
+ * This header file provides the Ray struct, which encapsulates the properties and operations
+ * for rays in 3D space. A ray is defined by an origin point and a direction vector, and is
+ * commonly used in ray tracing algorithms to determine intersections with objects in 3D space.
+ * The Ray struct includes constructors for initialization and an overloaded output stream operator
+ * for easy printing of ray properties.
+ */
+
 #ifndef RAY_HPP
 #define RAY_HPP
 

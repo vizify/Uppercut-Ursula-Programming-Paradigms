@@ -1,3 +1,13 @@
+/**
+ * @file pointvec.hpp
+ * @brief Defines the Point and Vector structs and their associated methods for 3D geometric operations.
+ *
+ * This header file provides the Point and Vector structs, which encapsulate the properties and operations
+ * for 3D points and vectors in homogeneous coordinates. It includes various methods for vector arithmetic,
+ * scalar products, normalization, and point arithmetic. These structs are designed to be used in conjunction
+ * with ray tracing algorithms and other 3D geometric computations.
+ */
+
 #ifndef POINTVEC_HPP
 #define POINTVEC_HPP
 

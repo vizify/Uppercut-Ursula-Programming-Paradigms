@@ -120,26 +120,6 @@ Vector Vector::unit()const{
     return Vector(coordinates[0]/n, coordinates[1]/n, coordinates[2]/n);
 }
 
-Vector Vector::reflect(const Vector& normal) const{
-    Vector unit_vec = unit();
-    double dp = unit_vec.scalar(normal);
-    return unit_vec - normal * (2 * dp);
-}
-
-Vector Vector::refract(const Vector& normal, double n, double nPr) const{
-    Vector unit_vec = unit();
-    double cos_i = unit_vec.scalar(normal);
-    double ratio = n / nPr;
-    double sin_t2 = ratio * ratio * (1.0 - cos_i * cos_i);
-
-    if (sin_t2 > 1.0){
-        return reflect(normal);
-    }
-
-    double cos_t = sqrt(1.0 - sin_t2);
-    return unit_vec * ratio + normal * (ratio * cos_i - cos_t);
-}
-
 Vector Vector::reverse() const {
     Vector res;
     for(int i = 0; i < 3; ++i){

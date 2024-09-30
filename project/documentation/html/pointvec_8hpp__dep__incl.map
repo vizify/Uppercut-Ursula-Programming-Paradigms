@@ -1,0 +1,17 @@
+<map id="include/pointvec.hpp" name="include/pointvec.hpp">
+<area shape="rect" id="node1" title="Defines the Point and Vector structs and their associated methods for 3D geometric operations." alt="" coords="320,5,477,32"/>
+<area shape="rect" id="node2" href="$pointvec_8cpp.html" title=" " alt="" coords="5,80,133,107"/>
+<area shape="rect" id="node3" href="$color_8hpp.html" title="Defines the Color struct and its associated methods for managing the color properties of objects in a..." alt="" coords="281,80,413,107"/>
+<area shape="rect" id="node5" href="$screen_8hpp.html" title="Defines the Screen and Pixel structs and their associated methods for managing a 2D screen in 3D spac..." alt="" coords="488,155,632,181"/>
+<area shape="rect" id="node7" href="$nonmem_8hpp.html" title="Defines non&#45;member functions for various operations in the ray tracing project." alt="" coords="519,304,678,331"/>
+<area shape="rect" id="node10" href="$object_8hpp.html" title="Defines the Object struct and its derived classes for representing objects in a 3D scene." alt="" coords="281,379,423,405"/>
+<area shape="rect" id="node11" href="$main_8cpp.html" title=" " alt="" coords="513,453,596,480"/>
+<area shape="rect" id="node12" href="$ray_8hpp.html" title="Defines the Ray struct and its associated methods for representing rays in 3D space." alt="" coords="753,379,873,405"/>
+<area shape="rect" id="node14" href="$source_8hpp.html" title="Defines the Source struct and its associated methods for representing light sources in a 3D scene." alt="" coords="235,229,379,256"/>
+<area shape="rect" id="node4" href="$color_8cpp.html" title=" " alt="" coords="310,155,413,181"/>
+<area shape="rect" id="node6" href="$screen_8cpp.html" title=" " alt="" coords="569,229,684,256"/>
+<area shape="rect" id="node8" href="$nonmem_8cpp.html" title=" " alt="" coords="548,379,679,405"/>
+<area shape="rect" id="node9" href="$object_8cpp.html" title=" " alt="" coords="359,453,471,480"/>
+<area shape="rect" id="node13" href="$ray_8cpp.html" title=" " alt="" coords="768,453,859,480"/>
+<area shape="rect" id="node15" href="$source_8cpp.html" title=" " alt="" coords="329,304,444,331"/>
+</map>

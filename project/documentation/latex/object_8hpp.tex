@@ -1,0 +1,40 @@
+\hypertarget{object_8hpp}{}\doxysection{include/object.hpp File Reference}
+\label{object_8hpp}\index{include/object.hpp@{include/object.hpp}}
+
+
+Defines the \mbox{\hyperlink{structObject}{Object}} struct and its derived classes for representing objects in a 3D scene.  
+
+
+{\ttfamily \#include \char`\"{}pointvec.\+hpp\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}screen.\+hpp\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}source.\+hpp\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}nonmem.\+hpp\char`\"{}}\newline
+Include dependency graph for object.\+hpp\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{object_8hpp__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{object_8hpp__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structObject}{Object}}
+\begin{DoxyCompactList}\small\item\em Forward declaration of the \mbox{\hyperlink{structObject}{Object}} struct. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structSphere}{Sphere}}
+\begin{DoxyCompactList}\small\item\em Class representing a spherical object in the scene. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structHalfSpace}{Half\+Space}}
+\begin{DoxyCompactList}\small\item\em Class representing a half-\/space object in the scene. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines the \mbox{\hyperlink{structObject}{Object}} struct and its derived classes for representing objects in a 3D scene. 
+
+This header file provides the abstract base class \mbox{\hyperlink{structObject}{Object}}, which serves as the foundation for any object in the scene. Derived classes such as \mbox{\hyperlink{structSphere}{Sphere}} and \mbox{\hyperlink{structHalfSpace}{Half\+Space}} implement the necessary methods to determine intersections with rays and calculate the color at intersection points. These classes are designed to be used in ray tracing algorithms to render 3D scenes with various lighting effects. 

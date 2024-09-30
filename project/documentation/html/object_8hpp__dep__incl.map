@@ -1,0 +1,9 @@
+<map id="include/object.hpp" name="include/object.hpp">
+<area shape="rect" id="node1" title="Defines the Object struct and its derived classes for representing objects in a 3D scene." alt="" coords="285,5,427,32"/>
+<area shape="rect" id="node2" href="$object_8cpp.html" title=" " alt="" coords="5,155,117,181"/>
+<area shape="rect" id="node3" href="$nonmem_8hpp.html" title="Defines non&#45;member functions for various operations in the ray tracing project." alt="" coords="277,80,435,107"/>
+<area shape="rect" id="node7" href="$main_8cpp.html" title=" " alt="" coords="419,229,501,256"/>
+<area shape="rect" id="node4" href="$nonmem_8cpp.html" title=" " alt="" coords="141,155,272,181"/>
+<area shape="rect" id="node5" href="$ray_8hpp.html" title="Defines the Ray struct and its associated methods for representing rays in 3D space." alt="" coords="296,155,416,181"/>
+<area shape="rect" id="node6" href="$ray_8cpp.html" title=" " alt="" coords="304,229,395,256"/>
+</map>

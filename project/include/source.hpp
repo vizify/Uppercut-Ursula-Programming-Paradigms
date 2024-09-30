@@ -1,3 +1,14 @@
+/**
+ * @file source.hpp
+ * @brief Defines the Source struct and its associated methods for representing light sources in a 3D scene.
+ *
+ * This header file provides the Source struct, which encapsulates the properties and operations
+ * for point light sources in a 3D scene. A light source is defined by its position in 3D space
+ * and its intensity, represented as RGB components. The Source struct includes constructors for
+ * initialization from default values or from a JSON object, making it suitable for use in ray tracing
+ * algorithms and other 3D rendering techniques.
+ */
+
 #ifndef SOURCE_HPP
 #define SOURCE_HPP
 

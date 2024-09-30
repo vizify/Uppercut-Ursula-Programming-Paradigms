@@ -1,0 +1,476 @@
+\hypertarget{nonmem_8hpp}{}\doxysection{include/nonmem.hpp File Reference}
+\label{nonmem_8hpp}\index{include/nonmem.hpp@{include/nonmem.hpp}}
+
+
+Defines non-\/member functions for various operations in the ray tracing project.  
+
+
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include \char`\"{}pointvec.\+hpp\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}screen.\+hpp\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}object.\+hpp\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}source.\+hpp\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}ray.\+hpp\char`\"{}}\newline
+Include dependency graph for nonmem.\+hpp\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{nonmem_8hpp__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{nonmem_8hpp__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structVector}{Vector}} \mbox{\hyperlink{nonmem_8hpp_af6f8a184ef981894322d5d151e789598}{get\+Vec}} (const \mbox{\hyperlink{structPoint}{Point}} \&a, const \mbox{\hyperlink{structPoint}{Point}} \&b)
+\begin{DoxyCompactList}\small\item\em Computes the vector from point a to point b. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structVector}{Vector}} \mbox{\hyperlink{nonmem_8hpp_afb2d334616b7573f2f7875e97f6c4d0c}{get\+View\+Direction}} (const \mbox{\hyperlink{structPoint}{Point}} \&intersection, const \mbox{\hyperlink{structPoint}{Point}} \&ray\+Origin)
+\begin{DoxyCompactList}\small\item\em Computes the view direction vector from the intersection point to the ray origin. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structVector}{Vector}} \mbox{\hyperlink{nonmem_8hpp_a89ad2b292cb50cf674fffa1f59bb91e8}{get\+Ray\+Dir}} (const \mbox{\hyperlink{structPoint}{Point}} \&observer, const \mbox{\hyperlink{structPoint}{Point}} \&screen\+Position)
+\begin{DoxyCompactList}\small\item\em Computes the direction vector of a ray from the observer to the screen position. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structColor}{Color}} \mbox{\hyperlink{nonmem_8hpp_a4d105e1c1e97703eb6cca7767943d23b}{trace\+Ray}} (\mbox{\hyperlink{structRay}{Ray}} ray, const vector$<$ \mbox{\hyperlink{structObject}{Object}} $\ast$ $>$ \&objects, const vector$<$ \mbox{\hyperlink{structSource}{Source}} $>$ \&light\+Sources, const vector$<$ \mbox{\hyperlink{structColor}{Color}} $>$ \&ambient\+Light)
+\begin{DoxyCompactList}\small\item\em Traces a ray through the scene and computes the color at the intersection point. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{nonmem_8hpp_a554f234402a966648d3754a73d2ec5ad}{is\+In\+Shadow}} (const \mbox{\hyperlink{structPoint}{Point}} \&intersection, const \mbox{\hyperlink{structSource}{Source}} \&light, const vector$<$ \mbox{\hyperlink{structObject}{Object}} $\ast$ $>$ \&objects, const \mbox{\hyperlink{structObject}{Object}} $\ast$hit\+Object)
+\begin{DoxyCompactList}\small\item\em Checks if a point is in shadow with respect to a light source. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{nonmem_8hpp_a1ec8b9beda8da63f25aaffc98f43e9f5}{color\+Comb}} (const double \&one, const double \&two)
+\begin{DoxyCompactList}\small\item\em Combines two color components using a specific formula. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structObject}{Object}} $\ast$ \mbox{\hyperlink{nonmem_8hpp_a2122d337f4565c676333cfe23b2d674c}{handle\+Transformation}} (const Json\+::\+Value \&transform)
+\begin{DoxyCompactList}\small\item\em Handles transformations such as scaling, translation, and rotation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structObject}{Object}} $\ast$ \mbox{\hyperlink{nonmem_8hpp_a68ae95c9919d916e43798a6b4b838c2c}{parse\+Object}} (const Json\+::\+Value \&obj)
+\begin{DoxyCompactList}\small\item\em Parses a JSON value to create an \mbox{\hyperlink{structObject}{Object}}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines non-\/member functions for various operations in the ray tracing project. 
+
+This header file provides a collection of non-\/member functions that perform essential operations such as vector calculations, ray tracing, shadow checking, color blending, and object transformations. These functions are designed to be used in conjunction with the ray tracing algorithms and shading models to render 3D scenes with various lighting effects. 
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{nonmem_8hpp_a1ec8b9beda8da63f25aaffc98f43e9f5}\label{nonmem_8hpp_a1ec8b9beda8da63f25aaffc98f43e9f5}} 
+\index{nonmem.hpp@{nonmem.hpp}!colorComb@{colorComb}}
+\index{colorComb@{colorComb}!nonmem.hpp@{nonmem.hpp}}
+\doxysubsubsection{\texorpdfstring{colorComb()}{colorComb()}}
+{\footnotesize\ttfamily double color\+Comb (\begin{DoxyParamCaption}\item[{const double \&}]{one,  }\item[{const double \&}]{two }\end{DoxyParamCaption})}
+
+
+
+Combines two color components using a specific formula. 
+
+This function combines two color components using the formula {\ttfamily 1 -\/ (1 -\/ one) $\ast$ (1 -\/ two)}, which is typically used for blending color channels.
+
+
+\begin{DoxyParams}{Parameters}
+{\em one} & The first color component. \\
+\hline
+{\em two} & The second color component. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The combined color component. 
+\end{DoxyReturn}
+
+
+Definition at line 216 of file nonmem.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{216                                                       \{}
+\DoxyCodeLine{217     \textcolor{keywordflow}{return} 1 -\/ (1 -\/ one) * (1 -\/ two);}
+\DoxyCodeLine{218 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{nonmem_8hpp_a89ad2b292cb50cf674fffa1f59bb91e8}\label{nonmem_8hpp_a89ad2b292cb50cf674fffa1f59bb91e8}} 
+\index{nonmem.hpp@{nonmem.hpp}!getRayDir@{getRayDir}}
+\index{getRayDir@{getRayDir}!nonmem.hpp@{nonmem.hpp}}
+\doxysubsubsection{\texorpdfstring{getRayDir()}{getRayDir()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structVector}{Vector}} get\+Ray\+Dir (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{observer,  }\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{screen\+Position }\end{DoxyParamCaption})}
+
+
+
+Computes the direction vector of a ray from the observer to the screen position. 
+
+This function calculates the direction of a ray originating from the observer\textquotesingle{}s position and passing through a specific point on the screen.
+
+
+\begin{DoxyParams}{Parameters}
+{\em observer} & The observer\textquotesingle{}s position. \\
+\hline
+{\em screen\+Position} & The position on the screen. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The normalized direction vector of the ray. 
+\end{DoxyReturn}
+
+
+Definition at line 64 of file nonmem.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{64                                                                     \{}
+\DoxyCodeLine{65     \textcolor{keywordflow}{return} \mbox{\hyperlink{nonmem_8cpp_af6f8a184ef981894322d5d151e789598}{getVec}}(observer, screenPosition).\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}();}
+\DoxyCodeLine{66 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{nonmem_8hpp_af6f8a184ef981894322d5d151e789598}\label{nonmem_8hpp_af6f8a184ef981894322d5d151e789598}} 
+\index{nonmem.hpp@{nonmem.hpp}!getVec@{getVec}}
+\index{getVec@{getVec}!nonmem.hpp@{nonmem.hpp}}
+\doxysubsubsection{\texorpdfstring{getVec()}{getVec()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structVector}{Vector}} get\+Vec (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{a,  }\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{b }\end{DoxyParamCaption})}
+
+
+
+Computes the vector from point a to point b. 
+
+This function calculates the vector from the starting point {\ttfamily a} to the ending point {\ttfamily b}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & The starting point. \\
+\hline
+{\em b} & The ending point. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The vector from point a to point b. 
+\end{DoxyReturn}
+
+
+Definition at line 54 of file nonmem.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{54                                              \{}
+\DoxyCodeLine{55     \mbox{\hyperlink{structPoint}{Point}} res = a;}
+\DoxyCodeLine{56     res -\/= b;}
+\DoxyCodeLine{57     \textcolor{keywordflow}{return} \mbox{\hyperlink{structVector}{Vector}}(res.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[0], res.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[1], res.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[2]);}
+\DoxyCodeLine{58 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{nonmem_8hpp_afb2d334616b7573f2f7875e97f6c4d0c}\label{nonmem_8hpp_afb2d334616b7573f2f7875e97f6c4d0c}} 
+\index{nonmem.hpp@{nonmem.hpp}!getViewDirection@{getViewDirection}}
+\index{getViewDirection@{getViewDirection}!nonmem.hpp@{nonmem.hpp}}
+\doxysubsubsection{\texorpdfstring{getViewDirection()}{getViewDirection()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structVector}{Vector}} get\+View\+Direction (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{intersection,  }\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{ray\+Origin }\end{DoxyParamCaption})}
+
+
+
+Computes the view direction vector from the intersection point to the ray origin. 
+
+This function calculates the direction of the viewer\textquotesingle{}s line of sight from the intersection point of a ray to the viewer\textquotesingle{}s position (ray origin).
+
+
+\begin{DoxyParams}{Parameters}
+{\em intersection} & The intersection point. \\
+\hline
+{\em ray\+Origin} & The origin of the ray (the viewer\textquotesingle{}s position). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The normalized view direction vector. 
+\end{DoxyReturn}
+
+
+Definition at line 60 of file nonmem.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{60                                                                           \{}
+\DoxyCodeLine{61     \textcolor{keywordflow}{return} \mbox{\hyperlink{nonmem_8cpp_af6f8a184ef981894322d5d151e789598}{getVec}}(intersection, rayOrigin).\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}();}
+\DoxyCodeLine{62 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{nonmem_8hpp_a2122d337f4565c676333cfe23b2d674c}\label{nonmem_8hpp_a2122d337f4565c676333cfe23b2d674c}} 
+\index{nonmem.hpp@{nonmem.hpp}!handleTransformation@{handleTransformation}}
+\index{handleTransformation@{handleTransformation}!nonmem.hpp@{nonmem.hpp}}
+\doxysubsubsection{\texorpdfstring{handleTransformation()}{handleTransformation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structObject}{Object}}$\ast$ handle\+Transformation (\begin{DoxyParamCaption}\item[{const Json\+::\+Value \&}]{transform }\end{DoxyParamCaption})}
+
+
+
+Handles transformations such as scaling, translation, and rotation. 
+
+This function checks if the given JSON value contains a transformation (scaling, translation, or rotation) and recursively parses the subject of the transformation to apply the appropriate changes.
+
+
+\begin{DoxyParams}{Parameters}
+{\em transform} & The JSON value containing the transformation. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the parsed \mbox{\hyperlink{structObject}{Object}}, or nullptr if no valid transformation is found. 
+\end{DoxyReturn}
+
+
+Definition at line 222 of file nonmem.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{222                                                          \{}
+\DoxyCodeLine{223     \textcolor{keywordflow}{if} (transform.isMember(\textcolor{stringliteral}{"{}scaling"{}})) \{}
+\DoxyCodeLine{224         \textcolor{keywordflow}{return} \mbox{\hyperlink{nonmem_8cpp_aa576960cf9cbe18edf1f4da756afd49b}{parseObject}}(transform[\textcolor{stringliteral}{"{}scaling"{}}][\textcolor{stringliteral}{"{}subject"{}}]);}
+\DoxyCodeLine{225     \} \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (transform.isMember(\textcolor{stringliteral}{"{}translation"{}})) \{}
+\DoxyCodeLine{226         \textcolor{keywordflow}{return} \mbox{\hyperlink{nonmem_8cpp_aa576960cf9cbe18edf1f4da756afd49b}{parseObject}}(transform[\textcolor{stringliteral}{"{}translation"{}}][\textcolor{stringliteral}{"{}subject"{}}]);}
+\DoxyCodeLine{227     \} \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (transform.isMember(\textcolor{stringliteral}{"{}rotation"{}})) \{}
+\DoxyCodeLine{228         \textcolor{keywordflow}{return} \mbox{\hyperlink{nonmem_8cpp_aa576960cf9cbe18edf1f4da756afd49b}{parseObject}}(transform[\textcolor{stringliteral}{"{}rotation"{}}][\textcolor{stringliteral}{"{}subject"{}}]);}
+\DoxyCodeLine{229     \}}
+\DoxyCodeLine{230     \textcolor{keywordflow}{return} \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{231 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{nonmem_8hpp_a554f234402a966648d3754a73d2ec5ad}\label{nonmem_8hpp_a554f234402a966648d3754a73d2ec5ad}} 
+\index{nonmem.hpp@{nonmem.hpp}!isInShadow@{isInShadow}}
+\index{isInShadow@{isInShadow}!nonmem.hpp@{nonmem.hpp}}
+\doxysubsubsection{\texorpdfstring{isInShadow()}{isInShadow()}}
+{\footnotesize\ttfamily bool is\+In\+Shadow (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{intersection,  }\item[{const \mbox{\hyperlink{structSource}{Source}} \&}]{light,  }\item[{const vector$<$ \mbox{\hyperlink{structObject}{Object}} $\ast$ $>$ \&}]{objects,  }\item[{const \mbox{\hyperlink{structObject}{Object}} $\ast$}]{hit\+Object }\end{DoxyParamCaption})}
+
+
+
+Checks if a point is in shadow with respect to a light source. 
+
+This function casts a shadow ray from the intersection point towards the light source. It checks if any objects block the light from reaching the intersection point, indicating that the point is in shadow.
+
+
+\begin{DoxyParams}{Parameters}
+{\em intersection} & The intersection point. \\
+\hline
+{\em light} & The light source. \\
+\hline
+{\em objects} & The objects in the scene. \\
+\hline
+{\em hit\+Object} & The object that was hit by the ray. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the intersection point is in shadow, false otherwise. 
+\end{DoxyReturn}
+
+
+Definition at line 189 of file nonmem.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{189                                                                                                                          \{}
+\DoxyCodeLine{190     \textcolor{comment}{// Cast a ray from the intersection point towards the light source}}
+\DoxyCodeLine{191     \mbox{\hyperlink{structRay}{Ray}} shadowRay(intersection, \mbox{\hyperlink{nonmem_8cpp_af6f8a184ef981894322d5d151e789598}{getVec}}(light.\mbox{\hyperlink{structSource_aa04386dd98a38d55b2b8ab61e9f82f77}{position}}, intersection).\mbox{\hyperlink{structVector_aaf32a18647c6dc4bca2e3a4f5fa49f14}{reverse}}().\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}());}
+\DoxyCodeLine{192     \textcolor{keywordtype}{double} tMax = (light.\mbox{\hyperlink{structSource_aa04386dd98a38d55b2b8ab61e9f82f77}{position}} -\/ shadowRay.origin).norm();}
+\DoxyCodeLine{193 }
+\DoxyCodeLine{194     \textcolor{keywordflow}{for} (\textcolor{keyword}{const} \textcolor{keyword}{auto}\& \textcolor{keywordtype}{object} : objects) \{}
+\DoxyCodeLine{195         \textcolor{comment}{// Skip the current object being tested (as it should not block its own light)}}
+\DoxyCodeLine{196         \textcolor{keywordflow}{if} (\textcolor{keywordtype}{object} == hitObject) \{}
+\DoxyCodeLine{197             \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{198         \}}
+\DoxyCodeLine{199         \mbox{\hyperlink{structPoint}{Point}} shadowIntersection;}
+\DoxyCodeLine{200         \textcolor{keywordflow}{if} (object-\/>intersect(shadowRay.origin, shadowRay.direction, shadowIntersection)) \{}
+\DoxyCodeLine{201 }
+\DoxyCodeLine{202             \textcolor{comment}{// Compute the distance between the intersection and the shadow ray origin}}
+\DoxyCodeLine{203             \textcolor{keywordtype}{double} tLight = (shadowIntersection -\/ shadowRay.origin).norm();}
+\DoxyCodeLine{204 }
+\DoxyCodeLine{205             \textcolor{comment}{// If tLight is less than tMax, there is an object between the intersection point and the light source}}
+\DoxyCodeLine{206             \textcolor{keywordflow}{if} (tLight > 0 \&\& tLight < tMax) \{}
+\DoxyCodeLine{207                 \textcolor{keywordflow}{return} \textcolor{keyword}{true}; \textcolor{comment}{// Object is in shadow}}
+\DoxyCodeLine{208             \}}
+\DoxyCodeLine{209             \textcolor{comment}{// return true;}}
+\DoxyCodeLine{210         \}}
+\DoxyCodeLine{211     \}}
+\DoxyCodeLine{212 }
+\DoxyCodeLine{213     \textcolor{keywordflow}{return} \textcolor{keyword}{false}; \textcolor{comment}{// No objects block the light}}
+\DoxyCodeLine{214 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{nonmem_8hpp_a68ae95c9919d916e43798a6b4b838c2c}\label{nonmem_8hpp_a68ae95c9919d916e43798a6b4b838c2c}} 
+\index{nonmem.hpp@{nonmem.hpp}!parseObject@{parseObject}}
+\index{parseObject@{parseObject}!nonmem.hpp@{nonmem.hpp}}
+\doxysubsubsection{\texorpdfstring{parseObject()}{parseObject()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structObject}{Object}}$\ast$ parse\+Object (\begin{DoxyParamCaption}\item[{const Json\+::\+Value \&}]{obj }\end{DoxyParamCaption})}
+
+
+
+Parses a JSON value to create an \mbox{\hyperlink{structObject}{Object}}. 
+
+This function checks if the given JSON value contains a specific object type (e.\+g., sphere or half-\/space) and creates the corresponding object. If the JSON value contains a transformation, it delegates the parsing to {\ttfamily handle\+Transformation}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em obj} & The JSON value containing the object data. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the created \mbox{\hyperlink{structObject}{Object}}, or nullptr if no valid object is found. 
+\end{DoxyReturn}
+
+
+Definition at line 233 of file nonmem.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{233                                           \{}
+\DoxyCodeLine{234     \textcolor{keywordflow}{if} (obj.isMember(\textcolor{stringliteral}{"{}sphere"{}})) \{}
+\DoxyCodeLine{235         \textcolor{keywordflow}{return} \textcolor{keyword}{new} \mbox{\hyperlink{structSphere}{Sphere}}(obj[\textcolor{stringliteral}{"{}sphere"{}}]);}
+\DoxyCodeLine{236     \} \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (obj.isMember(\textcolor{stringliteral}{"{}halfSpace"{}})) \{}
+\DoxyCodeLine{237         \textcolor{keywordflow}{return} \textcolor{keyword}{new} \mbox{\hyperlink{structHalfSpace}{HalfSpace}}(obj[\textcolor{stringliteral}{"{}halfSpace"{}}]);}
+\DoxyCodeLine{238     \} \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{239         \textcolor{keywordflow}{return} \mbox{\hyperlink{nonmem_8cpp_a2122d337f4565c676333cfe23b2d674c}{handleTransformation}}(obj);}
+\DoxyCodeLine{240     \}}
+\DoxyCodeLine{241 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{nonmem_8hpp_a4d105e1c1e97703eb6cca7767943d23b}\label{nonmem_8hpp_a4d105e1c1e97703eb6cca7767943d23b}} 
+\index{nonmem.hpp@{nonmem.hpp}!traceRay@{traceRay}}
+\index{traceRay@{traceRay}!nonmem.hpp@{nonmem.hpp}}
+\doxysubsubsection{\texorpdfstring{traceRay()}{traceRay()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structColor}{Color}} trace\+Ray (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structRay}{Ray}}}]{ray,  }\item[{const vector$<$ \mbox{\hyperlink{structObject}{Object}} $\ast$ $>$ \&}]{objects,  }\item[{const vector$<$ \mbox{\hyperlink{structSource}{Source}} $>$ \&}]{light\+Sources,  }\item[{const vector$<$ \mbox{\hyperlink{structColor}{Color}} $>$ \&}]{ambient\+Light }\end{DoxyParamCaption})}
+
+
+
+Traces a ray through the scene and computes the color at the intersection point. 
+
+This function traces a ray in the scene, checks for intersections with objects, and computes the resulting color based on lighting conditions.
+
+
+\begin{DoxyParams}{Parameters}
+{\em ray} & The ray to trace. \\
+\hline
+{\em objects} & The objects in the scene. \\
+\hline
+{\em light\+Sources} & The light sources in the scene. \\
+\hline
+{\em ambient\+Light} & The ambient light colors in the scene. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The color at the ray\textquotesingle{}s intersection point with an object. 
+\end{DoxyReturn}
+
+
+Definition at line 69 of file nonmem.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{69                                                                                                                               \{}
+\DoxyCodeLine{70     \mbox{\hyperlink{structPoint}{Point}} intersection = \mbox{\hyperlink{structPoint}{Point}}();}
+\DoxyCodeLine{71     \mbox{\hyperlink{structObject}{Object}}* hitObject = \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{72     \textcolor{keywordtype}{double} closestT = std::numeric\_limits<double>::max();}
+\DoxyCodeLine{73     \textcolor{keywordtype}{int} index = -\/1;}
+\DoxyCodeLine{74 }
+\DoxyCodeLine{75     \textcolor{comment}{// Find closest intersection}}
+\DoxyCodeLine{76     \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} i = 0; i < objects.size(); ++i) \{}
+\DoxyCodeLine{77         \mbox{\hyperlink{structPoint}{Point}} tempIntersection;}
+\DoxyCodeLine{78         \textcolor{keywordflow}{if} (objects[i]-\/>intersect(ray.\mbox{\hyperlink{structRay_a57c8d5214c2cf378dea72f07c0c54c35}{origin}}, ray.\mbox{\hyperlink{structRay_a16aab6305abe72d63f7d4dab554db7c1}{direction}}, tempIntersection)) \{}
+\DoxyCodeLine{79             \textcolor{keywordtype}{double} tX = std::numeric\_limits<double>::max();}
+\DoxyCodeLine{80             \textcolor{keywordtype}{double} tY = std::numeric\_limits<double>::max();}
+\DoxyCodeLine{81             \textcolor{keywordtype}{double} tZ = std::numeric\_limits<double>::max();}
+\DoxyCodeLine{82             \textcolor{keywordflow}{if} (ray.\mbox{\hyperlink{structRay_a16aab6305abe72d63f7d4dab554db7c1}{direction}}.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[0] != 0) \{}
+\DoxyCodeLine{83                 tX = (tempIntersection.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[0] -\/ ray.\mbox{\hyperlink{structRay_a57c8d5214c2cf378dea72f07c0c54c35}{origin}}.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[0]) / ray.\mbox{\hyperlink{structRay_a16aab6305abe72d63f7d4dab554db7c1}{direction}}.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[0];}
+\DoxyCodeLine{84             \}}
+\DoxyCodeLine{85             \textcolor{keywordflow}{if} (ray.\mbox{\hyperlink{structRay_a16aab6305abe72d63f7d4dab554db7c1}{direction}}.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[1] != 0) \{}
+\DoxyCodeLine{86                 tY = (tempIntersection.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[1] -\/ ray.\mbox{\hyperlink{structRay_a57c8d5214c2cf378dea72f07c0c54c35}{origin}}.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[1]) / ray.\mbox{\hyperlink{structRay_a16aab6305abe72d63f7d4dab554db7c1}{direction}}.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[1];}
+\DoxyCodeLine{87             \}}
+\DoxyCodeLine{88             \textcolor{keywordflow}{if} (ray.\mbox{\hyperlink{structRay_a16aab6305abe72d63f7d4dab554db7c1}{direction}}.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[2] != 0) \{}
+\DoxyCodeLine{89                 tZ = (tempIntersection.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[2] -\/ ray.\mbox{\hyperlink{structRay_a57c8d5214c2cf378dea72f07c0c54c35}{origin}}.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[2]) / ray.\mbox{\hyperlink{structRay_a16aab6305abe72d63f7d4dab554db7c1}{direction}}.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[2];}
+\DoxyCodeLine{90             \}}
+\DoxyCodeLine{91 }
+\DoxyCodeLine{92             \textcolor{comment}{// Choose the smallest positive t}}
+\DoxyCodeLine{93             \textcolor{keywordtype}{double} t = std::min(\{tX, tY, tZ\}, [](\textcolor{keywordtype}{double} a, \textcolor{keywordtype}{double} b) \{}
+\DoxyCodeLine{94                 \textcolor{keywordflow}{return} (a > 0 \&\& a < b) || b <= 0;}
+\DoxyCodeLine{95             \});}
+\DoxyCodeLine{96             \textcolor{keywordflow}{if} (t > 0 \&\& t < closestT) \{}
+\DoxyCodeLine{97                 closestT = t;}
+\DoxyCodeLine{98                 intersection = tempIntersection;}
+\DoxyCodeLine{99                 hitObject = objects[i];}
+\DoxyCodeLine{100                 index = i;}
+\DoxyCodeLine{101             \}}
+\DoxyCodeLine{102         \}}
+\DoxyCodeLine{103     \}}
+\DoxyCodeLine{104 }
+\DoxyCodeLine{105     \textcolor{comment}{//return def color of no hit}}
+\DoxyCodeLine{106     \textcolor{keywordflow}{if} (!hitObject)\{}
+\DoxyCodeLine{107         \textcolor{keywordflow}{return} \mbox{\hyperlink{structColor}{Color}}(); \textcolor{comment}{//default color (black)}}
+\DoxyCodeLine{108     \}}
+\DoxyCodeLine{109 }
+\DoxyCodeLine{110     \textcolor{comment}{//calculate view direction (from intersection point to viewer)}}
+\DoxyCodeLine{111     \mbox{\hyperlink{structVector}{Vector}} viewDir = \mbox{\hyperlink{nonmem_8cpp_afb2d334616b7573f2f7875e97f6c4d0c}{getViewDirection}}(intersection, ray.\mbox{\hyperlink{structRay_a57c8d5214c2cf378dea72f07c0c54c35}{origin}});}
+\DoxyCodeLine{112 }
+\DoxyCodeLine{113     \textcolor{comment}{//initialize the color at the intersection with ambient contribution}}
+\DoxyCodeLine{114     \mbox{\hyperlink{structColor}{Color}} finalColor;}
+\DoxyCodeLine{115     }
+\DoxyCodeLine{116     \textcolor{comment}{//Check if the hit object is a sphere}}
+\DoxyCodeLine{117     \mbox{\hyperlink{structSphere}{Sphere}}* sphere = \textcolor{keyword}{dynamic\_cast<}\mbox{\hyperlink{structSphere}{Sphere}}*\textcolor{keyword}{>}(hitObject);}
+\DoxyCodeLine{118     \textcolor{keywordflow}{if} (sphere) \{}
+\DoxyCodeLine{119         finalColor = sphere-\/>\mbox{\hyperlink{structSphere_a94b03fbad5117da3a2401b9779485737}{getColorAtInter}}(intersection, viewDir, lightSources, ambientLight[index]);}
+\DoxyCodeLine{120 }
+\DoxyCodeLine{121 }
+\DoxyCodeLine{122         \textcolor{comment}{//Iterate over light sources to add diffuse and specular components}}
+\DoxyCodeLine{123         \textcolor{keywordflow}{for} (\textcolor{keyword}{const} \textcolor{keyword}{auto}\& light : lightSources) \{}
+\DoxyCodeLine{124             \textcolor{comment}{//calculate light direction}}
+\DoxyCodeLine{125             \mbox{\hyperlink{structVector}{Vector}} lightDir = \mbox{\hyperlink{nonmem_8cpp_af6f8a184ef981894322d5d151e789598}{getVec}}(light.position, intersection).\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}();}
+\DoxyCodeLine{126 }
+\DoxyCodeLine{127             \textcolor{comment}{// calculate diffuse lighting (based on Lambert's cosine law)}}
+\DoxyCodeLine{128             \mbox{\hyperlink{structColor}{Color}} diffuseComp = sphere-\/>\mbox{\hyperlink{structSphere_ac511b2a8c9bb3328078efc49645542b3}{color}}.\mbox{\hyperlink{structColor_afc7f679c1f5bfcb40d3464385d6068af}{calculateDiffuse}}(\mbox{\hyperlink{structColor}{Color}}(light.intensity), lightDir, \mbox{\hyperlink{nonmem_8cpp_af6f8a184ef981894322d5d151e789598}{getVec}}(intersection, sphere-\/>\mbox{\hyperlink{structSphere_a762f9287fe879d938539622f7f8b3332}{position}}).\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}());}
+\DoxyCodeLine{129             \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} i = 0; i < 3; ++i)\{}
+\DoxyCodeLine{130                 finalColor.\mbox{\hyperlink{structColor_adb8d9909f4da577fdd3480e16dd1d808}{diffuse}}[i] += diffuseComp.\mbox{\hyperlink{structColor_adb8d9909f4da577fdd3480e16dd1d808}{diffuse}}[i]; \textcolor{comment}{//Accumulate diffuse light contribution}}
+\DoxyCodeLine{131             \}}
+\DoxyCodeLine{132 }
+\DoxyCodeLine{133             \textcolor{comment}{//calculate specular lighting}}
+\DoxyCodeLine{134             \mbox{\hyperlink{structVector}{Vector}} reflectDir = (\mbox{\hyperlink{nonmem_8cpp_af6f8a184ef981894322d5d151e789598}{getVec}}(intersection, sphere-\/>\mbox{\hyperlink{structSphere_a762f9287fe879d938539622f7f8b3332}{position}}).\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}() * (2 * \mbox{\hyperlink{nonmem_8cpp_af6f8a184ef981894322d5d151e789598}{getVec}}(intersection, sphere-\/>\mbox{\hyperlink{structSphere_a762f9287fe879d938539622f7f8b3332}{position}}).\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}().\mbox{\hyperlink{structVector_a07889fc9969e54454d16ec371690ea78}{scalar}}(lightDir)) -\/ lightDir).\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}();}
+\DoxyCodeLine{135             \mbox{\hyperlink{structColor}{Color}} specularComp = sphere-\/>\mbox{\hyperlink{structSphere_ac511b2a8c9bb3328078efc49645542b3}{color}}.\mbox{\hyperlink{structColor_ac553d65e706b7dea57decc9d38612497}{calculateSpecular}}(\mbox{\hyperlink{structColor}{Color}}(light.intensity), reflectDir, viewDir);}
+\DoxyCodeLine{136             \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} i = 0; i < 3; ++i)\{}
+\DoxyCodeLine{137                 finalColor.\mbox{\hyperlink{structColor_a46e9b24903b7401c92987fee11e7e344}{specular}}[i] += specularComp.\mbox{\hyperlink{structColor_a46e9b24903b7401c92987fee11e7e344}{specular}}[i]; \textcolor{comment}{//Accumulate specular light contribution}}
+\DoxyCodeLine{138             \}}
+\DoxyCodeLine{139 }
+\DoxyCodeLine{140 }
+\DoxyCodeLine{141             \textcolor{comment}{//shadow ray tracing}}
+\DoxyCodeLine{142             \textcolor{keywordflow}{if}(\mbox{\hyperlink{nonmem_8cpp_a554f234402a966648d3754a73d2ec5ad}{isInShadow}}(intersection, light, objects, sphere))\{}
+\DoxyCodeLine{143                 \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} i = 0; i < 3; ++i)\{}
+\DoxyCodeLine{144                     finalColor.\mbox{\hyperlink{structColor_a06eba9ecadb23449677b418557b1ec0e}{ambient}}[i] *= 0.5;}
+\DoxyCodeLine{145                     finalColor.\mbox{\hyperlink{structColor_adb8d9909f4da577fdd3480e16dd1d808}{diffuse}}[i] *= 0.5; \textcolor{comment}{//half the intensity}}
+\DoxyCodeLine{146                     finalColor.\mbox{\hyperlink{structColor_a46e9b24903b7401c92987fee11e7e344}{specular}}[i] *= 0.5;}
+\DoxyCodeLine{147                 \}}
+\DoxyCodeLine{148                 \textcolor{keywordflow}{continue}; \textcolor{comment}{//skips to the next light source if this one is blocked}}
+\DoxyCodeLine{149             \}}
+\DoxyCodeLine{150         \}}
+\DoxyCodeLine{151     \}}
+\DoxyCodeLine{152 }
+\DoxyCodeLine{153     \textcolor{comment}{//Checks if the hit object is a half space}}
+\DoxyCodeLine{154     \mbox{\hyperlink{structHalfSpace}{HalfSpace}}* halfSpace = \textcolor{keyword}{dynamic\_cast<}\mbox{\hyperlink{structHalfSpace}{HalfSpace}}*\textcolor{keyword}{>}(hitObject);}
+\DoxyCodeLine{155     \textcolor{keywordflow}{if} (halfSpace)\{}
+\DoxyCodeLine{156         finalColor = halfSpace-\/>\mbox{\hyperlink{structHalfSpace_a3be7faefbb6ea715c02f01dda9b19eed}{getColorAtInter}}(intersection, viewDir, lightSources, ambientLight[index]);}
+\DoxyCodeLine{157         \textcolor{comment}{//iterates over all light sources;}}
+\DoxyCodeLine{158         \textcolor{keywordflow}{for} (\textcolor{keyword}{const} \textcolor{keyword}{auto}\& light : lightSources) \{}
+\DoxyCodeLine{159             \textcolor{comment}{//calculate light direction}}
+\DoxyCodeLine{160             \mbox{\hyperlink{structVector}{Vector}} lightDir = \mbox{\hyperlink{nonmem_8cpp_af6f8a184ef981894322d5d151e789598}{getVec}}(light.position, intersection).\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}();}
+\DoxyCodeLine{161 }
+\DoxyCodeLine{162             \textcolor{comment}{// calculate diffuse lighting (based on Lambert's cosine law)}}
+\DoxyCodeLine{163             \mbox{\hyperlink{structColor}{Color}} diffuseComp = halfSpace-\/>\mbox{\hyperlink{structHalfSpace_aef2bcf9c2ff75d6022b9873d53c4d342}{color}}.\mbox{\hyperlink{structColor_afc7f679c1f5bfcb40d3464385d6068af}{calculateDiffuse}}(\mbox{\hyperlink{structColor}{Color}}(light.intensity), lightDir, halfSpace-\/>\mbox{\hyperlink{structHalfSpace_a36cb743f9f17e5fdc8399e95ab4f8a19}{normal}}.\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}());}
+\DoxyCodeLine{164             \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} i = 0; i < 3; ++i)\{}
+\DoxyCodeLine{165                 finalColor.\mbox{\hyperlink{structColor_adb8d9909f4da577fdd3480e16dd1d808}{diffuse}}[i] += diffuseComp.\mbox{\hyperlink{structColor_adb8d9909f4da577fdd3480e16dd1d808}{diffuse}}[i]; \textcolor{comment}{//Accumulate diffuse light contribution}}
+\DoxyCodeLine{166             \}}
+\DoxyCodeLine{167 }
+\DoxyCodeLine{168             \textcolor{comment}{//calculate specular lighting}}
+\DoxyCodeLine{169             \mbox{\hyperlink{structVector}{Vector}} reflectDir = (halfSpace-\/>\mbox{\hyperlink{structHalfSpace_a36cb743f9f17e5fdc8399e95ab4f8a19}{normal}}.\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}() * (2 * halfSpace-\/>\mbox{\hyperlink{structHalfSpace_a36cb743f9f17e5fdc8399e95ab4f8a19}{normal}}.\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}().\mbox{\hyperlink{structVector_a07889fc9969e54454d16ec371690ea78}{scalar}}(lightDir)) -\/ lightDir).\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}();}
+\DoxyCodeLine{170             \mbox{\hyperlink{structColor}{Color}} specularComp = halfSpace-\/>\mbox{\hyperlink{structHalfSpace_aef2bcf9c2ff75d6022b9873d53c4d342}{color}}.\mbox{\hyperlink{structColor_ac553d65e706b7dea57decc9d38612497}{calculateSpecular}}(\mbox{\hyperlink{structColor}{Color}}(light.intensity), reflectDir, viewDir);}
+\DoxyCodeLine{171             \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} i = 0; i < 3; ++i)\{}
+\DoxyCodeLine{172                 finalColor.\mbox{\hyperlink{structColor_a46e9b24903b7401c92987fee11e7e344}{specular}}[i] += specularComp.\mbox{\hyperlink{structColor_a46e9b24903b7401c92987fee11e7e344}{specular}}[i]; \textcolor{comment}{//Accumulate specular light contribution}}
+\DoxyCodeLine{173             \}}
+\DoxyCodeLine{174             }
+\DoxyCodeLine{175             \textcolor{comment}{//shadow ray tracing}}
+\DoxyCodeLine{176             \textcolor{keywordflow}{if}(\mbox{\hyperlink{nonmem_8cpp_a554f234402a966648d3754a73d2ec5ad}{isInShadow}}(intersection, light, objects, halfSpace))\{}
+\DoxyCodeLine{177                 \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} i = 0; i < 3; ++i)\{}
+\DoxyCodeLine{178                     finalColor.\mbox{\hyperlink{structColor_a06eba9ecadb23449677b418557b1ec0e}{ambient}}[i] *= 0.5;}
+\DoxyCodeLine{179                     finalColor.\mbox{\hyperlink{structColor_adb8d9909f4da577fdd3480e16dd1d808}{diffuse}}[i] *= 0.5;}
+\DoxyCodeLine{180                     finalColor.\mbox{\hyperlink{structColor_a46e9b24903b7401c92987fee11e7e344}{specular}}[i] *= 0.5;}
+\DoxyCodeLine{181                 \}}
+\DoxyCodeLine{182                 \textcolor{keywordflow}{continue}; \textcolor{comment}{//skips to the next light source if this one is blocked}}
+\DoxyCodeLine{183             \}}
+\DoxyCodeLine{184         \}}
+\DoxyCodeLine{185     \}}
+\DoxyCodeLine{186     \textcolor{keywordflow}{return} finalColor;}
+\DoxyCodeLine{187 \}}
+
+\end{DoxyCode}

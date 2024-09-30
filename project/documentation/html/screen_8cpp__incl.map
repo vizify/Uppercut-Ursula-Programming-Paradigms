@@ -1,0 +1,13 @@
+<map id="src/screen.cpp" name="src/screen.cpp">
+<area shape="rect" id="node1" title=" " alt="" coords="230,5,345,32"/>
+<area shape="rect" id="node2" href="$screen_8hpp.html" title="Defines the Screen and Pixel structs and their associated methods for managing a 2D screen in 3D spac..." alt="" coords="241,80,334,107"/>
+<area shape="rect" id="node3" title=" " alt="" coords="227,379,289,405"/>
+<area shape="rect" id="node4" title=" " alt="" coords="22,304,169,331"/>
+<area shape="rect" id="node5" title=" " alt="" coords="464,379,527,405"/>
+<area shape="rect" id="node6" title=" " alt="" coords="555,155,631,181"/>
+<area shape="rect" id="node7" href="$pointvec_8hpp.html" title="Defines the Point and Vector structs and their associated methods for 3D geometric operations." alt="" coords="373,304,479,331"/>
+<area shape="rect" id="node9" href="$source_8hpp.html" title="Defines the Source struct and its associated methods for representing light sources in a 3D scene." alt="" coords="199,155,293,181"/>
+<area shape="rect" id="node11" href="$color_8hpp.html" title="Defines the Color struct and its associated methods for managing the color properties of objects in a..." alt="" coords="284,229,365,256"/>
+<area shape="rect" id="node8" title=" " alt="" coords="317,379,397,405"/>
+<area shape="rect" id="node10" title=" " alt="" coords="123,229,209,256"/>
+</map>

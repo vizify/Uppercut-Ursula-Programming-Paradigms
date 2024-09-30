@@ -29,10 +29,6 @@ int main(int argc, const char** argv) {
         std::cerr << "Missing screen data" << endl;
         return 1;
     }
-    if (!root.isMember("medium") || !root["medium"].isMember("ambient")) {
-        std::cerr << "Missing medium data" << endl;
-        return 1;
-    }
     if (!root.isMember("sources") || root["sources"].empty()) {
         std::cerr << "Missing sources data" << endl;
         return 1;
@@ -45,14 +41,8 @@ int main(int argc, const char** argv) {
     // Screen data
     cout << "Parsing screen data..." << endl;
     Screen screen(root);
-    //cout << "screen pos: " << screen.position << endl;
     cout << "Screen data parsed successfully." << endl;
-
-    // Medium data
-    cout << "Parsing medium data..." << endl;
-    Medium medium(root);
-    cout << "Medium data parsed successfully." << endl;
-
+    
     // Sources data
     cout << "Parsing sources data..." << endl;
     vector<Source> sources;
@@ -80,25 +70,6 @@ int main(int argc, const char** argv) {
                 }
             }
             cout << "Objects data parsed successfully." << endl;
-        //     if(object.isMember("sphere")){
-        //         const auto& subject = object["sphere"];
-        //         ambientLight.push_back(Color(subject["color"]));
-        //         objects.push_back(new Sphere(subject));
-        //         Sphere* sphPtr = dynamic_cast<Sphere*>(objects.back());
-        //         if (sphPtr) {
-        //             cout << "Radius: " << sphPtr->radius << endl;
-        //         }
-        //     }
-        //     else if(object.isMember("halfSpace")){
-        //         const auto& subject = object["halfSpace"];
-        //         ambientLight.push_back(Color(subject["color"]));
-        //         objects.push_back(new HalfSpace(subject));
-        //         HalfSpace* hsPtr = dynamic_cast<HalfSpace*>(objects.back());
-        //         if(hsPtr){
-        //             cout << "Ambient " <<  hsPtr->color.ambient[0] << ", " << hsPtr->color.ambient[1] << ", " << hsPtr->color.ambient[2] << endl;
-        //         }
-        //     }
-        // }
     }
 
     cout << "Objects data parsed successfully." << endl;
@@ -130,7 +101,6 @@ int main(int argc, const char** argv) {
                     static_cast<unsigned char> (colorAtIntersection.ambient[1]),
                     static_cast<unsigned char> (colorAtIntersection.ambient[0])
                 );
-                // cout << "Imaged saved" << endl;
             }
         }
 

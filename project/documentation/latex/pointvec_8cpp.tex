@@ -1,0 +1,81 @@
+\hypertarget{pointvec_8cpp}{}\doxysection{src/pointvec.cpp File Reference}
+\label{pointvec_8cpp}\index{src/pointvec.cpp@{src/pointvec.cpp}}
+{\ttfamily \#include $<$cassert$>$}\newline
+{\ttfamily \#include \char`\"{}pointvec.\+hpp\char`\"{}}\newline
+Include dependency graph for pointvec.\+cpp\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=286pt]{pointvec_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::ostream \& \mbox{\hyperlink{pointvec_8cpp_a740878e2cf30377ed94438befd1fc162}{operator$<$$<$}} (std\+::ostream \&out, const \mbox{\hyperlink{structPoint}{Point}} \&vec)
+\item 
+std\+::ostream \& \mbox{\hyperlink{pointvec_8cpp_a01086584f37151be82f12c19cca5e509}{operator$<$$<$}} (std\+::ostream \&out, const \mbox{\hyperlink{structVector}{Vector}} \&vec)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{pointvec_8cpp_a740878e2cf30377ed94438befd1fc162}\label{pointvec_8cpp_a740878e2cf30377ed94438befd1fc162}} 
+\index{pointvec.cpp@{pointvec.cpp}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!pointvec.cpp@{pointvec.cpp}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily std\+::ostream\& operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{out,  }\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{vec }\end{DoxyParamCaption})}
+
+This function allows a point to be printed to the standard output or any other output stream.
+
+
+\begin{DoxyParams}{Parameters}
+{\em out} & The output stream. \\
+\hline
+{\em vec} & The point to output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The output stream. 
+\end{DoxyReturn}
+
+
+Definition at line 17 of file pointvec.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{17                                                           \{}
+\DoxyCodeLine{18         out << \textcolor{stringliteral}{"{}["{}} << vec.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[0] << \textcolor{stringliteral}{"{}, "{}} << vec.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[1] << \textcolor{stringliteral}{"{}, "{}} << vec.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[2] << \textcolor{stringliteral}{"{}]"{}};}
+\DoxyCodeLine{19         \textcolor{keywordflow}{return} out;}
+\DoxyCodeLine{20 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{pointvec_8cpp_a01086584f37151be82f12c19cca5e509}\label{pointvec_8cpp_a01086584f37151be82f12c19cca5e509}} 
+\index{pointvec.cpp@{pointvec.cpp}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!pointvec.cpp@{pointvec.cpp}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily std\+::ostream\& operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{out,  }\item[{const \mbox{\hyperlink{structVector}{Vector}} \&}]{vec }\end{DoxyParamCaption})}
+
+This function allows a vector to be printed to the standard output or any other output stream.
+
+
+\begin{DoxyParams}{Parameters}
+{\em out} & The output stream. \\
+\hline
+{\em vec} & The vector to output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The output stream. 
+\end{DoxyReturn}
+
+
+Definition at line 22 of file pointvec.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{22                                                            \{}
+\DoxyCodeLine{23         out << \textcolor{stringliteral}{"{}["{}} << vec.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[0] << \textcolor{stringliteral}{"{}, "{}} << vec.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[1] << \textcolor{stringliteral}{"{}, "{}} << vec.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[2] << \textcolor{stringliteral}{"{}]"{}};}
+\DoxyCodeLine{24         \textcolor{keywordflow}{return} out;}
+\DoxyCodeLine{25 \}}
+
+\end{DoxyCode}

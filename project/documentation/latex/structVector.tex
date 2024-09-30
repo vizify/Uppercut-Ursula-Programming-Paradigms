@@ -1,0 +1,403 @@
+\hypertarget{structVector}{}\doxysection{Vector Struct Reference}
+\label{structVector}\index{Vector@{Vector}}
+
+
+A struct representing a 3D vector.  
+
+
+
+
+{\ttfamily \#include $<$pointvec.\+hpp$>$}
+
+
+
+Collaboration diagram for Vector\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=193pt]{structVector__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structVector_a6f80c73b5f18dcf3f8e36065bdc8b9e5}{Vector}} ()
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structVector_a40418744544812c81378d1496e902ad2}{Vector}} (double a, double b, double c)
+\begin{DoxyCompactList}\small\item\em Parameterized constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structVector}{Vector}} \mbox{\hyperlink{structVector_a49f5cf7aec333b884a413688ae5f400c}{operator$\ast$}} (const double \&n) const
+\begin{DoxyCompactList}\small\item\em Multiplies the vector by a scalar. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structVector}{Vector}} \mbox{\hyperlink{structVector_a41a06f3dec0af5b0bbf5a85e5feabb67}{operator-\/}} (const \mbox{\hyperlink{structVector}{Vector}} \&other) const
+\begin{DoxyCompactList}\small\item\em Subtracts another vector from this vector. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structVector}{Vector}} \mbox{\hyperlink{structVector_ab67652bffa77db98adcbf48da0e5abab}{operator+}} (const \mbox{\hyperlink{structVector}{Vector}} \&other) const
+\begin{DoxyCompactList}\small\item\em Adds another vector to this vector. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{structVector_a07889fc9969e54454d16ec371690ea78}{scalar}} (const \mbox{\hyperlink{structVector}{Vector}} \&other) const
+\begin{DoxyCompactList}\small\item\em Computes the dot product (scalar product) with another vector. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{structVector_a26da0e9b7cd83fcd64b1d3bfc76089a3}{norm}} () const
+\begin{DoxyCompactList}\small\item\em Computes the norm (magnitude) of the vector. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structVector}{Vector}} \mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}} () const
+\begin{DoxyCompactList}\small\item\em Computes the unit vector (normalized vector). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structVector}{Vector}} \mbox{\hyperlink{structVector_aaf32a18647c6dc4bca2e3a4f5fa49f14}{reverse}} () const
+\begin{DoxyCompactList}\small\item\em Reverses the direction of the vector. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+vector$<$ double $>$ \mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}
+\begin{DoxyCompactList}\small\item\em Coordinates of the vector. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+std\+::ostream \& \mbox{\hyperlink{structVector_a01086584f37151be82f12c19cca5e509}{operator$<$$<$}} (std\+::ostream \&out, const \mbox{\hyperlink{structVector}{Vector}} \&vec)
+\begin{DoxyCompactList}\small\item\em Outputs the vector to an output stream. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A struct representing a 3D vector. 
+
+This struct models a 3D vector in homogeneous coordinates. It provides various operations for vector arithmetic, scalar products, normalization, and reflection/refraction. 
+
+Definition at line 27 of file pointvec.\+hpp.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{structVector_a6f80c73b5f18dcf3f8e36065bdc8b9e5}\label{structVector_a6f80c73b5f18dcf3f8e36065bdc8b9e5}} 
+\index{Vector@{Vector}!Vector@{Vector}}
+\index{Vector@{Vector}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{Vector()}{Vector()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Vector\+::\+Vector (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Default constructor. 
+
+Initializes the vector with all components set to 0. 
+
+Definition at line 12 of file pointvec.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{12 : \mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}(4, 0)\{\}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{structVector_a40418744544812c81378d1496e902ad2}\label{structVector_a40418744544812c81378d1496e902ad2}} 
+\index{Vector@{Vector}!Vector@{Vector}}
+\index{Vector@{Vector}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{Vector()}{Vector()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Vector\+::\+Vector (\begin{DoxyParamCaption}\item[{double}]{a,  }\item[{double}]{b,  }\item[{double}]{c }\end{DoxyParamCaption})}
+
+
+
+Parameterized constructor. 
+
+Initializes the vector with the specified x, y, and z coordinates.
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & The x-\/coordinate. \\
+\hline
+{\em b} & The y-\/coordinate. \\
+\hline
+{\em c} & The z-\/coordinate. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line 13 of file pointvec.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{13 : \mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}\{a, b, c, 0\}\{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{structVector_a26da0e9b7cd83fcd64b1d3bfc76089a3}\label{structVector_a26da0e9b7cd83fcd64b1d3bfc76089a3}} 
+\index{Vector@{Vector}!norm@{norm}}
+\index{norm@{norm}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{norm()}{norm()}}
+{\footnotesize\ttfamily double Vector\+::norm (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Computes the norm (magnitude) of the vector. 
+
+The norm is the length of the vector, computed as the square root of the scalar product of the vector with itself.
+
+\begin{DoxyReturn}{Returns}
+The norm of the vector. 
+\end{DoxyReturn}
+
+
+Definition at line 111 of file pointvec.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{111                         \{}
+\DoxyCodeLine{112     \textcolor{keywordflow}{return} sqrt(\mbox{\hyperlink{structVector_a07889fc9969e54454d16ec371690ea78}{scalar}}(*\textcolor{keyword}{this}));}
+\DoxyCodeLine{113 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{structVector_a49f5cf7aec333b884a413688ae5f400c}\label{structVector_a49f5cf7aec333b884a413688ae5f400c}} 
+\index{Vector@{Vector}!operator$\ast$@{operator$\ast$}}
+\index{operator$\ast$@{operator$\ast$}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{operator$\ast$()}{operator*()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structVector}{Vector}} Vector\+::operator$\ast$ (\begin{DoxyParamCaption}\item[{const double \&}]{n }\end{DoxyParamCaption}) const}
+
+
+
+Multiplies the vector by a scalar. 
+
+Multiplies each component of the vector by the specified scalar value.
+
+
+\begin{DoxyParams}{Parameters}
+{\em n} & The scalar value. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The resulting scaled vector. 
+\end{DoxyReturn}
+
+
+Definition at line 63 of file pointvec.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{63                                              \{}
+\DoxyCodeLine{64     \mbox{\hyperlink{structVector}{Vector}} res = *\textcolor{keyword}{this};}
+\DoxyCodeLine{65     \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} i = 0; i < 3; i++)\{}
+\DoxyCodeLine{66         res.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[i] *= n;}
+\DoxyCodeLine{67     \}}
+\DoxyCodeLine{68     \textcolor{keywordflow}{return} res;}
+\DoxyCodeLine{69 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{structVector_ab67652bffa77db98adcbf48da0e5abab}\label{structVector_ab67652bffa77db98adcbf48da0e5abab}} 
+\index{Vector@{Vector}!operator+@{operator+}}
+\index{operator+@{operator+}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{operator+()}{operator+()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structVector}{Vector}} Vector\+::operator+ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structVector}{Vector}} \&}]{other }\end{DoxyParamCaption}) const}
+
+
+
+Adds another vector to this vector. 
+
+Performs component-\/wise addition between this vector and another vector.
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The vector to add. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The resulting vector after addition. 
+\end{DoxyReturn}
+
+
+Definition at line 79 of file pointvec.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{79                                                  \{}
+\DoxyCodeLine{80     \mbox{\hyperlink{structVector}{Vector}} res = *\textcolor{keyword}{this};}
+\DoxyCodeLine{81     \textcolor{keywordflow}{for} (\textcolor{keywordtype}{int} i = 0; i < 3; i++)\{}
+\DoxyCodeLine{82         res.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[i] += other.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[i];}
+\DoxyCodeLine{83     \}}
+\DoxyCodeLine{84     \textcolor{keywordflow}{return} res;}
+\DoxyCodeLine{85 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{structVector_a41a06f3dec0af5b0bbf5a85e5feabb67}\label{structVector_a41a06f3dec0af5b0bbf5a85e5feabb67}} 
+\index{Vector@{Vector}!operator-\/@{operator-\/}}
+\index{operator-\/@{operator-\/}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{operator-\/()}{operator-()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structVector}{Vector}} Vector\+::operator-\/ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structVector}{Vector}} \&}]{other }\end{DoxyParamCaption}) const}
+
+
+
+Subtracts another vector from this vector. 
+
+Performs component-\/wise subtraction between this vector and another vector.
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The vector to subtract. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The resulting vector after subtraction. 
+\end{DoxyReturn}
+
+
+Definition at line 71 of file pointvec.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{71                                                  \{}
+\DoxyCodeLine{72     \mbox{\hyperlink{structVector}{Vector}} res = *\textcolor{keyword}{this};}
+\DoxyCodeLine{73     \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} i =0; i < 3; i++)\{}
+\DoxyCodeLine{74         res.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[i] -\/= other.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[i];}
+\DoxyCodeLine{75     \}}
+\DoxyCodeLine{76     \textcolor{keywordflow}{return} res;}
+\DoxyCodeLine{77 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{structVector_aaf32a18647c6dc4bca2e3a4f5fa49f14}\label{structVector_aaf32a18647c6dc4bca2e3a4f5fa49f14}} 
+\index{Vector@{Vector}!reverse@{reverse}}
+\index{reverse@{reverse}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{reverse()}{reverse()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structVector}{Vector}} Vector\+::reverse (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Reverses the direction of the vector. 
+
+Negates all components of the vector, effectively reversing its direction.
+
+\begin{DoxyReturn}{Returns}
+The reversed vector. 
+\end{DoxyReturn}
+
+
+Definition at line 123 of file pointvec.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{123                              \{}
+\DoxyCodeLine{124     \mbox{\hyperlink{structVector}{Vector}} res;}
+\DoxyCodeLine{125     \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} i = 0; i < 3; ++i)\{}
+\DoxyCodeLine{126         res.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[i] = -\/1 * this-\/>\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[i];}
+\DoxyCodeLine{127     \}}
+\DoxyCodeLine{128     \textcolor{keywordflow}{return} res;}
+\DoxyCodeLine{129 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{structVector_a07889fc9969e54454d16ec371690ea78}\label{structVector_a07889fc9969e54454d16ec371690ea78}} 
+\index{Vector@{Vector}!scalar@{scalar}}
+\index{scalar@{scalar}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{scalar()}{scalar()}}
+{\footnotesize\ttfamily double Vector\+::scalar (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structVector}{Vector}} \&}]{other }\end{DoxyParamCaption}) const}
+
+
+
+Computes the dot product (scalar product) with another vector. 
+
+The scalar product is the sum of the component-\/wise multiplications of two vectors.
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The other vector. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The scalar product of the two vectors. 
+\end{DoxyReturn}
+
+
+Definition at line 101 of file pointvec.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{101                                             \{}
+\DoxyCodeLine{102     \textcolor{comment}{// assert(sizeof(coordinates)/sizeof(coordinates[0]) == 3);}}
+\DoxyCodeLine{103     \textcolor{comment}{// assert(sizeof(other.coordinates)/sizeof(other.coordinates[0]==3));}}
+\DoxyCodeLine{104     \textcolor{keywordtype}{double} res = 0;}
+\DoxyCodeLine{105     \textcolor{keywordflow}{for}(\textcolor{keywordtype}{size\_t} i = 0; i < 3; i++)\{}
+\DoxyCodeLine{106         res += this-\/>\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[i]*other.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[i];}
+\DoxyCodeLine{107     \}}
+\DoxyCodeLine{108     \textcolor{keywordflow}{return} res;}
+\DoxyCodeLine{109 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{structVector_ab8f33acc956bff813820bcbdee514f49}\label{structVector_ab8f33acc956bff813820bcbdee514f49}} 
+\index{Vector@{Vector}!unit@{unit}}
+\index{unit@{unit}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{unit()}{unit()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structVector}{Vector}} Vector\+::unit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Computes the unit vector (normalized vector). 
+
+Normalizes the vector to a unit length by dividing each component by the vector\textquotesingle{}s norm. Throws a runtime error if the norm is zero (cannot normalize a zero vector).
+
+\begin{DoxyReturn}{Returns}
+The unit vector. 
+\end{DoxyReturn}
+
+
+Definition at line 115 of file pointvec.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{115                         \{}
+\DoxyCodeLine{116     \textcolor{keywordtype}{double} n = \mbox{\hyperlink{structVector_a26da0e9b7cd83fcd64b1d3bfc76089a3}{norm}}();}
+\DoxyCodeLine{117     \textcolor{keywordflow}{if}(n == 0)\{}
+\DoxyCodeLine{118         \textcolor{keywordflow}{throw} std::runtime\_error(\textcolor{stringliteral}{"{}zero vector cannot be normalized."{}});}
+\DoxyCodeLine{119     \}}
+\DoxyCodeLine{120     \textcolor{keywordflow}{return} \mbox{\hyperlink{structVector_a6f80c73b5f18dcf3f8e36065bdc8b9e5}{Vector}}(\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[0]/n, \mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[1]/n, \mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[2]/n);}
+\DoxyCodeLine{121 \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Friends And Related Function Documentation}
+\mbox{\Hypertarget{structVector_a01086584f37151be82f12c19cca5e509}\label{structVector_a01086584f37151be82f12c19cca5e509}} 
+\index{Vector@{Vector}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$}{operator<<}}
+{\footnotesize\ttfamily std\+::ostream\& operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{out,  }\item[{const \mbox{\hyperlink{structVector}{Vector}} \&}]{vec }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+Outputs the vector to an output stream. 
+
+This function allows a vector to be printed to the standard output or any other output stream.
+
+
+\begin{DoxyParams}{Parameters}
+{\em out} & The output stream. \\
+\hline
+{\em vec} & The vector to output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The output stream. 
+\end{DoxyReturn}
+
+
+Definition at line 22 of file pointvec.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{22                                                            \{}
+\DoxyCodeLine{23         out << \textcolor{stringliteral}{"{}["{}} << vec.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[0] << \textcolor{stringliteral}{"{}, "{}} << vec.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[1] << \textcolor{stringliteral}{"{}, "{}} << vec.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[2] << \textcolor{stringliteral}{"{}]"{}};}
+\DoxyCodeLine{24         \textcolor{keywordflow}{return} out;}
+\DoxyCodeLine{25 \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structVector_a46406bf0b1fb9205719c3a50e9f558d3}\label{structVector_a46406bf0b1fb9205719c3a50e9f558d3}} 
+\index{Vector@{Vector}!coordinates@{coordinates}}
+\index{coordinates@{coordinates}!Vector@{Vector}}
+\doxysubsubsection{\texorpdfstring{coordinates}{coordinates}}
+{\footnotesize\ttfamily vector$<$double$>$ Vector\+::coordinates}
+
+
+
+Coordinates of the vector. 
+
+The vector contains four components where the first three represent the x, y, and z coordinates, and the fourth is used for homogeneous coordinates (typically set to 0 for vectors). 
+
+Definition at line 34 of file pointvec.\+hpp.
+
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{pointvec_8hpp}{pointvec.\+hpp}}\item 
+src/\mbox{\hyperlink{pointvec_8cpp}{pointvec.\+cpp}}\end{DoxyCompactItemize}

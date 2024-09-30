@@ -1,0 +1,5 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="node1" href="$structObject.html" title="Forward declaration of the Object struct." alt="" coords="5,31,69,57"/>
+<area shape="rect" id="node2" href="$structHalfSpace.html" title="Class representing a half&#45;space object in the scene." alt="" coords="117,5,205,32"/>
+<area shape="rect" id="node3" href="$structSphere.html" title="Class representing a spherical object in the scene." alt="" coords="128,56,195,83"/>
+</map>

@@ -1,3 +1,13 @@
+/**
+ * @file object.hpp
+ * @brief Defines the Object struct and its derived classes for representing objects in a 3D scene.
+ *
+ * This header file provides the abstract base class Object, which serves as the foundation for any object in the scene.
+ * Derived classes such as Sphere and HalfSpace implement the necessary methods to determine intersections with rays
+ * and calculate the color at intersection points. These classes are designed to be used in ray tracing algorithms
+ * to render 3D scenes with various lighting effects.
+ */
+
 #ifndef OBJECT_HPP
 #define OBJECT_HPP
 

@@ -1,0 +1,49 @@
+\hypertarget{color_8cpp}{}\doxysection{src/color.cpp File Reference}
+\label{color_8cpp}\index{src/color.cpp@{src/color.cpp}}
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include \char`\"{}color.\+hpp\char`\"{}}\newline
+Include dependency graph for color.\+cpp\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{color_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::ostream \& \mbox{\hyperlink{color_8cpp_a22af54801e00a37f3171fd94e0847fc8}{operator$<$$<$}} (std\+::ostream \&out, const \mbox{\hyperlink{structColor}{Color}} \&color)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{color_8cpp_a22af54801e00a37f3171fd94e0847fc8}\label{color_8cpp_a22af54801e00a37f3171fd94e0847fc8}} 
+\index{color.cpp@{color.cpp}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!color.cpp@{color.cpp}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}}
+{\footnotesize\ttfamily std\+::ostream\& operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{out,  }\item[{const \mbox{\hyperlink{structColor}{Color}} \&}]{color }\end{DoxyParamCaption})}
+
+This method enables the \mbox{\hyperlink{structColor}{Color}} struct to be printed to an output stream (e.\+g., std\+::cout) for debugging purposes.
+
+
+\begin{DoxyParams}{Parameters}
+{\em out} & The output stream (e.\+g., std\+::cout). \\
+\hline
+{\em color} & The \mbox{\hyperlink{structColor}{Color}} struct to output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The modified output stream. 
+\end{DoxyReturn}
+
+
+Definition at line 7 of file color.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{7                                                            \{}
+\DoxyCodeLine{8         out << color.\mbox{\hyperlink{structColor_a06eba9ecadb23449677b418557b1ec0e}{ambient}}[0] << \textcolor{stringliteral}{"{}, "{}} << color.\mbox{\hyperlink{structColor_a06eba9ecadb23449677b418557b1ec0e}{ambient}}[1] << \textcolor{stringliteral}{"{}, "{}} <<  color.\mbox{\hyperlink{structColor_a06eba9ecadb23449677b418557b1ec0e}{ambient}}[2] << endl;}
+\DoxyCodeLine{9         \textcolor{keywordflow}{return} out;}
+\DoxyCodeLine{10 \}}
+
+\end{DoxyCode}

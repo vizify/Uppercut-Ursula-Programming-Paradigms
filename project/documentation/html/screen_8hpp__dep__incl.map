@@ -1,0 +1,13 @@
+<map id="include/screen.hpp" name="include/screen.hpp">
+<area shape="rect" id="node1" title="Defines the Screen and Pixel structs and their associated methods for managing a 2D screen in 3D spac..." alt="" coords="363,5,507,32"/>
+<area shape="rect" id="node2" href="$screen_8cpp.html" title=" " alt="" coords="5,80,120,107"/>
+<area shape="rect" id="node3" href="$nonmem_8hpp.html" title="Defines non&#45;member functions for various operations in the ray tracing project." alt="" coords="246,155,405,181"/>
+<area shape="rect" id="node6" href="$object_8hpp.html" title="Defines the Object struct and its derived classes for representing objects in a 3D scene." alt="" coords="44,229,185,256"/>
+<area shape="rect" id="node7" href="$main_8cpp.html" title=" " alt="" coords="431,304,513,331"/>
+<area shape="rect" id="node8" href="$ray_8hpp.html" title="Defines the Ray struct and its associated methods for representing rays in 3D space." alt="" coords="516,229,636,256"/>
+<area shape="rect" id="node10" href="$source_8hpp.html" title="Defines the Source struct and its associated methods for representing light sources in a 3D scene." alt="" coords="363,80,507,107"/>
+<area shape="rect" id="node4" href="$nonmem_8cpp.html" title=" " alt="" coords="260,229,391,256"/>
+<area shape="rect" id="node5" href="$object_8cpp.html" title=" " alt="" coords="113,304,225,331"/>
+<area shape="rect" id="node9" href="$ray_8cpp.html" title=" " alt="" coords="537,304,628,331"/>
+<area shape="rect" id="node11" href="$source_8cpp.html" title=" " alt="" coords="480,155,595,181"/>
+</map>

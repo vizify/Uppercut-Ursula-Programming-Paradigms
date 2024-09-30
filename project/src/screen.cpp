@@ -22,15 +22,6 @@ Screen::Screen(Json::Value root):dpi(root["screen"]["dpi"].asInt()){
 Pixel::Pixel() : position(Point()), color(Color()){}
 Pixel::Pixel(Screen scr, Color col, int dpi) :position(scr.position), color(col){}
 
-//Medium
-
-Medium::Medium():ambient(Color()), index(0), recursion(0){}
-Medium::Medium(Json::Value root):index(root["medium"]["index"].asInt()), recursion(root["medium"]["recursion"].asInt()){
-    for(unsigned int i = 0; i < 3 && i < root["medium"]["ambient"].size(); ++i){
-        ambient.ambient[i] = root["medium"]["ambient"][i].asDouble();
-    }
-}
-
 //Methods
 
 void Screen::initPix(){

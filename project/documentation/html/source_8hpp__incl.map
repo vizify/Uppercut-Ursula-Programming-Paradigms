@@ -1,0 +1,12 @@
+<map id="include/source.hpp" name="include/source.hpp">
+<area shape="rect" id="node1" title="Defines the Source struct and its associated methods for representing light sources in a 3D scene." alt="" coords="241,5,385,32"/>
+<area shape="rect" id="node2" title=" " alt="" coords="224,304,287,331"/>
+<area shape="rect" id="node3" title=" " alt="" coords="598,80,683,107"/>
+<area shape="rect" id="node4" title=" " alt="" coords="23,229,170,256"/>
+<area shape="rect" id="node5" href="$pointvec_8hpp.html" title="Defines the Point and Vector structs and their associated methods for 3D geometric operations." alt="" coords="346,229,453,256"/>
+<area shape="rect" id="node8" href="$screen_8hpp.html" title="Defines the Screen and Pixel structs and their associated methods for managing a 2D screen in 3D spac..." alt="" coords="266,80,359,107"/>
+<area shape="rect" id="node10" href="$color_8hpp.html" title="Defines the Color struct and its associated methods for managing the color properties of objects in a..." alt="" coords="188,155,269,181"/>
+<area shape="rect" id="node6" title=" " alt="" coords="335,304,415,331"/>
+<area shape="rect" id="node7" title=" " alt="" coords="459,304,521,331"/>
+<area shape="rect" id="node9" title=" " alt="" coords="396,155,472,181"/>
+</map>

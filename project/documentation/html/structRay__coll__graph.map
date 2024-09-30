@@ -1,0 +1,6 @@
+<map id="Ray" name="Ray">
+<area shape="rect" id="node1" title="Forward declaration of the Ray struct." alt="" coords="68,184,115,211"/>
+<area shape="rect" id="node2" href="$structVector.html" title="A struct representing a 3D vector." alt="" coords="5,95,68,121"/>
+<area shape="rect" id="node3" title=" " alt="" coords="19,5,156,32"/>
+<area shape="rect" id="node4" href="$structPoint.html" title="A struct representing a 3D point." alt="" coords="115,95,169,121"/>
+</map>

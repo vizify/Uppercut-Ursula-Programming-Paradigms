@@ -1,0 +1,317 @@
+\hypertarget{structSphere}{}\doxysection{Sphere Struct Reference}
+\label{structSphere}\index{Sphere@{Sphere}}
+
+
+Class representing a spherical object in the scene.  
+
+
+
+
+{\ttfamily \#include $<$object.\+hpp$>$}
+
+
+
+Inheritance diagram for Sphere\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=130pt]{structSphere__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Sphere\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=284pt]{structSphere__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structSphere_a890a63ff583cb88e7ec4e840b4ef5eb9}{Sphere}} ()
+\begin{DoxyCompactList}\small\item\em Default constructor for the \mbox{\hyperlink{structSphere}{Sphere}} class. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structSphere_adc6e80bdcaa7be33b83806fc4a02f88c}{Sphere}} (Json\+::\+Value sph)
+\begin{DoxyCompactList}\small\item\em Constructor that initializes the sphere using data from a JSON object. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{structSphere_a1864fcb0f27e33afd45efad2e7a8b566}{intersect}} (const \mbox{\hyperlink{structPoint}{Point}} \&s, const \mbox{\hyperlink{structVector}{Vector}} \&d, \mbox{\hyperlink{structPoint}{Point}} \&intersection) const override
+\begin{DoxyCompactList}\small\item\em Determines if a ray intersects with the sphere. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structColor}{Color}} \mbox{\hyperlink{structSphere_a94b03fbad5117da3a2401b9779485737}{get\+Color\+At\+Inter}} (const \mbox{\hyperlink{structPoint}{Point}} \&intersection, const \mbox{\hyperlink{structVector}{Vector}} \&view\+Dir, const std\+::vector$<$ \mbox{\hyperlink{structSource}{Source}} $>$ \&light\+Sources, const \mbox{\hyperlink{structColor}{Color}} \&ambient\+Light) const override
+\begin{DoxyCompactList}\small\item\em Computes the color at a specific intersection point on the sphere. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+double \mbox{\hyperlink{structSphere_a45d6c6c870fac7c2a885ad2e226334ad}{radius}}
+\begin{DoxyCompactList}\small\item\em The radius of the sphere. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPoint}{Point}} \mbox{\hyperlink{structSphere_a762f9287fe879d938539622f7f8b3332}{position}}
+\begin{DoxyCompactList}\small\item\em The position (center) of the sphere in 3D space. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structSphere_a507d8634cf507e253033276855a8f80a}{index}}
+\begin{DoxyCompactList}\small\item\em An optional index for identification of the sphere. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structColor}{Color}} \mbox{\hyperlink{structSphere_ac511b2a8c9bb3328078efc49645542b3}{color}}
+\begin{DoxyCompactList}\small\item\em The color of the sphere. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class representing a spherical object in the scene. 
+
+The \mbox{\hyperlink{structSphere}{Sphere}} class defines a sphere by its position, radius, and color. It can check for intersections with rays and calculate the color at intersection points. 
+
+Definition at line 69 of file object.\+hpp.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{structSphere_a890a63ff583cb88e7ec4e840b4ef5eb9}\label{structSphere_a890a63ff583cb88e7ec4e840b4ef5eb9}} 
+\index{Sphere@{Sphere}!Sphere@{Sphere}}
+\index{Sphere@{Sphere}!Sphere@{Sphere}}
+\doxysubsubsection{\texorpdfstring{Sphere()}{Sphere()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Sphere\+::\+Sphere (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Default constructor for the \mbox{\hyperlink{structSphere}{Sphere}} class. 
+
+Initializes the sphere with a default radius of 1.\+0 and default position at the origin. 
+
+Definition at line 52 of file object.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{52 :\mbox{\hyperlink{structSphere_a45d6c6c870fac7c2a885ad2e226334ad}{radius}}(1.0), \mbox{\hyperlink{structSphere_a762f9287fe879d938539622f7f8b3332}{position}}(\mbox{\hyperlink{structPoint}{Point}}()), \mbox{\hyperlink{structSphere_a507d8634cf507e253033276855a8f80a}{index}}(1), \mbox{\hyperlink{structSphere_ac511b2a8c9bb3328078efc49645542b3}{color}}(\mbox{\hyperlink{structColor}{Color}}())\{\}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{structSphere_adc6e80bdcaa7be33b83806fc4a02f88c}\label{structSphere_adc6e80bdcaa7be33b83806fc4a02f88c}} 
+\index{Sphere@{Sphere}!Sphere@{Sphere}}
+\index{Sphere@{Sphere}!Sphere@{Sphere}}
+\doxysubsubsection{\texorpdfstring{Sphere()}{Sphere()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Sphere\+::\+Sphere (\begin{DoxyParamCaption}\item[{Json\+::\+Value}]{sph }\end{DoxyParamCaption})}
+
+
+
+Constructor that initializes the sphere using data from a JSON object. 
+
+The constructor parses the JSON object to set the sphere\textquotesingle{}s position, radius, index, and color.
+
+
+\begin{DoxyParams}{Parameters}
+{\em sph} & JSON object containing the sphere\textquotesingle{}s properties. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line 53 of file object.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{53                            :\mbox{\hyperlink{structSphere_a45d6c6c870fac7c2a885ad2e226334ad}{radius}}(sph[\textcolor{stringliteral}{"{}radius"{}}].asDouble()), \mbox{\hyperlink{structSphere_a507d8634cf507e253033276855a8f80a}{index}}(sph[\textcolor{stringliteral}{"{}index"{}}].asInt()), \mbox{\hyperlink{structSphere_ac511b2a8c9bb3328078efc49645542b3}{color}}(\mbox{\hyperlink{structColor}{Color}}(sph[\textcolor{stringliteral}{"{}color"{}}]))\{}
+\DoxyCodeLine{54     \textcolor{comment}{//assert(sph.isMember("{}position"{}) \&\& sph["{}position"{}].isArray() \&\& sph["{}position"{}].size() == 3);}}
+\DoxyCodeLine{55     \mbox{\hyperlink{structSphere_a762f9287fe879d938539622f7f8b3332}{position}} = \mbox{\hyperlink{structPoint}{Point}}(sph[\textcolor{stringliteral}{"{}position"{}}][0].asDouble(),}
+\DoxyCodeLine{56                     sph[\textcolor{stringliteral}{"{}position"{}}][1].asDouble(),}
+\DoxyCodeLine{57                     sph[\textcolor{stringliteral}{"{}position"{}}][2].asDouble());}
+\DoxyCodeLine{58 \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{structSphere_a94b03fbad5117da3a2401b9779485737}\label{structSphere_a94b03fbad5117da3a2401b9779485737}} 
+\index{Sphere@{Sphere}!getColorAtInter@{getColorAtInter}}
+\index{getColorAtInter@{getColorAtInter}!Sphere@{Sphere}}
+\doxysubsubsection{\texorpdfstring{getColorAtInter()}{getColorAtInter()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structColor}{Color}} Sphere\+::get\+Color\+At\+Inter (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{intersection,  }\item[{const \mbox{\hyperlink{structVector}{Vector}} \&}]{view\+Dir,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structSource}{Source}} $>$ \&}]{light\+Sources,  }\item[{const \mbox{\hyperlink{structColor}{Color}} \&}]{ambient\+Light }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Computes the color at a specific intersection point on the sphere. 
+
+This method calculates the final color at the intersection point by combining ambient, diffuse, and specular lighting based on the scene\textquotesingle{}s light sources.
+
+
+\begin{DoxyParams}{Parameters}
+{\em intersection} & The point of intersection on the sphere. \\
+\hline
+{\em view\+Dir} & The direction vector from the intersection point to the viewer. \\
+\hline
+{\em light\+Sources} & The vector of light sources in the scene. \\
+\hline
+{\em ambient\+Light} & The ambient light color. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The calculated color at the intersection point. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{structObject_ab823a30fcfd251f4947af90c1a5d2884}{Object}}.
+
+
+
+Definition at line 93 of file object.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{93                                                                                                                                                   \{}
+\DoxyCodeLine{94     \mbox{\hyperlink{structColor}{Color}} resultColor;}
+\DoxyCodeLine{95     \textcolor{comment}{//Ambient}}
+\DoxyCodeLine{96     resultColor = \mbox{\hyperlink{structSphere_ac511b2a8c9bb3328078efc49645542b3}{color}}.\mbox{\hyperlink{structColor_a0270e0b4e6eaf47e8600a0c641d836c7}{calculateAmbient}}(ambientLight);}
+\DoxyCodeLine{97 }
+\DoxyCodeLine{98     \textcolor{comment}{//Normal at intersection point}}
+\DoxyCodeLine{99     \mbox{\hyperlink{structVector}{Vector}} normal = \mbox{\hyperlink{nonmem_8cpp_af6f8a184ef981894322d5d151e789598}{getVec}}(\mbox{\hyperlink{structSphere_a762f9287fe879d938539622f7f8b3332}{position}}, intersection).\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}();}
+\DoxyCodeLine{100 }
+\DoxyCodeLine{101     \textcolor{comment}{//view direction (from intersection point to the viewer)}}
+\DoxyCodeLine{102     \mbox{\hyperlink{structVector}{Vector}} v = viewDir.\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}();}
+\DoxyCodeLine{103 }
+\DoxyCodeLine{104     \mbox{\hyperlink{structPoint}{Point}} tempColor;}
+\DoxyCodeLine{105     \textcolor{comment}{//Iterate over light sources}}
+\DoxyCodeLine{106     \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} i = 0; i < lightSources.size(); ++i)\{}
+\DoxyCodeLine{107         \mbox{\hyperlink{structVector}{Vector}} l = \mbox{\hyperlink{nonmem_8cpp_af6f8a184ef981894322d5d151e789598}{getVec}}(intersection, lightSources[i].\mbox{\hyperlink{structSphere_a762f9287fe879d938539622f7f8b3332}{position}}).\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}(); \textcolor{comment}{//Light direction from intersection point to light source}}
+\DoxyCodeLine{108 }
+\DoxyCodeLine{109         \mbox{\hyperlink{structVector}{Vector}} r = (normal * (2 * normal.\mbox{\hyperlink{structVector_a07889fc9969e54454d16ec371690ea78}{scalar}}(l)) -\/ l).\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}(); \textcolor{comment}{//reflection direction}}
+\DoxyCodeLine{110 }
+\DoxyCodeLine{111         \mbox{\hyperlink{structColor}{Color}} diffComp = \mbox{\hyperlink{structSphere_ac511b2a8c9bb3328078efc49645542b3}{color}}.\mbox{\hyperlink{structColor_afc7f679c1f5bfcb40d3464385d6068af}{calculateDiffuse}}(\mbox{\hyperlink{structColor}{Color}}(lightSources[i].intensity), l, normal);\textcolor{comment}{//diffuse component}}
+\DoxyCodeLine{112         \mbox{\hyperlink{structColor}{Color}} specComp = \mbox{\hyperlink{structSphere_ac511b2a8c9bb3328078efc49645542b3}{color}}.\mbox{\hyperlink{structColor_ac553d65e706b7dea57decc9d38612497}{calculateSpecular}}(\mbox{\hyperlink{structColor}{Color}}(lightSources[i].intensity), r, v);\textcolor{comment}{//Specular component}}
+\DoxyCodeLine{113 }
+\DoxyCodeLine{114         \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} j = 0; j < 3; ++j)\{}
+\DoxyCodeLine{115             tempColor.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[j] += \mbox{\hyperlink{nonmem_8cpp_a1ec8b9beda8da63f25aaffc98f43e9f5}{colorComb}}(diffComp.\mbox{\hyperlink{structColor_adb8d9909f4da577fdd3480e16dd1d808}{diffuse}}[i], specComp.\mbox{\hyperlink{structColor_a46e9b24903b7401c92987fee11e7e344}{specular}}[i]);}
+\DoxyCodeLine{116         \}}
+\DoxyCodeLine{117     \}}
+\DoxyCodeLine{118     \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} i = 0; i < 3; ++i)\{}
+\DoxyCodeLine{119         resultColor.\mbox{\hyperlink{structColor_a06eba9ecadb23449677b418557b1ec0e}{ambient}}[i] = \mbox{\hyperlink{nonmem_8cpp_a1ec8b9beda8da63f25aaffc98f43e9f5}{colorComb}}(resultColor.\mbox{\hyperlink{structColor_a06eba9ecadb23449677b418557b1ec0e}{ambient}}[i], tempColor.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[i]);}
+\DoxyCodeLine{120     \}}
+\DoxyCodeLine{121     \textcolor{keywordflow}{return} resultColor;}
+\DoxyCodeLine{122 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{structSphere_a1864fcb0f27e33afd45efad2e7a8b566}\label{structSphere_a1864fcb0f27e33afd45efad2e7a8b566}} 
+\index{Sphere@{Sphere}!intersect@{intersect}}
+\index{intersect@{intersect}!Sphere@{Sphere}}
+\doxysubsubsection{\texorpdfstring{intersect()}{intersect()}}
+{\footnotesize\ttfamily bool Sphere\+::intersect (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{s,  }\item[{const \mbox{\hyperlink{structVector}{Vector}} \&}]{d,  }\item[{\mbox{\hyperlink{structPoint}{Point}} \&}]{intersection }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Determines if a ray intersects with the sphere. 
+
+This method solves the quadratic equation for intersection of a ray with a sphere.
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & The starting point of the ray. \\
+\hline
+{\em d} & The direction vector of the ray. \\
+\hline
+{\em intersection} & The point of intersection, if any. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+{\ttfamily true} if the ray intersects the sphere, {\ttfamily false} otherwise. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{structObject_a93e828ca51e4ec0706ecc464c99bde14}{Object}}.
+
+
+
+Definition at line 60 of file object.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{60                                                                                  \{}
+\DoxyCodeLine{61     \textcolor{comment}{// Calculate the vector from the ray origin to the sphere's center}}
+\DoxyCodeLine{62     \mbox{\hyperlink{structVector}{Vector}} sc = \mbox{\hyperlink{nonmem_8cpp_af6f8a184ef981894322d5d151e789598}{getVec}}(s, \mbox{\hyperlink{structSphere_a762f9287fe879d938539622f7f8b3332}{position}});}
+\DoxyCodeLine{63 }
+\DoxyCodeLine{64     \textcolor{comment}{// Calculate the dot products needed for the quadratic equation}}
+\DoxyCodeLine{65     \textcolor{keywordtype}{double} d\_sc = d.\mbox{\hyperlink{structVector_a07889fc9969e54454d16ec371690ea78}{scalar}}(sc);}
+\DoxyCodeLine{66     \textcolor{keywordtype}{double} sc\_ns = sc.\mbox{\hyperlink{structVector_a07889fc9969e54454d16ec371690ea78}{scalar}}(sc);}
+\DoxyCodeLine{67 }
+\DoxyCodeLine{68     \textcolor{comment}{// Calculate the discriminant of the quadratic equation}}
+\DoxyCodeLine{69     \textcolor{keywordtype}{double} discrim = \mbox{\hyperlink{structSphere_a45d6c6c870fac7c2a885ad2e226334ad}{radius}} * \mbox{\hyperlink{structSphere_a45d6c6c870fac7c2a885ad2e226334ad}{radius}} + d\_sc * d\_sc -\/ sc\_ns;}
+\DoxyCodeLine{70 }
+\DoxyCodeLine{71     \textcolor{comment}{// Check for intersection}}
+\DoxyCodeLine{72     \textcolor{keywordflow}{if} (discrim < 0) \{}
+\DoxyCodeLine{73         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{74     \} \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{75         \textcolor{comment}{// Calculate the two possible intersection points}}
+\DoxyCodeLine{76         \textcolor{keywordtype}{double} sqrt\_discrim = sqrt(discrim);}
+\DoxyCodeLine{77         \textcolor{keywordtype}{double} t1 = d\_sc + sqrt\_discrim;}
+\DoxyCodeLine{78         \textcolor{keywordtype}{double} t2 = d\_sc -\/ sqrt\_discrim;}
+\DoxyCodeLine{79 }
+\DoxyCodeLine{80         \textcolor{comment}{// Select the closest positive intersection}}
+\DoxyCodeLine{81         \textcolor{keywordtype}{double} t = (t1 > 0 \&\& t2 > 0) ? std::min(t1, t2) : std::max(t1, t2);}
+\DoxyCodeLine{82         \textcolor{keywordflow}{if} (t > 0) \{}
+\DoxyCodeLine{83             \textcolor{comment}{// Calculate the intersection point}}
+\DoxyCodeLine{84             intersection = \mbox{\hyperlink{structPoint}{Point}}(s.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[0] + t * d.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[0], }
+\DoxyCodeLine{85                                  s.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[1] + t * d.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[1], }
+\DoxyCodeLine{86                                  s.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[2] + t * d.\mbox{\hyperlink{structVector_a46406bf0b1fb9205719c3a50e9f558d3}{coordinates}}[2]);}
+\DoxyCodeLine{87             \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
+\DoxyCodeLine{88         \}}
+\DoxyCodeLine{89         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{90     \}}
+\DoxyCodeLine{91 \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structSphere_ac511b2a8c9bb3328078efc49645542b3}\label{structSphere_ac511b2a8c9bb3328078efc49645542b3}} 
+\index{Sphere@{Sphere}!color@{color}}
+\index{color@{color}!Sphere@{Sphere}}
+\doxysubsubsection{\texorpdfstring{color}{color}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structColor}{Color}} Sphere\+::color}
+
+
+
+The color of the sphere. 
+
+
+
+Definition at line 73 of file object.\+hpp.
+
+\mbox{\Hypertarget{structSphere_a507d8634cf507e253033276855a8f80a}\label{structSphere_a507d8634cf507e253033276855a8f80a}} 
+\index{Sphere@{Sphere}!index@{index}}
+\index{index@{index}!Sphere@{Sphere}}
+\doxysubsubsection{\texorpdfstring{index}{index}}
+{\footnotesize\ttfamily int Sphere\+::index}
+
+
+
+An optional index for identification of the sphere. 
+
+
+
+Definition at line 72 of file object.\+hpp.
+
+\mbox{\Hypertarget{structSphere_a762f9287fe879d938539622f7f8b3332}\label{structSphere_a762f9287fe879d938539622f7f8b3332}} 
+\index{Sphere@{Sphere}!position@{position}}
+\index{position@{position}!Sphere@{Sphere}}
+\doxysubsubsection{\texorpdfstring{position}{position}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPoint}{Point}} Sphere\+::position}
+
+
+
+The position (center) of the sphere in 3D space. 
+
+
+
+Definition at line 71 of file object.\+hpp.
+
+\mbox{\Hypertarget{structSphere_a45d6c6c870fac7c2a885ad2e226334ad}\label{structSphere_a45d6c6c870fac7c2a885ad2e226334ad}} 
+\index{Sphere@{Sphere}!radius@{radius}}
+\index{radius@{radius}!Sphere@{Sphere}}
+\doxysubsubsection{\texorpdfstring{radius}{radius}}
+{\footnotesize\ttfamily double Sphere\+::radius}
+
+
+
+The radius of the sphere. 
+
+
+
+Definition at line 70 of file object.\+hpp.
+
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{object_8hpp}{object.\+hpp}}\item 
+src/\mbox{\hyperlink{object_8cpp}{object.\+cpp}}\end{DoxyCompactItemize}

@@ -32,8 +32,6 @@ struct Color{
     vector<double> ambient; ///< Ambient color component [R, G, B] (values range from 0 to 255).
     vector<double> diffuse; ///< Diffuse color component [R, G, B] (values range from 0 to 255).
     vector<double> specular; ///< Specular color component [R, G, B] (values range from 0 to 255).
-    vector<double> reflected; ///< Reflected color component [R, G, B] (values range from 0 to 255).
-    vector<double> refracted; ///< Refracted color component [R, G, B] (values range from 0 to 255).
     double shininess; ///< Shininess factor for calculating specular highlights (higher value results in a smaller, sharper highlight).
 
     /**

@@ -127,7 +127,6 @@ Color HalfSpace::getColorAtInter(const Point& intersection, const Vector& viewDi
 
     //Ambient contribution
     resultColor = color.calculateAmbient(ambientLight);
-    // cout << resultColor << endl;
 
     //Normal at intersection point
     Vector normal = this->normal.unit();

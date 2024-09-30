@@ -1,0 +1,135 @@
+\hypertarget{structSource}{}\doxysection{Source Struct Reference}
+\label{structSource}\index{Source@{Source}}
+
+
+A struct representing a light source in the scene.  
+
+
+
+
+{\ttfamily \#include $<$source.\+hpp$>$}
+
+
+
+Collaboration diagram for Source\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=231pt]{structSource__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structSource_a660c0a4b8b8f8402568bef86f2cb2fbb}{Source}} ()
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structSource_af7ee6fd52cd263074af83d6eb74100d4}{Source}} (Json\+::\+Value src)
+\begin{DoxyCompactList}\small\item\em Parameterized constructor. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structPoint}{Point}} \mbox{\hyperlink{structSource_aa04386dd98a38d55b2b8ab61e9f82f77}{position}}
+\begin{DoxyCompactList}\small\item\em The position of the light source in 3D space. \end{DoxyCompactList}\item 
+vector$<$ double $>$ \mbox{\hyperlink{structSource_ab80897d5622f999d22051bd2a06bafa1}{intensity}}
+\begin{DoxyCompactList}\small\item\em The intensity of the light source. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A struct representing a light source in the scene. 
+
+The {\ttfamily \mbox{\hyperlink{structSource}{Source}}} struct models a point light source, with a position in 3D space and an intensity. The intensity represents the strength of the light in RGB components. 
+
+Definition at line 33 of file source.\+hpp.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{structSource_a660c0a4b8b8f8402568bef86f2cb2fbb}\label{structSource_a660c0a4b8b8f8402568bef86f2cb2fbb}} 
+\index{Source@{Source}!Source@{Source}}
+\index{Source@{Source}!Source@{Source}}
+\doxysubsubsection{\texorpdfstring{Source()}{Source()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Source\+::\+Source (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Default constructor. 
+
+Initializes the light source with the position at the origin and an intensity of zero for all RGB components. 
+
+Definition at line 3 of file source.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{3 :\mbox{\hyperlink{structSource_aa04386dd98a38d55b2b8ab61e9f82f77}{position}}(\mbox{\hyperlink{structPoint}{Point}}()), \mbox{\hyperlink{structSource_ab80897d5622f999d22051bd2a06bafa1}{intensity}}(3,0)\{\}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{structSource_af7ee6fd52cd263074af83d6eb74100d4}\label{structSource_af7ee6fd52cd263074af83d6eb74100d4}} 
+\index{Source@{Source}!Source@{Source}}
+\index{Source@{Source}!Source@{Source}}
+\doxysubsubsection{\texorpdfstring{Source()}{Source()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Source\+::\+Source (\begin{DoxyParamCaption}\item[{Json\+::\+Value}]{src }\end{DoxyParamCaption})}
+
+
+
+Parameterized constructor. 
+
+Initializes the light source from a JSON object, extracting the position and intensity values.
+
+
+\begin{DoxyParams}{Parameters}
+{\em src} & The JSON object containing the light source\textquotesingle{}s properties. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line 4 of file source.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{4                            \{}
+\DoxyCodeLine{5     \textcolor{keywordflow}{for} (\textcolor{keywordtype}{unsigned} \textcolor{keywordtype}{int} i = 0; i < 3 \&\& i < src[\textcolor{stringliteral}{"{}position"{}}].size(); ++i)\{}
+\DoxyCodeLine{6         \mbox{\hyperlink{structSource_aa04386dd98a38d55b2b8ab61e9f82f77}{position}}.\mbox{\hyperlink{structPoint_a66bf36ad7a2b0587854f7b7d25feab4c}{coordinates}}[i] = src[\textcolor{stringliteral}{"{}position"{}}][i].asDouble();}
+\DoxyCodeLine{7     \}}
+\DoxyCodeLine{8     \textcolor{keywordflow}{for} (\textcolor{keyword}{const} \textcolor{keyword}{auto}\& inten : src[\textcolor{stringliteral}{"{}intensity"{}}])\{}
+\DoxyCodeLine{9         \mbox{\hyperlink{structSource_ab80897d5622f999d22051bd2a06bafa1}{intensity}}.push\_back(inten.asDouble());}
+\DoxyCodeLine{10     \}}
+\DoxyCodeLine{11 \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structSource_ab80897d5622f999d22051bd2a06bafa1}\label{structSource_ab80897d5622f999d22051bd2a06bafa1}} 
+\index{Source@{Source}!intensity@{intensity}}
+\index{intensity@{intensity}!Source@{Source}}
+\doxysubsubsection{\texorpdfstring{intensity}{intensity}}
+{\footnotesize\ttfamily vector$<$double$>$ Source\+::intensity}
+
+
+
+The intensity of the light source. 
+
+A vector containing the RGB components of the light source\textquotesingle{}s intensity. 
+
+Definition at line 44 of file source.\+hpp.
+
+\mbox{\Hypertarget{structSource_aa04386dd98a38d55b2b8ab61e9f82f77}\label{structSource_aa04386dd98a38d55b2b8ab61e9f82f77}} 
+\index{Source@{Source}!position@{position}}
+\index{position@{position}!Source@{Source}}
+\doxysubsubsection{\texorpdfstring{position}{position}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPoint}{Point}} Source\+::position}
+
+
+
+The position of the light source in 3D space. 
+
+
+
+Definition at line 37 of file source.\+hpp.
+
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{source_8hpp}{source.\+hpp}}\item 
+src/\mbox{\hyperlink{source_8cpp}{source.\+cpp}}\end{DoxyCompactItemize}

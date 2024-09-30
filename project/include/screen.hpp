@@ -1,3 +1,14 @@
+/**
+ * @file screen.hpp
+ * @brief Defines the Screen and Pixel structs and their associated methods for managing a 2D screen in 3D space.
+ *
+ * This header file provides the Screen and Pixel structs, which encapsulate the properties and operations
+ * for a 2D screen composed of pixels in a 3D space. The Screen struct models a screen with dimensions, position,
+ * observer, and DPI, while the Pixel struct models individual pixels with positions and colors. These structs
+ * include methods for initializing pixels, setting and getting pixel colors, and are designed to be used in
+ * conjunction with ray tracing algorithms and other 3D rendering techniques.
+ */
+
 #ifndef SCREEN_HPP
 #define SCREEN_HPP
 

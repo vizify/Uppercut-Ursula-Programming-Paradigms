@@ -1,3 +1,13 @@
+/**
+ * @file nonmem.hpp
+ * @brief Defines non-member functions for various operations in the ray tracing project.
+ *
+ * This header file provides a collection of non-member functions that perform essential operations
+ * such as vector calculations, ray tracing, shadow checking, color blending, and object transformations.
+ * These functions are designed to be used in conjunction with the ray tracing algorithms and shading models
+ * to render 3D scenes with various lighting effects.
+ */
+
 #ifndef NONMEM_HPP
 #define NONMEM_HPP
 

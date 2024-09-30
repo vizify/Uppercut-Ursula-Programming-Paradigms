@@ -1,0 +1,48 @@
+\hypertarget{ray_8cpp}{}\doxysection{src/ray.cpp File Reference}
+\label{ray_8cpp}\index{src/ray.cpp@{src/ray.cpp}}
+{\ttfamily \#include \char`\"{}ray.\+hpp\char`\"{}}\newline
+Include dependency graph for ray.\+cpp\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{ray_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::ostream \& \mbox{\hyperlink{ray_8cpp_a1ffec63185d69e7eacc85fae6cb77c6c}{operator$<$$<$}} (std\+::ostream \&out, const \mbox{\hyperlink{structRay}{Ray}} \&ray)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{ray_8cpp_a1ffec63185d69e7eacc85fae6cb77c6c}\label{ray_8cpp_a1ffec63185d69e7eacc85fae6cb77c6c}} 
+\index{ray.cpp@{ray.cpp}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!ray.cpp@{ray.cpp}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}}
+{\footnotesize\ttfamily std\+::ostream\& operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{out,  }\item[{const \mbox{\hyperlink{structRay}{Ray}} \&}]{ray }\end{DoxyParamCaption})}
+
+This allows for printing the ray\textquotesingle{}s origin and direction to an output stream.
+
+
+\begin{DoxyParams}{Parameters}
+{\em out} & The output stream. \\
+\hline
+{\em ray} & The ray to output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The output stream with the ray\textquotesingle{}s data. 
+\end{DoxyReturn}
+
+
+Definition at line 6 of file ray.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{6                                                          \{}
+\DoxyCodeLine{7         out << \textcolor{stringliteral}{"{}origin: "{}} << ray.\mbox{\hyperlink{structRay_a57c8d5214c2cf378dea72f07c0c54c35}{origin}} << \textcolor{stringliteral}{"{} "{}} << \textcolor{stringliteral}{"{}direction: "{}} << ray.\mbox{\hyperlink{structRay_a16aab6305abe72d63f7d4dab554db7c1}{direction}} << endl;}
+\DoxyCodeLine{8         \textcolor{keywordflow}{return} out;}
+\DoxyCodeLine{9 \}}
+
+\end{DoxyCode}

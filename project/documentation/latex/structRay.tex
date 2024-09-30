@@ -1,0 +1,174 @@
+\hypertarget{structRay}{}\doxysection{Ray Struct Reference}
+\label{structRay}\index{Ray@{Ray}}
+
+
+Forward declaration of the \mbox{\hyperlink{structRay}{Ray}} struct.  
+
+
+
+
+{\ttfamily \#include $<$ray.\+hpp$>$}
+
+
+
+Collaboration diagram for Ray\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=229pt]{structRay__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structRay_a2e3d2c29f2df4ab3da10da79d4acb852}{Ray}} ()
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structRay_a85875237d4360e98b8463e92354cfe4a}{Ray}} (const \mbox{\hyperlink{structPoint}{Point}} \&\mbox{\hyperlink{structRay_a57c8d5214c2cf378dea72f07c0c54c35}{origin}}, const \mbox{\hyperlink{structVector}{Vector}} \&\mbox{\hyperlink{structRay_a16aab6305abe72d63f7d4dab554db7c1}{direction}})
+\begin{DoxyCompactList}\small\item\em Parameterized constructor. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structPoint}{Point}} \mbox{\hyperlink{structRay_a57c8d5214c2cf378dea72f07c0c54c35}{origin}}
+\begin{DoxyCompactList}\small\item\em The origin point of the ray. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structVector}{Vector}} \mbox{\hyperlink{structRay_a16aab6305abe72d63f7d4dab554db7c1}{direction}}
+\begin{DoxyCompactList}\small\item\em The direction vector of the ray. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+std\+::ostream \& \mbox{\hyperlink{structRay_a1ffec63185d69e7eacc85fae6cb77c6c}{operator$<$$<$}} (std\+::ostream \&out, const \mbox{\hyperlink{structRay}{Ray}} \&ray)
+\begin{DoxyCompactList}\small\item\em Overloads the output stream operator for the \mbox{\hyperlink{structRay}{Ray}} struct. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Forward declaration of the \mbox{\hyperlink{structRay}{Ray}} struct. 
+
+A struct representing a ray in 3D space.
+
+A ray is defined by an origin point and a direction vector. Rays are commonly used in ray tracing algorithms to determine intersections with objects in 3D space. 
+
+Definition at line 26 of file ray.\+hpp.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{structRay_a2e3d2c29f2df4ab3da10da79d4acb852}\label{structRay_a2e3d2c29f2df4ab3da10da79d4acb852}} 
+\index{Ray@{Ray}!Ray@{Ray}}
+\index{Ray@{Ray}!Ray@{Ray}}
+\doxysubsubsection{\texorpdfstring{Ray()}{Ray()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Ray\+::\+Ray (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Default constructor. 
+
+Initializes the ray with the origin at (0, 0, 0) and a default direction vector. 
+
+Definition at line 3 of file ray.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{3 :\mbox{\hyperlink{structRay_a57c8d5214c2cf378dea72f07c0c54c35}{origin}}(\mbox{\hyperlink{structPoint}{Point}}()), \mbox{\hyperlink{structRay_a16aab6305abe72d63f7d4dab554db7c1}{direction}}(\mbox{\hyperlink{nonmem_8cpp_af6f8a184ef981894322d5d151e789598}{getVec}}(\mbox{\hyperlink{structPoint}{Point}}(), \mbox{\hyperlink{structRay_a57c8d5214c2cf378dea72f07c0c54c35}{origin}}).unit())\{\}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{structRay_a85875237d4360e98b8463e92354cfe4a}\label{structRay_a85875237d4360e98b8463e92354cfe4a}} 
+\index{Ray@{Ray}!Ray@{Ray}}
+\index{Ray@{Ray}!Ray@{Ray}}
+\doxysubsubsection{\texorpdfstring{Ray()}{Ray()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Ray\+::\+Ray (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{origin,  }\item[{const \mbox{\hyperlink{structVector}{Vector}} \&}]{direction }\end{DoxyParamCaption})}
+
+
+
+Parameterized constructor. 
+
+Constructs a ray with the given origin and direction. The direction vector is normalized internally to ensure it is a unit vector.
+
+
+\begin{DoxyParams}{Parameters}
+{\em origin} & The origin point of the ray. \\
+\hline
+{\em direction} & The direction vector of the ray (will be normalized). \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line 4 of file ray.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{4 :\mbox{\hyperlink{structRay_a57c8d5214c2cf378dea72f07c0c54c35}{origin}}(\mbox{\hyperlink{structRay_a57c8d5214c2cf378dea72f07c0c54c35}{origin}}), \mbox{\hyperlink{structRay_a16aab6305abe72d63f7d4dab554db7c1}{direction}}(\mbox{\hyperlink{structRay_a16aab6305abe72d63f7d4dab554db7c1}{direction}}.\mbox{\hyperlink{structVector_ab8f33acc956bff813820bcbdee514f49}{unit}}())\{\}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Friends And Related Function Documentation}
+\mbox{\Hypertarget{structRay_a1ffec63185d69e7eacc85fae6cb77c6c}\label{structRay_a1ffec63185d69e7eacc85fae6cb77c6c}} 
+\index{Ray@{Ray}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!Ray@{Ray}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$}{operator<<}}
+{\footnotesize\ttfamily std\+::ostream\& operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{out,  }\item[{const \mbox{\hyperlink{structRay}{Ray}} \&}]{ray }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+Overloads the output stream operator for the \mbox{\hyperlink{structRay}{Ray}} struct. 
+
+This allows for printing the ray\textquotesingle{}s origin and direction to an output stream.
+
+
+\begin{DoxyParams}{Parameters}
+{\em out} & The output stream. \\
+\hline
+{\em ray} & The ray to output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The output stream with the ray\textquotesingle{}s data. 
+\end{DoxyReturn}
+
+
+Definition at line 6 of file ray.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{6                                                          \{}
+\DoxyCodeLine{7         out << \textcolor{stringliteral}{"{}origin: "{}} << ray.\mbox{\hyperlink{structRay_a57c8d5214c2cf378dea72f07c0c54c35}{origin}} << \textcolor{stringliteral}{"{} "{}} << \textcolor{stringliteral}{"{}direction: "{}} << ray.\mbox{\hyperlink{structRay_a16aab6305abe72d63f7d4dab554db7c1}{direction}} << endl;}
+\DoxyCodeLine{8         \textcolor{keywordflow}{return} out;}
+\DoxyCodeLine{9 \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structRay_a16aab6305abe72d63f7d4dab554db7c1}\label{structRay_a16aab6305abe72d63f7d4dab554db7c1}} 
+\index{Ray@{Ray}!direction@{direction}}
+\index{direction@{direction}!Ray@{Ray}}
+\doxysubsubsection{\texorpdfstring{direction}{direction}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structVector}{Vector}} Ray\+::direction}
+
+
+
+The direction vector of the ray. 
+
+The direction is typically normalized (unit vector) to simplify calculations. 
+
+Definition at line 37 of file ray.\+hpp.
+
+\mbox{\Hypertarget{structRay_a57c8d5214c2cf378dea72f07c0c54c35}\label{structRay_a57c8d5214c2cf378dea72f07c0c54c35}} 
+\index{Ray@{Ray}!origin@{origin}}
+\index{origin@{origin}!Ray@{Ray}}
+\doxysubsubsection{\texorpdfstring{origin}{origin}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPoint}{Point}} Ray\+::origin}
+
+
+
+The origin point of the ray. 
+
+
+
+Definition at line 30 of file ray.\+hpp.
+
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{ray_8hpp}{ray.\+hpp}}\item 
+src/\mbox{\hyperlink{ray_8cpp}{ray.\+cpp}}\end{DoxyCompactItemize}

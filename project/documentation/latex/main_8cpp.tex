@@ -1,0 +1,151 @@
+\hypertarget{main_8cpp}{}\doxysection{main.\+cpp File Reference}
+\label{main_8cpp}\index{main.cpp@{main.cpp}}
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$jsoncpp/json/json.\+h$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$limits$>$}\newline
+{\ttfamily \#include $<$opencv2/highgui/highgui.\+hpp$>$}\newline
+{\ttfamily \#include $<$opencv2/imgcodecs.\+hpp$>$}\newline
+{\ttfamily \#include \char`\"{}pointvec.\+hpp\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}screen.\+hpp\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}ray.\+hpp\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}object.\+hpp\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}source.\+hpp\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}nonmem.\+hpp\char`\"{}}\newline
+Include dependency graph for main.\+cpp\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{main_8cpp_a217dbf8b442f20279ea00b898af96f52}{main}} (int argc, const char $\ast$$\ast$argv)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{main_8cpp_a217dbf8b442f20279ea00b898af96f52}\label{main_8cpp_a217dbf8b442f20279ea00b898af96f52}} 
+\index{main.cpp@{main.cpp}!main@{main}}
+\index{main@{main}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}\item[{int}]{argc,  }\item[{const char $\ast$$\ast$}]{argv }\end{DoxyParamCaption})}
+
+
+
+Definition at line 19 of file main.\+cpp.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{19                                       \{}
+\DoxyCodeLine{20     \textcolor{comment}{// Open the JSON file}}
+\DoxyCodeLine{21     std::ifstream file(\textcolor{stringliteral}{"{}input.json"{}}, std::ifstream::binary);}
+\DoxyCodeLine{22 }
+\DoxyCodeLine{23     \textcolor{comment}{// Parse the JSON data}}
+\DoxyCodeLine{24     Json::Value root; \textcolor{comment}{//"{}root"{} is used to hold the whole json data after parsing}}
+\DoxyCodeLine{25     file >> root;}
+\DoxyCodeLine{26 }
+\DoxyCodeLine{27     \textcolor{comment}{// Check if required keys exist}}
+\DoxyCodeLine{28     \textcolor{keywordflow}{if} (!root.isMember(\textcolor{stringliteral}{"{}screen"{}}) || !root[\textcolor{stringliteral}{"{}screen"{}}].isMember(\textcolor{stringliteral}{"{}observer"{}}) || !root[\textcolor{stringliteral}{"{}screen"{}}].isMember(\textcolor{stringliteral}{"{}position"{}})) \{}
+\DoxyCodeLine{29         std::cerr << \textcolor{stringliteral}{"{}Missing screen data"{}} << endl;}
+\DoxyCodeLine{30         \textcolor{keywordflow}{return} 1;}
+\DoxyCodeLine{31     \}}
+\DoxyCodeLine{32     \textcolor{keywordflow}{if} (!root.isMember(\textcolor{stringliteral}{"{}sources"{}}) || root[\textcolor{stringliteral}{"{}sources"{}}].empty()) \{}
+\DoxyCodeLine{33         std::cerr << \textcolor{stringliteral}{"{}Missing sources data"{}} << endl;}
+\DoxyCodeLine{34         \textcolor{keywordflow}{return} 1;}
+\DoxyCodeLine{35     \}}
+\DoxyCodeLine{36     \textcolor{keywordflow}{if} (!root.isMember(\textcolor{stringliteral}{"{}objects"{}}) || root[\textcolor{stringliteral}{"{}objects"{}}].empty()) \{}
+\DoxyCodeLine{37         std::cerr << \textcolor{stringliteral}{"{}Missing objects data"{}} << endl;}
+\DoxyCodeLine{38         \textcolor{keywordflow}{return} 1;}
+\DoxyCodeLine{39     \}}
+\DoxyCodeLine{40 }
+\DoxyCodeLine{41     \textcolor{comment}{// Screen data}}
+\DoxyCodeLine{42     cout << \textcolor{stringliteral}{"{}Parsing screen data..."{}} << endl;}
+\DoxyCodeLine{43     \mbox{\hyperlink{structScreen}{Screen}} screen(root);}
+\DoxyCodeLine{44     cout << \textcolor{stringliteral}{"{}Screen data parsed successfully."{}} << endl;}
+\DoxyCodeLine{45     }
+\DoxyCodeLine{46     \textcolor{comment}{// Sources data}}
+\DoxyCodeLine{47     cout << \textcolor{stringliteral}{"{}Parsing sources data..."{}} << endl;}
+\DoxyCodeLine{48     vector<Source> sources;}
+\DoxyCodeLine{49     \textcolor{keywordflow}{for}(\textcolor{keywordtype}{unsigned} \textcolor{keywordtype}{int} i = 0; i < root[\textcolor{stringliteral}{"{}sources"{}}].size(); ++i)\{}
+\DoxyCodeLine{50         sources.push\_back(\mbox{\hyperlink{structSource}{Source}}(root[\textcolor{stringliteral}{"{}sources"{}}][i]));}
+\DoxyCodeLine{51     \}}
+\DoxyCodeLine{52     cout << \textcolor{stringliteral}{"{}Sources data parsed successfully."{}} << endl;}
+\DoxyCodeLine{53 }
+\DoxyCodeLine{54     \textcolor{comment}{//Object data}}
+\DoxyCodeLine{55     cout << \textcolor{stringliteral}{"{}Parsing objects data..."{}} << endl;}
+\DoxyCodeLine{56 }
+\DoxyCodeLine{57     vector<Object*> objects;}
+\DoxyCodeLine{58     vector<Color> ambientLight;}
+\DoxyCodeLine{59     \textcolor{keywordflow}{for} (\textcolor{keyword}{const} \textcolor{keyword}{auto}\& \textcolor{keywordtype}{object} : root[\textcolor{stringliteral}{"{}objects"{}}]) \{}
+\DoxyCodeLine{60             \textcolor{comment}{//parsing all }}
+\DoxyCodeLine{61             \mbox{\hyperlink{structObject}{Object}}* obj = \mbox{\hyperlink{nonmem_8cpp_aa576960cf9cbe18edf1f4da756afd49b}{parseObject}}(\textcolor{keywordtype}{object});}
+\DoxyCodeLine{62             \textcolor{keywordflow}{if}(obj)\{}
+\DoxyCodeLine{63                 objects.push\_back(obj);}
+\DoxyCodeLine{64                 \textcolor{keywordflow}{if}(\mbox{\hyperlink{structSphere}{Sphere}}* obj1 = \textcolor{keyword}{dynamic\_cast<}\mbox{\hyperlink{structSphere}{Sphere}}*\textcolor{keyword}{>}(objects.back()))\{}
+\DoxyCodeLine{65                     ambientLight.push\_back(obj1-\/>color);}
+\DoxyCodeLine{66                     cout << obj1-\/>radius << endl;}
+\DoxyCodeLine{67                 \}\textcolor{keywordflow}{else} \textcolor{keywordflow}{if}(\mbox{\hyperlink{structHalfSpace}{HalfSpace}}* obj1 = \textcolor{keyword}{dynamic\_cast<}\mbox{\hyperlink{structHalfSpace}{HalfSpace}}*\textcolor{keyword}{>}(objects.back()))\{}
+\DoxyCodeLine{68                     ambientLight.push\_back(obj1-\/>color);}
+\DoxyCodeLine{69                     cout << obj1-\/>normal << endl;}
+\DoxyCodeLine{70                 \}}
+\DoxyCodeLine{71             \}}
+\DoxyCodeLine{72             cout << \textcolor{stringliteral}{"{}Objects data parsed successfully."{}} << endl;}
+\DoxyCodeLine{73     \}}
+\DoxyCodeLine{74 }
+\DoxyCodeLine{75     cout << \textcolor{stringliteral}{"{}Objects data parsed successfully."{}} << endl;}
+\DoxyCodeLine{76 }
+\DoxyCodeLine{77     file.close();}
+\DoxyCodeLine{78     \textcolor{keywordflow}{try}\{}
+\DoxyCodeLine{79         vector<vector<Ray*>> rays;}
+\DoxyCodeLine{80 }
+\DoxyCodeLine{81         rays.resize(screen.dimensions[1] * screen.dpi);}
+\DoxyCodeLine{82         \textcolor{keywordflow}{for} (\textcolor{keywordtype}{int} i = 0; i < screen.dimensions[1] * screen.dpi; ++i)\{}
+\DoxyCodeLine{83             rays[i].resize(screen.dimensions[0] * screen.dpi, \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{84         \}}
+\DoxyCodeLine{85         \textcolor{comment}{//Create an OpenCV matrix to store the image}}
+\DoxyCodeLine{86 }
+\DoxyCodeLine{87         cv::Mat image(screen.dimensions[1] * screen.dpi, screen.dimensions[0] * screen.dpi, CV\_8UC3, cv::Scalar(0, 0, 0));}
+\DoxyCodeLine{88 }
+\DoxyCodeLine{89         \textcolor{keywordflow}{for}(\textcolor{keywordtype}{size\_t} i = 0; i < rays.size(); ++i)\{}
+\DoxyCodeLine{90             \textcolor{keywordflow}{for}(\textcolor{keywordtype}{size\_t} j = 0; j < rays[i].size(); ++j)\{}
+\DoxyCodeLine{91                 rays[i][j] = \textcolor{keyword}{new} \mbox{\hyperlink{structRay}{Ray}}(screen.observer, \mbox{\hyperlink{nonmem_8cpp_a89ad2b292cb50cf674fffa1f59bb91e8}{getRayDir}}(screen.observer, screen.pixels[i][j].position));}
+\DoxyCodeLine{92             \}}
+\DoxyCodeLine{93         \}}
+\DoxyCodeLine{94 }
+\DoxyCodeLine{95 }
+\DoxyCodeLine{96         \textcolor{keywordflow}{for}(\textcolor{keywordtype}{size\_t} i = 0; i < rays.size(); ++i)\{}
+\DoxyCodeLine{97             \textcolor{keywordflow}{for}(\textcolor{keywordtype}{size\_t} j = 0; j < rays[i].size(); ++j)\{}
+\DoxyCodeLine{98                 \mbox{\hyperlink{structColor}{Color}} colorAtIntersection = \mbox{\hyperlink{nonmem_8cpp_a4d105e1c1e97703eb6cca7767943d23b}{traceRay}}(*rays[i][j], objects, sources, ambientLight);}
+\DoxyCodeLine{99                 image.at<cv::Vec3b>(i, j) = cv::Vec3b(}
+\DoxyCodeLine{100                     \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned} \textcolor{keywordtype}{char}\textcolor{keyword}{>} (colorAtIntersection.\mbox{\hyperlink{structColor_a06eba9ecadb23449677b418557b1ec0e}{ambient}}[2]),}
+\DoxyCodeLine{101                     \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned} \textcolor{keywordtype}{char}\textcolor{keyword}{>} (colorAtIntersection.\mbox{\hyperlink{structColor_a06eba9ecadb23449677b418557b1ec0e}{ambient}}[1]),}
+\DoxyCodeLine{102                     \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned} \textcolor{keywordtype}{char}\textcolor{keyword}{>} (colorAtIntersection.\mbox{\hyperlink{structColor_a06eba9ecadb23449677b418557b1ec0e}{ambient}}[0])}
+\DoxyCodeLine{103                 );}
+\DoxyCodeLine{104             \}}
+\DoxyCodeLine{105         \}}
+\DoxyCodeLine{106 }
+\DoxyCodeLine{107         \textcolor{comment}{// Save the image in a PNG file}}
+\DoxyCodeLine{108         cv::imwrite(\textcolor{stringliteral}{"{}output.png"{}}, image);}
+\DoxyCodeLine{109         }
+\DoxyCodeLine{110         \textcolor{comment}{// Clean up allocated memory}}
+\DoxyCodeLine{111         \textcolor{keywordflow}{for} (\textcolor{keyword}{auto}\& row : rays) \{}
+\DoxyCodeLine{112             \textcolor{keywordflow}{for} (\textcolor{keyword}{auto}\& ray : row) \{}
+\DoxyCodeLine{113                 \textcolor{keyword}{delete} ray;  \textcolor{comment}{// Clean up rays}}
+\DoxyCodeLine{114             \}}
+\DoxyCodeLine{115         \}}
+\DoxyCodeLine{116 }
+\DoxyCodeLine{117         \textcolor{keywordflow}{for} (\textcolor{keyword}{auto}\& \textcolor{keywordtype}{object} : objects) \{}
+\DoxyCodeLine{118             \textcolor{keyword}{delete} object;  \textcolor{comment}{// Clean up objects}}
+\DoxyCodeLine{119         \}}
+\DoxyCodeLine{120 }
+\DoxyCodeLine{121     \}\textcolor{keywordflow}{catch}(std::runtime\_error\& e)\{cout << e.what() << endl;\}; \textcolor{comment}{// error handling;}}
+\DoxyCodeLine{122 }
+\DoxyCodeLine{123     cout << \textcolor{stringliteral}{"{}Program terminated normally"{}} << endl;}
+\DoxyCodeLine{124     \textcolor{keywordflow}{return} 0;}
+\DoxyCodeLine{125 \}}
+
+\end{DoxyCode}
