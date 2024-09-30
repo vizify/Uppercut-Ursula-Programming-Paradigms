@@ -96,7 +96,40 @@ Using the program</h2>
 <li>Clone the repository: ```sh git clone <a href="https://collaborating.tuhh.de/e-10/teaching/oop/exo/2024/g4/uppercut-ursula.git">https://collaborating.tuhh.de/e-10/teaching/oop/exo/2024/g4/uppercut-ursula.git</a> cd uppercut-ursula/project</li>
 <li>Compile the program: make clean make</li>
 <li>Modify <a class="el" href="input_8json.html">input.json</a></li>
-<li>run the program: ./output.exe </li>
+<li>run the program: ./output.exe</li>
+<li>For more information: ./documentation</li>
+</ol>
+<h2><a class="anchor" id="autotoc_md6"></a>
+Documentation generation</h2>
+<ol type="1">
+<li><p class="startli">Installation of Doxygen</p>
+<p class="startli"><b>Ubuntu-like systems</b>: sudo apt update sudo apt install doxygen</p>
+<p class="startli"><b>macOS</b>: brew install doxygen</p>
+<p class="startli"><b>Fedora</b>: sudo dnf install Doxygen</p>
+<p class="startli"><b>Arch Linus</b>: sudo pacman -S doxygen</p>
+<p class="startli"><b>CentOS-like systems</b>: sudo yum install doxygen</p>
+</li>
+<li><p class="startli">Verifying installation:</p>
+<p class="startli">doxygen &ndash;version</p>
+</li>
+<li><p class="startli">Generate a Configuration file:</p>
+<p class="startli">doxygen -g</p>
+</li>
+<li><p class="startli">Edit the Configuration file:</p>
+<p class="startli">Open the Doxyfile in a text editor and modify the settings as needed. Key settings to configure include:</p>
+<p class="startli"><b>PROJECT_NAME</b>: Set the name of your project.</p>
+<p class="startli"><b>OUTPUT_DIRECTORY</b>: Specify the directory where the documentation will be generated.</p>
+<p class="startli"><b>INPUT</b>: List the directories and files to be scanned for documentation.</p>
+<p class="startli"><b>FILE_PATTERNS</b>: Specify the file patterns to include (e.g., *.cpp, *.hpp, *h).</p>
+<p class="startli"><b>RECURSIVE</b>: Enable recursive scanning of directories if needed.</p>
+</li>
+<li><p class="startli">Run Doxygen:</p>
+<p class="startli">(Optional <b>update Doxyfile</b>: doxygen -u Doxyfile)</p>
+<p class="startli">doxygen Doxyfile</p>
+</li>
+<li><p class="startli">View the Documentation</p>
+<p class="startli">Open the generated HTML documentation by navigating to the html directory inside the output directory and opening the index.html file in a web browser. </p>
+</li>
 </ol>
 </div></div><!-- PageDoc -->
 </div><!-- contents -->
