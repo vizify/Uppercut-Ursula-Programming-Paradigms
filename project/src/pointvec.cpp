@@ -30,8 +30,30 @@ void Point::operator-=(const Point& other){
     }
 }
 
-Point Point::operator+ (const Vector& vec) const{
+void Point::operator+= (const Point& other){
+    for(int i = 0; i < 3; i++){
+        this->coordinates[i] += other.coordinates[i];
+    }
+}
+
+Point Point::operator+ (const Point& other) const{
     Point res = *this;
+    for(int i = 0; i < 3; i++){
+        res.coordinates[i] += other.coordinates[i];
+    } 
+    return res;
+}
+
+Point Point::operator- (const Point& other) const{
+    Point res = *this;
+    for(int i = 0; i < 3; i++){
+        res.coordinates[i] -= other.coordinates[i];
+    } 
+    return res;
+}
+
+Point Point::operator+ (const Vector& vec) const{
+        Point res = *this;
     for(int i = 0; i < 3; i++){
         res.coordinates[i] += vec.coordinates[i];
     } 
@@ -64,10 +86,21 @@ Vector Vector::operator+(const Vector& other) const{
 
 //Methods definition
 
-double Vector::scalar(const Vector&other)const{
-    assert(sizeof(coordinates)/sizeof(coordinates[0]) == 3);
-    assert(sizeof(other.coordinates)/sizeof(other.coordinates[0]==3));
+double Point::scalar(const Point& other) const{
+    double res = 0;
+    for(size_t i = 0; i < 3; i++){
+        res += this->coordinates[i]*other.coordinates[i];
+    }
+    return res;
+}
 
+double Point::norm() const{
+    return sqrt(scalar(*this));
+}
+
+double Vector::scalar(const Vector&other)const{
+    // assert(sizeof(coordinates)/sizeof(coordinates[0]) == 3);
+    // assert(sizeof(other.coordinates)/sizeof(other.coordinates[0]==3));
     double res = 0;
     for(size_t i = 0; i < 3; i++){
         res += this->coordinates[i]*other.coordinates[i];
@@ -105,4 +138,12 @@ Vector Vector::refract(const Vector& normal, double n, double nPr) const{
 
     double cos_t = sqrt(1.0 - sin_t2);
     return unit_vec * ratio + normal * (ratio * cos_i - cos_t);
+}
+
+Vector Vector::reverse() const {
+    Vector res;
+    for(int i = 0; i < 3; ++i){
+        res.coordinates[i] = -1 * this->coordinates[i];
+    }
+    return res;
 }
