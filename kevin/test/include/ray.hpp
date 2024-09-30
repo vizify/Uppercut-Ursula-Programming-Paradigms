@@ -5,14 +5,33 @@
 #include "screen.hpp"
 #include "nonmem.hpp"
 
-struct Ray{
-    Point origin;
-    Vector direction;
+/**
+ * @struct Ray
+ * @brief A struct representing a ray in 3D space.
+ */
+struct Ray {
+    Point origin; ///< The origin point of the ray.
+    Vector direction; ///< The direction vector of the ray.
 
+    /**
+     * @brief Default constructor.
+     */
     Ray();
+
+    /**
+     * @brief Parameterized constructor.
+     * @param origin The origin point of the ray.
+     * @param direction The direction vector of the ray.
+     */
     Ray(const Point& origin, const Vector& direction);
-    
-    Point at(double t) const; //calculates the point on the ray at a given parameter t
+
+    /**
+     * @brief Overloads the output stream operator for the Ray struct.
+     * @param out The output stream.
+     * @param ray The ray to output.
+     * @return The output stream.
+     */
+    friend std::ostream& operator<< (std::ostream& out, const Ray& ray);
 };
 
-#endif
+#endif // RAY_HPP

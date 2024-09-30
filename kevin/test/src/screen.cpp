@@ -20,7 +20,7 @@ Screen::Screen(Json::Value root):dpi(root["screen"]["dpi"].asInt()){
 //Pixel
 
 Pixel::Pixel() : position(Point()), color(Color()){}
-Pixel::Pixel(Screen scr, Color col, int dpi) : color(col), position(scr.position){}
+Pixel::Pixel(Screen scr, Color col, int dpi) :position(scr.position), color(col){}
 
 //Medium
 

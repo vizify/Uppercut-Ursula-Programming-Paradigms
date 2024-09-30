@@ -11,22 +11,98 @@
 
 using std::vector;
 
+/**
+ * @struct Screen
+ * @brief Forward declaration of the Screen struct.
+ */
 struct Screen;
+
+/**
+ * @struct Object
+ * @brief Forward declaration of the Object struct.
+ */
 struct Object;
+
+/**
+ * @struct Ray
+ * @brief Forward declaration of the Ray struct.
+ */
 struct Ray;
 
+/**
+ * @brief Computes the vector from point a to point b.
+ * @param a The starting point.
+ * @param b The ending point.
+ * @return The vector from point a to point b.
+ */
 Vector getVec(const Point& a, const Point& b);
 
+/**
+ * @brief Computes the view direction vector from the intersection point to the ray origin.
+ * @param intersection The intersection point.
+ * @param rayOrigin The origin of the ray.
+ * @return The view direction vector.
+ */
 Vector getViewDirection(const Point& intersection, const Point& rayOrigin);
 
+/**
+ * @brief Computes the direction vector of a ray from the observer to the screen position.
+ * @param observer The observer's position.
+ * @param screenPosition The position on the screen.
+ * @return The direction vector of the ray.
+ */
 Vector getRayDir(const Point& observer, const Point& screenPosition);
 
-void renderScene(Screen& screen, const vector<Object*>& objects, const vector<Source>& lightSources, const Color& ambientLight);
+/**
+ * @brief Traces a ray through the scene and computes the color at the intersection point.
+ * @param ray The ray to trace.
+ * @param objects The objects in the scene.
+ * @param lightSources The light sources in the scene.
+ * @param ambientLight The ambient light colors.
+ * @return The color at the intersection point.
+ */
+Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& lightSources, const vector<Color>& ambientLight);
 
-Point calculatePixPos(const Screen& screen, int x, int y);
-
-Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& lightSources, const Color& ambientLight);
-
+/**
+ * @brief Checks if a point is in shadow with respect to a light source.
+ * @param intersection The intersection point.
+ * @param light The light source.
+ * @param objects The objects in the scene.
+ * @param hitObject The object that was hit by the ray.
+ * @return True if the point is in shadow, false otherwise.
+ */
 bool isInShadow(const Point& intersection, const Source& light, const vector<Object*>& objects, const Object* hitObject);
 
-#endif
+/**
+ * @brief Combines two color components using a specific formula.
+ * @param one The first color component.
+ * @param two The second color component.
+ * @return The combined color component.
+ */
+double colorComb(const double& one, const double& two);
+
+/**
+ * @brief Handles transformations such as scaling, translation, and rotation.
+ * 
+ * This function checks if the given JSON value contains a transformation
+ * (scaling, translation, or rotation) and recursively parses the subject
+ * of the transformation.
+ * 
+ * @param transform The JSON value containing the transformation.
+ * @return A pointer to the parsed Object, or nullptr if no valid transformation is found.
+ */
+Object* handleTransformation(const Json::Value& transform);
+
+/**
+ * @brief Parses a JSON value to create an Object.
+ * 
+ * This function checks if the given JSON value contains a specific object type
+ * (sphere or halfSpace) and creates the corresponding object. If the JSON value
+ * contains a transformation, it delegates the parsing to handleTransformation.
+ * 
+ * @param obj The JSON value containing the object data.
+ * @return A pointer to the created Object, or nullptr if no valid object is found.
+ */
+Object* parseObject(const Json::Value& obj);
+
+#endif // GET_HPP
