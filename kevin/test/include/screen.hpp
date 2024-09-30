@@ -1,9 +1,9 @@
-#ifndef HEADER_HPP
-#define HEADER_HPP
+#ifndef SCREEN_HPP
+#define SCREEN_HPP
 
 #include <vector>
 #include <jsoncpp/json/json.h>
-//#include <json/json.h> //for MacOS
+//#include <json/json.h> // for MacOS
 #include <cmath>
 #include <ostream>
 
@@ -22,18 +22,33 @@ struct Screen;
 /**
  * @struct Pixel
  * @brief A struct representing a pixel on the screen.
+ *
+ * This struct models a pixel on a 2D screen. Each pixel has a position in 3D space
+ * and a color associated with it.
  */
 struct Pixel {
-    Point position; ///< The position of the pixel.
-    Color color; ///< The color of the pixel.
+    /**
+     * @brief The position of the pixel in 3D space.
+     */
+    Point position;
+
+    /**
+     * @brief The color of the pixel.
+     */
+    Color color;
 
     /**
      * @brief Default constructor.
+     *
+     * Initializes the pixel with a default position at (0, 0, 0) and a default color.
      */
     Pixel();
 
     /**
      * @brief Parameterized constructor.
+     *
+     * Initializes the pixel with a specific screen, color, and DPI.
+     * 
      * @param scr The screen to which the pixel belongs.
      * @param col The color of the pixel.
      * @param dpi The dots per inch (DPI) of the screen.
@@ -43,33 +58,64 @@ struct Pixel {
 
 /**
  * @struct Screen
- * @brief A struct representing a screen.
+ * @brief A struct representing a 2D screen in 3D space.
+ *
+ * This struct models a screen that consists of a grid of pixels, defined by its dimensions, position, observer, and DPI.
  */
 struct Screen {
-    int dpi; ///< The dots per inch (DPI) of the screen.
-    vector<int> dimensions; ///< The dimensions of the screen.
-    Point position; ///< The position of the screen.
-    Point observer; ///< The observer's position.
-    vector<vector<Pixel>> pixels; ///< 2D vector of pixels (representing a 2D screen).
+    /**
+     * @brief The dots per inch (DPI) of the screen.
+     */
+    int dpi;
+
+    /**
+     * @brief The dimensions of the screen (width and height in pixels).
+     */
+    vector<int> dimensions;
+
+    /**
+     * @brief The position of the screen in 3D space.
+     */
+    Point position;
+
+    /**
+     * @brief The position of the observer (camera) in 3D space.
+     */
+    Point observer;
+
+    /**
+     * @brief A 2D vector representing the pixels on the screen.
+     */
+    vector<vector<Pixel>> pixels;
 
     /**
      * @brief Default constructor.
+     *
+     * Initializes the screen with a DPI of 60, default dimensions, and default position and observer points.
      */
     Screen();
 
     /**
      * @brief Parameterized constructor.
-     * @param root JSON value to initialize the screen.
+     *
+     * Initializes the screen from a JSON object, extracting details like DPI, dimensions, observer, and position.
+     * 
+     * @param root The JSON object containing screen properties.
      */
     Screen(Json::Value root);
 
     /**
      * @brief Initializes the pixels on the screen.
+     *
+     * This method sets up the pixel grid based on the screen's dimensions and DPI, positioning the pixels accordingly.
      */
     void initPix();
 
     /**
      * @brief Sets the color of a pixel at a specific position.
+     *
+     * Updates the color of the pixel at the given (x, y) coordinates on the screen.
+     * 
      * @param x The x-coordinate of the pixel.
      * @param y The y-coordinate of the pixel.
      * @param color The color to set.
@@ -78,11 +124,14 @@ struct Screen {
 
     /**
      * @brief Gets the color of a pixel at a specific position.
+     *
+     * Retrieves the color of the pixel at the given (x, y) coordinates on the screen.
+     * 
      * @param x The x-coordinate of the pixel.
      * @param y The y-coordinate of the pixel.
-     * @return The color of the pixel.
+     * @return The color of the pixel, or a default color if the coordinates are out of bounds.
      */
     Color getPixCol(int x, int y) const;
 };
 
-#endif // HEADER_HPP
+#endif // SCREEN_HPP

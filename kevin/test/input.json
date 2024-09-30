@@ -1,6 +1,6 @@
 {
     "screen": {
-        "dpi": 300,
+        "dpi": 120,
         "dimensions": [4, 2],
         "position": [-2, -2, -10],
         "observer": [0, 0, -20]

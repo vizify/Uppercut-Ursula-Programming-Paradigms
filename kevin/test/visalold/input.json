@@ -1,0 +1,55 @@
+{
+    "screen": {
+        "dpi": 50,
+        "dimensions": [4, 2],
+        "position": [-2, -2, -10],
+        "observer": [0, 0, -20]
+    },
+
+    "sources": [
+        {
+            "position": [-1, 1, -25],
+            "intensity": [1, 1, 1]
+        }
+    ],
+
+    "objects": [
+        {
+            "scaling":
+            [
+                {
+                    "factor": [0.8, 0.9, 1],
+                    "subject":
+                    {   
+                        "sphere": 
+                        { 
+                            "position": [1, -1, 0], 
+                            "radius":0.5,
+                            "color": 
+                            { 
+                                "ambient": [0.192, 0.852, 0.8], 
+                                "diffuse": [0.5, 1, 1], 
+                                "specular": [1, 0, 0], 
+                                "shininess": 75
+                            },
+                            "index": 1 
+                        }
+                    }
+                }
+            ]
+        },
+        {"halfSpace": 
+            { 
+                "position": [0.2, 0, 0], 
+                "normal": [0, 0, 1], 
+                "color": { 
+                    "ambient": [1, 0, 0], 
+                    "diffuse": [1, 1, 1], 
+                    "specular": [1, 1, 1], 
+                    "shininess": 2
+                }, 
+                "index": 1 
+            }
+        }
+    ]
+}

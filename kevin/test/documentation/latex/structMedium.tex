@@ -1,0 +1,81 @@
+\hypertarget{structMedium}{}\doxysection{Medium Struct Reference}
+\label{structMedium}\index{Medium@{Medium}}
+
+
+A struct representing a medium in 3D space.  
+
+
+
+
+{\ttfamily \#include $<$screen.\+hpp$>$}
+
+
+
+Collaboration diagram for Medium\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=183pt]{structMedium__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structMedium_a9dfadab5a1a69868f5add5f36d8e72c2}{Medium}} ()
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structMedium_a0ade37e8afc3fa9181093bd94a67af7e}{Medium}} (Json\+::\+Value root)
+\begin{DoxyCompactList}\small\item\em Parameterized constructor. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{structMedium_afc366f86789df3e61829c1c5c1486880}\label{structMedium_afc366f86789df3e61829c1c5c1486880}} 
+\mbox{\hyperlink{structColor}{Color}} \mbox{\hyperlink{structMedium_afc366f86789df3e61829c1c5c1486880}{ambient}}
+\begin{DoxyCompactList}\small\item\em The ambient color of the medium. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{structMedium_aa87088bc72b7b5ad4596f2474fc4f985}\label{structMedium_aa87088bc72b7b5ad4596f2474fc4f985}} 
+int \mbox{\hyperlink{structMedium_aa87088bc72b7b5ad4596f2474fc4f985}{index}}
+\begin{DoxyCompactList}\small\item\em The refractive index of the medium. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{structMedium_abd20843e5db8c56f461755f1b7b26de7}\label{structMedium_abd20843e5db8c56f461755f1b7b26de7}} 
+int \mbox{\hyperlink{structMedium_abd20843e5db8c56f461755f1b7b26de7}{recursion}}
+\begin{DoxyCompactList}\small\item\em The recursion depth for ray tracing within the medium. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A struct representing a medium in 3D space. 
+
+This struct models the properties of a medium such as ambient lighting, refractive index, and recursion depth for ray tracing. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{structMedium_a9dfadab5a1a69868f5add5f36d8e72c2}\label{structMedium_a9dfadab5a1a69868f5add5f36d8e72c2}} 
+\index{Medium@{Medium}!Medium@{Medium}}
+\index{Medium@{Medium}!Medium@{Medium}}
+\doxysubsubsection{\texorpdfstring{Medium()}{Medium()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Medium\+::\+Medium (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Default constructor. 
+
+Initializes the medium with default ambient color, refractive index, and recursion depth. \mbox{\Hypertarget{structMedium_a0ade37e8afc3fa9181093bd94a67af7e}\label{structMedium_a0ade37e8afc3fa9181093bd94a67af7e}} 
+\index{Medium@{Medium}!Medium@{Medium}}
+\index{Medium@{Medium}!Medium@{Medium}}
+\doxysubsubsection{\texorpdfstring{Medium()}{Medium()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Medium\+::\+Medium (\begin{DoxyParamCaption}\item[{Json\+::\+Value}]{root }\end{DoxyParamCaption})}
+
+
+
+Parameterized constructor. 
+
+Initializes the medium from a JSON object, extracting ambient color, refractive index, and recursion depth.
+
+
+\begin{DoxyParams}{Parameters}
+{\em root} & The JSON object containing medium properties. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/screen.\+hpp\item 
+src/screen.\+cpp\end{DoxyCompactItemize}

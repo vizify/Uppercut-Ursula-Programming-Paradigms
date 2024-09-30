@@ -14,7 +14,6 @@ std::ostream& operator<<(std::ostream& out, const Color& color){
 Color::Color():ambient(3, 0), diffuse(3, 0), specular(3, 0), reflected(3, 0), refracted(3, 0), shininess(1){}
 Color::Color(Json::Value clr):shininess(clr["shininess"].asDouble()){
     for (const auto& amb : clr["ambient"]){
-        // cout << amb.asDouble() << endl;
         ambient.push_back(1 - amb.asDouble());  
     }
     for (const auto& dif : clr["diffuse"]){

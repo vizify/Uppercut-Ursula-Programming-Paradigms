@@ -1,0 +1,81 @@
+\hypertarget{structPixel}{}\doxysection{Pixel Struct Reference}
+\label{structPixel}\index{Pixel@{Pixel}}
+
+
+A struct representing a pixel on the screen.  
+
+
+
+
+{\ttfamily \#include $<$screen.\+hpp$>$}
+
+
+
+Collaboration diagram for Pixel\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=220pt]{structPixel__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structPixel_a27ad99a2f705e635c42d242d530d4756}{Pixel}} ()
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPixel_ae8dbbefb68b779691cbd3960826b51ba}{Pixel}} (\mbox{\hyperlink{structScreen}{Screen}} scr, \mbox{\hyperlink{structColor}{Color}} col=\mbox{\hyperlink{structColor}{Color}}(), int dpi=1)
+\begin{DoxyCompactList}\small\item\em Parameterized constructor. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{structPixel_a5cbc1a8ad8a2f423898db3eba178b3b3}\label{structPixel_a5cbc1a8ad8a2f423898db3eba178b3b3}} 
+\mbox{\hyperlink{structPoint}{Point}} \mbox{\hyperlink{structPixel_a5cbc1a8ad8a2f423898db3eba178b3b3}{position}}
+\begin{DoxyCompactList}\small\item\em The position of the pixel in 3D space. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{structPixel_ad135427d275b75d384fa2d40afb6aa1e}\label{structPixel_ad135427d275b75d384fa2d40afb6aa1e}} 
+\mbox{\hyperlink{structColor}{Color}} \mbox{\hyperlink{structPixel_ad135427d275b75d384fa2d40afb6aa1e}{color}}
+\begin{DoxyCompactList}\small\item\em The color of the pixel. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A struct representing a pixel on the screen. 
+
+This struct models a pixel on a 2D screen. Each pixel has a position in 3D space and a color associated with it. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{structPixel_a27ad99a2f705e635c42d242d530d4756}\label{structPixel_a27ad99a2f705e635c42d242d530d4756}} 
+\index{Pixel@{Pixel}!Pixel@{Pixel}}
+\index{Pixel@{Pixel}!Pixel@{Pixel}}
+\doxysubsubsection{\texorpdfstring{Pixel()}{Pixel()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Pixel\+::\+Pixel (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Default constructor. 
+
+Initializes the pixel with a default position at (0, 0, 0) and a default color. \mbox{\Hypertarget{structPixel_ae8dbbefb68b779691cbd3960826b51ba}\label{structPixel_ae8dbbefb68b779691cbd3960826b51ba}} 
+\index{Pixel@{Pixel}!Pixel@{Pixel}}
+\index{Pixel@{Pixel}!Pixel@{Pixel}}
+\doxysubsubsection{\texorpdfstring{Pixel()}{Pixel()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Pixel\+::\+Pixel (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structScreen}{Screen}}}]{scr,  }\item[{\mbox{\hyperlink{structColor}{Color}}}]{col = {\ttfamily \mbox{\hyperlink{structColor}{Color}}()},  }\item[{int}]{dpi = {\ttfamily 1} }\end{DoxyParamCaption})}
+
+
+
+Parameterized constructor. 
+
+Initializes the pixel with a specific screen, color, and DPI.
+
+
+\begin{DoxyParams}{Parameters}
+{\em scr} & The screen to which the pixel belongs. \\
+\hline
+{\em col} & The color of the pixel. \\
+\hline
+{\em dpi} & The dots per inch (DPI) of the screen. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/screen.\+hpp\item 
+src/screen.\+cpp\end{DoxyCompactItemize}

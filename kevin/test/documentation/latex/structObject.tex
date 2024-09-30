@@ -1,0 +1,104 @@
+\hypertarget{structObject}{}\doxysection{Object Struct Reference}
+\label{structObject}\index{Object@{Object}}
+
+
+Forward declaration of the \mbox{\hyperlink{structObject}{Object}} struct.  
+
+
+
+
+{\ttfamily \#include $<$nonmem.\+hpp$>$}
+
+
+
+Inheritance diagram for Object\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=214pt]{structObject__inherit__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{structObject_ae8f5483f459e46687bd01e6f9977afd3}\label{structObject_ae8f5483f459e46687bd01e6f9977afd3}} 
+virtual \mbox{\hyperlink{structObject_ae8f5483f459e46687bd01e6f9977afd3}{$\sim$\+Object}} ()
+\begin{DoxyCompactList}\small\item\em Virtual destructor for proper cleanup of derived classes. \end{DoxyCompactList}\item 
+virtual bool \mbox{\hyperlink{structObject_a93e828ca51e4ec0706ecc464c99bde14}{intersect}} (const \mbox{\hyperlink{structPoint}{Point}} \&s, const \mbox{\hyperlink{structVector}{Vector}} \&d, \mbox{\hyperlink{structPoint}{Point}} \&intersection) const =0
+\begin{DoxyCompactList}\small\item\em Checks whether a ray intersects the object. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{structColor}{Color}} \mbox{\hyperlink{structObject_ab823a30fcfd251f4947af90c1a5d2884}{get\+Color\+At\+Inter}} (const \mbox{\hyperlink{structPoint}{Point}} \&intersection, const \mbox{\hyperlink{structVector}{Vector}} \&view\+Dir, const std\+::vector$<$ \mbox{\hyperlink{structSource}{Source}} $>$ \&light\+Sources, const \mbox{\hyperlink{structColor}{Color}} \&ambient\+Light) const =0
+\begin{DoxyCompactList}\small\item\em Calculates the color at the intersection point. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Forward declaration of the \mbox{\hyperlink{structObject}{Object}} struct. 
+
+Abstract base class representing an object in the scene.
+
+This class serves as the base class for any object in the scene. Derived classes must implement the {\ttfamily intersect} and {\ttfamily get\+Color\+At\+Inter} methods to determine intersections with rays and calculate color at intersection points, respectively. 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{structObject_ab823a30fcfd251f4947af90c1a5d2884}\label{structObject_ab823a30fcfd251f4947af90c1a5d2884}} 
+\index{Object@{Object}!getColorAtInter@{getColorAtInter}}
+\index{getColorAtInter@{getColorAtInter}!Object@{Object}}
+\doxysubsubsection{\texorpdfstring{getColorAtInter()}{getColorAtInter()}}
+{\footnotesize\ttfamily virtual \mbox{\hyperlink{structColor}{Color}} Object\+::get\+Color\+At\+Inter (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{intersection,  }\item[{const \mbox{\hyperlink{structVector}{Vector}} \&}]{view\+Dir,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structSource}{Source}} $>$ \&}]{light\+Sources,  }\item[{const \mbox{\hyperlink{structColor}{Color}} \&}]{ambient\+Light }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Calculates the color at the intersection point. 
+
+This pure virtual function must be implemented by derived classes to compute the color at the point of intersection, based on the light sources, ambient light, and view direction.
+
+
+\begin{DoxyParams}{Parameters}
+{\em intersection} & The point of intersection on the object. \\
+\hline
+{\em view\+Dir} & The direction vector from the intersection point to the viewer. \\
+\hline
+{\em light\+Sources} & The vector containing all light sources in the scene. \\
+\hline
+{\em ambient\+Light} & The ambient light color affecting the object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The computed color at the intersection point. 
+\end{DoxyReturn}
+
+
+Implemented in \mbox{\hyperlink{structHalfSpace_a3be7faefbb6ea715c02f01dda9b19eed}{Half\+Space}}, and \mbox{\hyperlink{structSphere_a94b03fbad5117da3a2401b9779485737}{Sphere}}.
+
+\mbox{\Hypertarget{structObject_a93e828ca51e4ec0706ecc464c99bde14}\label{structObject_a93e828ca51e4ec0706ecc464c99bde14}} 
+\index{Object@{Object}!intersect@{intersect}}
+\index{intersect@{intersect}!Object@{Object}}
+\doxysubsubsection{\texorpdfstring{intersect()}{intersect()}}
+{\footnotesize\ttfamily virtual bool Object\+::intersect (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{s,  }\item[{const \mbox{\hyperlink{structVector}{Vector}} \&}]{d,  }\item[{\mbox{\hyperlink{structPoint}{Point}} \&}]{intersection }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Checks whether a ray intersects the object. 
+
+This pure virtual function must be implemented by derived classes to determine if a ray, defined by its origin point and direction vector, intersects the object.
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & The starting point of the ray. \\
+\hline
+{\em d} & The direction vector of the ray. \\
+\hline
+{\em intersection} & The point of intersection, if any. This is updated if an intersection is found. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+{\ttfamily true} if the ray intersects the object, {\ttfamily false} otherwise. 
+\end{DoxyReturn}
+
+
+Implemented in \mbox{\hyperlink{structHalfSpace_a15df601cd928293b9956494b7e37368a}{Half\+Space}}, and \mbox{\hyperlink{structSphere_a1864fcb0f27e33afd45efad2e7a8b566}{Sphere}}.
+
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/object.\+hpp\item 
+src/object.\+cpp\end{DoxyCompactItemize}

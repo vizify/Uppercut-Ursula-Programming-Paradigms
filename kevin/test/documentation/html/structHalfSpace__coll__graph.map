@@ -1,0 +1,8 @@
+<map id="HalfSpace" name="HalfSpace">
+<area shape="rect" id="node1" title="Class representing a half&#45;space object in the scene." alt="" coords="121,243,209,269"/>
+<area shape="rect" id="node2" href="$structObject.html" title="Forward declaration of the Object struct." alt="" coords="5,153,69,180"/>
+<area shape="rect" id="node3" href="$structVector.html" title="A struct representing a 3D vector." alt="" coords="94,153,157,180"/>
+<area shape="rect" id="node4" title=" " alt="" coords="139,5,277,32"/>
+<area shape="rect" id="node5" href="$structPoint.html" title="A struct representing a 3D point." alt="" coords="181,153,235,180"/>
+<area shape="rect" id="node6" href="$structColor.html" title="Represents the color properties and coefficients of an object for different lighting effects." alt="" coords="285,153,341,180"/>
+</map>

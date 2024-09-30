@@ -1,0 +1,7 @@
+<map id="Sphere" name="Sphere">
+<area shape="rect" id="node1" title="Class representing a spherical object in the scene." alt="" coords="88,243,155,269"/>
+<area shape="rect" id="node2" href="$structObject.html" title="Forward declaration of the Object struct." alt="" coords="5,153,69,180"/>
+<area shape="rect" id="node3" href="$structPoint.html" title="A struct representing a 3D point." alt="" coords="94,153,149,180"/>
+<area shape="rect" id="node4" title=" " alt="" coords="106,5,243,32"/>
+<area shape="rect" id="node5" href="$structColor.html" title="Represents the color properties and coefficients of an object for different lighting effects." alt="" coords="199,153,255,180"/>
+</map>

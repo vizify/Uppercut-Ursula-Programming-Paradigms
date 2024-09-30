@@ -1,0 +1,157 @@
+\hypertarget{structHalfSpace}{}\doxysection{Half\+Space Struct Reference}
+\label{structHalfSpace}\index{HalfSpace@{HalfSpace}}
+
+
+Class representing a half-\/space object in the scene.  
+
+
+
+
+{\ttfamily \#include $<$object.\+hpp$>$}
+
+
+
+Inheritance diagram for Half\+Space\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=146pt]{structHalfSpace__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Half\+Space\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structHalfSpace__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structHalfSpace_af7c322dadd58c7651e1627354edfc81c}{Half\+Space}} ()
+\begin{DoxyCompactList}\small\item\em Default constructor for the \mbox{\hyperlink{structHalfSpace}{Half\+Space}} class. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structHalfSpace_ac57dd8f389792d4d3baf3ec8a5854a3d}{Half\+Space}} (Json\+::\+Value hs)
+\begin{DoxyCompactList}\small\item\em Constructor that initializes the half-\/space using data from a JSON object. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{structHalfSpace_a15df601cd928293b9956494b7e37368a}{intersect}} (const \mbox{\hyperlink{structPoint}{Point}} \&s, const \mbox{\hyperlink{structVector}{Vector}} \&d, \mbox{\hyperlink{structPoint}{Point}} \&intersection) const override
+\begin{DoxyCompactList}\small\item\em Determines if a ray intersects with the half-\/space. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structColor}{Color}} \mbox{\hyperlink{structHalfSpace_a3be7faefbb6ea715c02f01dda9b19eed}{get\+Color\+At\+Inter}} (const \mbox{\hyperlink{structPoint}{Point}} \&intersection, const \mbox{\hyperlink{structVector}{Vector}} \&view\+Dir, const std\+::vector$<$ \mbox{\hyperlink{structSource}{Source}} $>$ \&light\+Sources, const \mbox{\hyperlink{structColor}{Color}} \&ambient\+Light) const override
+\begin{DoxyCompactList}\small\item\em Computes the color at a specific intersection point on the half-\/space. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{structHalfSpace_a5f7f680fdbd6974f011ef90fd4b61e6f}\label{structHalfSpace_a5f7f680fdbd6974f011ef90fd4b61e6f}} 
+\mbox{\hyperlink{structPoint}{Point}} \mbox{\hyperlink{structHalfSpace_a5f7f680fdbd6974f011ef90fd4b61e6f}{position}}
+\begin{DoxyCompactList}\small\item\em A point on the plane representing the half-\/space. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{structHalfSpace_a36cb743f9f17e5fdc8399e95ab4f8a19}\label{structHalfSpace_a36cb743f9f17e5fdc8399e95ab4f8a19}} 
+\mbox{\hyperlink{structVector}{Vector}} \mbox{\hyperlink{structHalfSpace_a36cb743f9f17e5fdc8399e95ab4f8a19}{normal}}
+\begin{DoxyCompactList}\small\item\em The normal vector to the plane. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{structHalfSpace_ad96d44f7868f7d2d0ce1864fbab4b1cd}\label{structHalfSpace_ad96d44f7868f7d2d0ce1864fbab4b1cd}} 
+int \mbox{\hyperlink{structHalfSpace_ad96d44f7868f7d2d0ce1864fbab4b1cd}{index}}
+\begin{DoxyCompactList}\small\item\em An optional index for identification of the half-\/space. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{structHalfSpace_aef2bcf9c2ff75d6022b9873d53c4d342}\label{structHalfSpace_aef2bcf9c2ff75d6022b9873d53c4d342}} 
+\mbox{\hyperlink{structColor}{Color}} \mbox{\hyperlink{structHalfSpace_aef2bcf9c2ff75d6022b9873d53c4d342}{color}}
+\begin{DoxyCompactList}\small\item\em The color of the half-\/space. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class representing a half-\/space object in the scene. 
+
+The \mbox{\hyperlink{structHalfSpace}{Half\+Space}} class defines a plane that divides the space into two regions. It can check for ray intersections and compute the color at an intersection point. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{structHalfSpace_af7c322dadd58c7651e1627354edfc81c}\label{structHalfSpace_af7c322dadd58c7651e1627354edfc81c}} 
+\index{HalfSpace@{HalfSpace}!HalfSpace@{HalfSpace}}
+\index{HalfSpace@{HalfSpace}!HalfSpace@{HalfSpace}}
+\doxysubsubsection{\texorpdfstring{HalfSpace()}{HalfSpace()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Half\+Space\+::\+Half\+Space (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Default constructor for the \mbox{\hyperlink{structHalfSpace}{Half\+Space}} class. 
+
+Initializes the half-\/space with a default position and normal vector. \mbox{\Hypertarget{structHalfSpace_ac57dd8f389792d4d3baf3ec8a5854a3d}\label{structHalfSpace_ac57dd8f389792d4d3baf3ec8a5854a3d}} 
+\index{HalfSpace@{HalfSpace}!HalfSpace@{HalfSpace}}
+\index{HalfSpace@{HalfSpace}!HalfSpace@{HalfSpace}}
+\doxysubsubsection{\texorpdfstring{HalfSpace()}{HalfSpace()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Half\+Space\+::\+Half\+Space (\begin{DoxyParamCaption}\item[{Json\+::\+Value}]{hs }\end{DoxyParamCaption})}
+
+
+
+Constructor that initializes the half-\/space using data from a JSON object. 
+
+The constructor parses the JSON object to set the half-\/space\textquotesingle{}s position, normal, index, and color.
+
+
+\begin{DoxyParams}{Parameters}
+{\em hs} & JSON object containing the half-\/space\textquotesingle{}s properties. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{structHalfSpace_a3be7faefbb6ea715c02f01dda9b19eed}\label{structHalfSpace_a3be7faefbb6ea715c02f01dda9b19eed}} 
+\index{HalfSpace@{HalfSpace}!getColorAtInter@{getColorAtInter}}
+\index{getColorAtInter@{getColorAtInter}!HalfSpace@{HalfSpace}}
+\doxysubsubsection{\texorpdfstring{getColorAtInter()}{getColorAtInter()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structColor}{Color}} Half\+Space\+::get\+Color\+At\+Inter (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{intersection,  }\item[{const \mbox{\hyperlink{structVector}{Vector}} \&}]{view\+Dir,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structSource}{Source}} $>$ \&}]{light\+Sources,  }\item[{const \mbox{\hyperlink{structColor}{Color}} \&}]{ambient\+Light }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Computes the color at a specific intersection point on the half-\/space. 
+
+This method calculates the final color at the intersection point by combining ambient, diffuse, and specular lighting based on the scene\textquotesingle{}s light sources.
+
+
+\begin{DoxyParams}{Parameters}
+{\em intersection} & The point of intersection on the half-\/space. \\
+\hline
+{\em view\+Dir} & The direction vector from the intersection point to the viewer. \\
+\hline
+{\em light\+Sources} & The vector of light sources in the scene. \\
+\hline
+{\em ambient\+Light} & The ambient light color. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The calculated color at the intersection point. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{structObject_ab823a30fcfd251f4947af90c1a5d2884}{Object}}.
+
+\mbox{\Hypertarget{structHalfSpace_a15df601cd928293b9956494b7e37368a}\label{structHalfSpace_a15df601cd928293b9956494b7e37368a}} 
+\index{HalfSpace@{HalfSpace}!intersect@{intersect}}
+\index{intersect@{intersect}!HalfSpace@{HalfSpace}}
+\doxysubsubsection{\texorpdfstring{intersect()}{intersect()}}
+{\footnotesize\ttfamily bool Half\+Space\+::intersect (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{s,  }\item[{const \mbox{\hyperlink{structVector}{Vector}} \&}]{d,  }\item[{\mbox{\hyperlink{structPoint}{Point}} \&}]{intersection }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Determines if a ray intersects with the half-\/space. 
+
+This method checks for the intersection of a ray with the plane that defines the half-\/space.
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & The starting point of the ray. \\
+\hline
+{\em d} & The direction vector of the ray. \\
+\hline
+{\em intersection} & The point of intersection, if any. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+{\ttfamily true} if the ray intersects the half-\/space, {\ttfamily false} otherwise. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{structObject_a93e828ca51e4ec0706ecc464c99bde14}{Object}}.
+
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/object.\+hpp\item 
+src/object.\+cpp\end{DoxyCompactItemize}

@@ -1,0 +1,157 @@
+\hypertarget{structSphere}{}\doxysection{Sphere Struct Reference}
+\label{structSphere}\index{Sphere@{Sphere}}
+
+
+Class representing a spherical object in the scene.  
+
+
+
+
+{\ttfamily \#include $<$object.\+hpp$>$}
+
+
+
+Inheritance diagram for Sphere\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=130pt]{structSphere__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Sphere\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=288pt]{structSphere__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structSphere_a890a63ff583cb88e7ec4e840b4ef5eb9}{Sphere}} ()
+\begin{DoxyCompactList}\small\item\em Default constructor for the \mbox{\hyperlink{structSphere}{Sphere}} class. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structSphere_adc6e80bdcaa7be33b83806fc4a02f88c}{Sphere}} (Json\+::\+Value sph)
+\begin{DoxyCompactList}\small\item\em Constructor that initializes the sphere using data from a JSON object. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{structSphere_a1864fcb0f27e33afd45efad2e7a8b566}{intersect}} (const \mbox{\hyperlink{structPoint}{Point}} \&s, const \mbox{\hyperlink{structVector}{Vector}} \&d, \mbox{\hyperlink{structPoint}{Point}} \&intersection) const override
+\begin{DoxyCompactList}\small\item\em Determines if a ray intersects with the sphere. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structColor}{Color}} \mbox{\hyperlink{structSphere_a94b03fbad5117da3a2401b9779485737}{get\+Color\+At\+Inter}} (const \mbox{\hyperlink{structPoint}{Point}} \&intersection, const \mbox{\hyperlink{structVector}{Vector}} \&view\+Dir, const std\+::vector$<$ \mbox{\hyperlink{structSource}{Source}} $>$ \&light\+Sources, const \mbox{\hyperlink{structColor}{Color}} \&ambient\+Light) const override
+\begin{DoxyCompactList}\small\item\em Computes the color at a specific intersection point on the sphere. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{structSphere_a45d6c6c870fac7c2a885ad2e226334ad}\label{structSphere_a45d6c6c870fac7c2a885ad2e226334ad}} 
+double \mbox{\hyperlink{structSphere_a45d6c6c870fac7c2a885ad2e226334ad}{radius}}
+\begin{DoxyCompactList}\small\item\em The radius of the sphere. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{structSphere_a762f9287fe879d938539622f7f8b3332}\label{structSphere_a762f9287fe879d938539622f7f8b3332}} 
+\mbox{\hyperlink{structPoint}{Point}} \mbox{\hyperlink{structSphere_a762f9287fe879d938539622f7f8b3332}{position}}
+\begin{DoxyCompactList}\small\item\em The position (center) of the sphere in 3D space. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{structSphere_a507d8634cf507e253033276855a8f80a}\label{structSphere_a507d8634cf507e253033276855a8f80a}} 
+int \mbox{\hyperlink{structSphere_a507d8634cf507e253033276855a8f80a}{index}}
+\begin{DoxyCompactList}\small\item\em An optional index for identification of the sphere. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{structSphere_ac511b2a8c9bb3328078efc49645542b3}\label{structSphere_ac511b2a8c9bb3328078efc49645542b3}} 
+\mbox{\hyperlink{structColor}{Color}} \mbox{\hyperlink{structSphere_ac511b2a8c9bb3328078efc49645542b3}{color}}
+\begin{DoxyCompactList}\small\item\em The color of the sphere. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class representing a spherical object in the scene. 
+
+The \mbox{\hyperlink{structSphere}{Sphere}} class defines a sphere by its position, radius, and color. It can check for intersections with rays and calculate the color at intersection points. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{structSphere_a890a63ff583cb88e7ec4e840b4ef5eb9}\label{structSphere_a890a63ff583cb88e7ec4e840b4ef5eb9}} 
+\index{Sphere@{Sphere}!Sphere@{Sphere}}
+\index{Sphere@{Sphere}!Sphere@{Sphere}}
+\doxysubsubsection{\texorpdfstring{Sphere()}{Sphere()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Sphere\+::\+Sphere (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Default constructor for the \mbox{\hyperlink{structSphere}{Sphere}} class. 
+
+Initializes the sphere with a default radius of 1.\+0 and default position at the origin. \mbox{\Hypertarget{structSphere_adc6e80bdcaa7be33b83806fc4a02f88c}\label{structSphere_adc6e80bdcaa7be33b83806fc4a02f88c}} 
+\index{Sphere@{Sphere}!Sphere@{Sphere}}
+\index{Sphere@{Sphere}!Sphere@{Sphere}}
+\doxysubsubsection{\texorpdfstring{Sphere()}{Sphere()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Sphere\+::\+Sphere (\begin{DoxyParamCaption}\item[{Json\+::\+Value}]{sph }\end{DoxyParamCaption})}
+
+
+
+Constructor that initializes the sphere using data from a JSON object. 
+
+The constructor parses the JSON object to set the sphere\textquotesingle{}s position, radius, index, and color.
+
+
+\begin{DoxyParams}{Parameters}
+{\em sph} & JSON object containing the sphere\textquotesingle{}s properties. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{structSphere_a94b03fbad5117da3a2401b9779485737}\label{structSphere_a94b03fbad5117da3a2401b9779485737}} 
+\index{Sphere@{Sphere}!getColorAtInter@{getColorAtInter}}
+\index{getColorAtInter@{getColorAtInter}!Sphere@{Sphere}}
+\doxysubsubsection{\texorpdfstring{getColorAtInter()}{getColorAtInter()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structColor}{Color}} Sphere\+::get\+Color\+At\+Inter (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{intersection,  }\item[{const \mbox{\hyperlink{structVector}{Vector}} \&}]{view\+Dir,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structSource}{Source}} $>$ \&}]{light\+Sources,  }\item[{const \mbox{\hyperlink{structColor}{Color}} \&}]{ambient\+Light }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Computes the color at a specific intersection point on the sphere. 
+
+This method calculates the final color at the intersection point by combining ambient, diffuse, and specular lighting based on the scene\textquotesingle{}s light sources.
+
+
+\begin{DoxyParams}{Parameters}
+{\em intersection} & The point of intersection on the sphere. \\
+\hline
+{\em view\+Dir} & The direction vector from the intersection point to the viewer. \\
+\hline
+{\em light\+Sources} & The vector of light sources in the scene. \\
+\hline
+{\em ambient\+Light} & The ambient light color. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The calculated color at the intersection point. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{structObject_ab823a30fcfd251f4947af90c1a5d2884}{Object}}.
+
+\mbox{\Hypertarget{structSphere_a1864fcb0f27e33afd45efad2e7a8b566}\label{structSphere_a1864fcb0f27e33afd45efad2e7a8b566}} 
+\index{Sphere@{Sphere}!intersect@{intersect}}
+\index{intersect@{intersect}!Sphere@{Sphere}}
+\doxysubsubsection{\texorpdfstring{intersect()}{intersect()}}
+{\footnotesize\ttfamily bool Sphere\+::intersect (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPoint}{Point}} \&}]{s,  }\item[{const \mbox{\hyperlink{structVector}{Vector}} \&}]{d,  }\item[{\mbox{\hyperlink{structPoint}{Point}} \&}]{intersection }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Determines if a ray intersects with the sphere. 
+
+This method solves the quadratic equation for intersection of a ray with a sphere.
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & The starting point of the ray. \\
+\hline
+{\em d} & The direction vector of the ray. \\
+\hline
+{\em intersection} & The point of intersection, if any. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+{\ttfamily true} if the ray intersects the sphere, {\ttfamily false} otherwise. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{structObject_a93e828ca51e4ec0706ecc464c99bde14}{Object}}.
+
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/object.\+hpp\item 
+src/object.\+cpp\end{DoxyCompactItemize}
