@@ -8,3 +8,8 @@ Point Ray::at(double t) const{
                 origin.coordinates[1] + t *direction.coordinates[1],
                 origin.coordinates[2] + t *direction.coordinates[2]);
 }
+
+std::ostream& operator<< (std::ostream& out, const Ray& ray) {
+        out << "origin: " << ray.origin << " " << "direction: " << ray.direction << endl;
+        return out;
+}

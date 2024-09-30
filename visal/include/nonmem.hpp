@@ -81,4 +81,28 @@ bool isInShadow(const Point& intersection, const Source& light, const vector<Obj
  */
 double colorComb(const double& one, const double& two);
 
+/**
+ * @brief Handles transformations such as scaling, translation, and rotation.
+ * 
+ * This function checks if the given JSON value contains a transformation
+ * (scaling, translation, or rotation) and recursively parses the subject
+ * of the transformation.
+ * 
+ * @param transform The JSON value containing the transformation.
+ * @return A pointer to the parsed Object, or nullptr if no valid transformation is found.
+ */
+Object* handleTransformation(const Json::Value& transform);
+
+/**
+ * @brief Parses a JSON value to create an Object.
+ * 
+ * This function checks if the given JSON value contains a specific object type
+ * (sphere or halfSpace) and creates the corresponding object. If the JSON value
+ * contains a transformation, it delegates the parsing to handleTransformation.
+ * 
+ * @param obj The JSON value containing the object data.
+ * @return A pointer to the created Object, or nullptr if no valid object is found.
+ */
+Object* parseObject(const Json::Value& obj);
+
 #endif // GET_HPP

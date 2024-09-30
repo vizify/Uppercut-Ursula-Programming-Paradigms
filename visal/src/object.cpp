@@ -32,7 +32,7 @@ bool HalfSpace::intersect(const Point& s, const Vector& d, Point& intersection) 
     if (std::abs(n_d) < 1e-6){
         //check if the source point S lies on the plane
         double n_s = normal.scalar(getVec(Point(), s));
-    if(std::abs(n_s - normal.scalar(getVec(Point(), position))) < 1e-6){
+        if(std::abs(n_s - normal.scalar(getVec(Point(), position))) < 1e-6){
             intersection = s; //intersection is at the ray's origin
             return true;
         }

@@ -67,28 +67,38 @@ int main(int argc, const char** argv) {
     vector<Object*> objects;
     vector<Color> ambientLight;
     for (const auto& object : root["objects"]) {
-        for (const auto& unionObj : object["union"]) {
             //parsing all 
-
-            if(unionObj.isMember("sphere")){
-                const auto& subject = unionObj["sphere"];
-                ambientLight.push_back(Color(subject["color"]));
-                objects.push_back(new Sphere(subject));
-                Sphere* sphPtr = dynamic_cast<Sphere*>(objects.back());
-                if (sphPtr) {
-                    cout << "Radius: " << sphPtr->radius << endl;
+            Object* obj = parseObject(object);
+            if(obj){
+                objects.push_back(obj);
+                if(Sphere* obj1 = dynamic_cast<Sphere*>(objects.back())){
+                    ambientLight.push_back(obj1->color);
+                    cout << obj1->radius << endl;
+                }else if(HalfSpace* obj1 = dynamic_cast<HalfSpace*>(objects.back())){
+                    ambientLight.push_back(obj1->color);
+                    cout << obj1->normal << endl;
                 }
             }
-            else if(unionObj.isMember("halfSpace")){
-                const auto& subject = unionObj["halfSpace"];
-                ambientLight.push_back(Color(subject["color"]));
-                objects.push_back(new HalfSpace(subject));
-                HalfSpace* hsPtr = dynamic_cast<HalfSpace*>(objects.back());
-                if(hsPtr){
-                    cout << "Ambient " <<  hsPtr->color.ambient[0] << ", " << hsPtr->color.ambient[1] << ", " << hsPtr->color.ambient[2] << endl;
-                }
-            }
-        }
+            cout << "Objects data parsed successfully." << endl;
+        //     if(object.isMember("sphere")){
+        //         const auto& subject = object["sphere"];
+        //         ambientLight.push_back(Color(subject["color"]));
+        //         objects.push_back(new Sphere(subject));
+        //         Sphere* sphPtr = dynamic_cast<Sphere*>(objects.back());
+        //         if (sphPtr) {
+        //             cout << "Radius: " << sphPtr->radius << endl;
+        //         }
+        //     }
+        //     else if(object.isMember("halfSpace")){
+        //         const auto& subject = object["halfSpace"];
+        //         ambientLight.push_back(Color(subject["color"]));
+        //         objects.push_back(new HalfSpace(subject));
+        //         HalfSpace* hsPtr = dynamic_cast<HalfSpace*>(objects.back());
+        //         if(hsPtr){
+        //             cout << "Ambient " <<  hsPtr->color.ambient[0] << ", " << hsPtr->color.ambient[1] << ", " << hsPtr->color.ambient[2] << endl;
+        //         }
+        //     }
+        // }
     }
 
     cout << "Objects data parsed successfully." << endl;
@@ -114,13 +124,13 @@ int main(int argc, const char** argv) {
 
         for(size_t i = 0; i < rays.size(); ++i){
             for(size_t j = 0; j < rays[i].size(); ++j){
-                    Color colorAtIntersection = traceRay(*rays[i][j], objects, sources, ambientLight);
-                    image.at<cv::Vec3b>(i, j) = cv::Vec3b(
-                        static_cast<unsigned char> (colorAtIntersection.ambient[2]),
-                        static_cast<unsigned char> (colorAtIntersection.ambient[1]),
-                        static_cast<unsigned char> (colorAtIntersection.ambient[0])
-                    );
-                    // cout << "Imaged saved" << endl;
+                Color colorAtIntersection = traceRay(*rays[i][j], objects, sources, ambientLight);
+                image.at<cv::Vec3b>(i, j) = cv::Vec3b(
+                    static_cast<unsigned char> (colorAtIntersection.ambient[2]),
+                    static_cast<unsigned char> (colorAtIntersection.ambient[1]),
+                    static_cast<unsigned char> (colorAtIntersection.ambient[0])
+                );
+                // cout << "Imaged saved" << endl;
             }
         }
 

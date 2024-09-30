@@ -26,11 +26,12 @@ struct Ray {
     Ray(const Point& origin, const Vector& direction);
 
     /**
-     * @brief Calculates the point on the ray at a given parameter t.
-     * @param t The parameter value.
-     * @return The point on the ray at parameter t.
+     * @brief Overloads the output stream operator for the Ray struct.
+     * @param out The output stream.
+     * @param ray The ray to output.
+     * @return The output stream.
      */
-    Point at(double t) const;
+    friend std::ostream& operator<< (std::ostream& out, const Ray& ray);
 };
 
 #endif // RAY_HPP

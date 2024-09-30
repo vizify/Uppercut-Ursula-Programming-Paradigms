@@ -67,10 +67,12 @@ Vector getRayDir(const Point& observer, const Point& screenPosition){
 
 
 Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& lightSources, const vector<Color>& ambientLight){
-    Point intersection;
+    Point intersection = Point();
     Object* hitObject = nullptr;
     double closestT = std::numeric_limits<double>::max();
     int index = -1;
+
+    // cout << intersection << endl;
 
     // Find closest intersection
     for (size_t i = 0; i < objects.size(); ++i) {
@@ -79,6 +81,7 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
             double tX = std::numeric_limits<double>::max();
             double tY = std::numeric_limits<double>::max();
             double tZ = std::numeric_limits<double>::max();
+            // cout << tempIntersection << endl;
 
             if (ray.direction.coordinates[0] != 0) {
                 tX = (tempIntersection.coordinates[0] - ray.origin.coordinates[0]) / ray.direction.coordinates[0];
@@ -94,7 +97,6 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
             double t = std::min({tX, tY, tZ}, [](double a, double b) {
                 return (a > 0 && a < b) || b <= 0;
             });
-
             if (t > 0 && t < closestT) {
                 closestT = t;
                 intersection = tempIntersection;
@@ -118,7 +120,8 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
     //Check if the hit object is a sphere
     Sphere* sphere = dynamic_cast<Sphere*>(hitObject);
     if (sphere) {
-        // cout << "sphere intersected " << endl;
+
+        // cout << "sphere intersected at: " << intersection << endl;
         finalColor = sphere->getColorAtInter(intersection, viewDir, lightSources, ambientLight[index]);
 
 
@@ -140,12 +143,14 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
                 finalColor.specular[i] += specularComp.specular[i]; //Accumulate specular light contribution
             }
 
+
             //shadow ray tracing
             if(isInShadow(intersection, light, objects, sphere)){
+                // cout << finalColor.ambient[0] << ", " << finalColor.ambient[1] << ", " << finalColor.ambient[2] << endl;
                 for(int i = 0; i < 3; ++i){
-                    finalColor.ambient[i] *= 0;
-                    finalColor.diffuse[i] *= 0; //half the intensity
-                    finalColor.specular[i] *= 0;
+                    finalColor.ambient[i] *= 0.5;
+                    finalColor.diffuse[i] *= 0.5; //half the intensity
+                    finalColor.specular[i] *= 0.5;
                 }
                 continue; //skips to the next light source if this one is blocked
             }
@@ -159,7 +164,7 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
     //Checks if the hit object is a half space
     HalfSpace* halfSpace = dynamic_cast<HalfSpace*>(hitObject);
     if (halfSpace){
-        // std::cout << "HalfSpace intersected at: " << intersection.coordinates[0] << ", " << intersection.coordinates[1] << ", " << intersection.coordinates[2] << std::endl;
+        // cout << "halfspace intersected at: " << intersection << endl;
         finalColor = halfSpace->getColorAtInter(intersection, viewDir, lightSources, ambientLight[index]);
         // cout << "final color:" << finalColor << endl;
 
@@ -180,13 +185,14 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
             for(int i = 0; i < 3; ++i){
                 finalColor.specular[i] += specularComp.specular[i]; //Accumulate specular light contribution
             }
-
+            
             //shadow ray tracing
             if(isInShadow(intersection, light, objects, halfSpace)){
+                cout << finalColor.ambient[0] << ", " << finalColor.ambient[1] << ", " << finalColor.ambient[2] << endl;
                 for(int i = 0; i < 3; ++i){
-                    finalColor.ambient[i] *= 0;
-                    finalColor.diffuse[i] *= 0; //half the intensity
-                    finalColor.specular[i] *= 0;
+                    finalColor.ambient[i] *= 0.5;
+                    finalColor.diffuse[i] *= 0.5;
+                    finalColor.specular[i] *= 0.5;
                 }
                 continue; //skips to the next light source if this one is blocked
             }
@@ -200,70 +206,47 @@ Color traceRay(Ray ray, const vector<Object*>& objects, const vector<Source>& li
     return finalColor;
 }
 
-
-// bool isInShadow(const Point& intersection, const Source& light, const vector<Object*>& objects, const Object* hitObject) {
-//     // Calculate light direction and start a little offset to avoid self-intersection
-//     Vector lightDir = getVec(light.position, intersection).unit();  //calculates light.position - intersection
-//     Point shadowRayOrigin = intersection + lightDir * 1e-4; // Offset to avoid shadow acne
-//     Ray shadowRay(shadowRayOrigin, lightDir);
-
-//     //Iterate over all objects to check for intersection with the shadow ray
-//     for (const auto& object : objects) {
-//         if(object == hitObject) continue;
-
-//         Point shadowIntersection;
-//         bool intersects = false;
-
-//         //Check for intersection with each object type
-//         if (Sphere* sphere = dynamic_cast<Sphere*>(object)) {
-//             intersects = sphere->intersect(shadowRay.origin, shadowRay.direction, shadowIntersection);
-//         } else if (HalfSpace* hs = dynamic_cast<HalfSpace*>(object)) {
-//             intersects = hs->intersect(shadowRay.origin, shadowRay.direction, shadowIntersection);
-//         }
-
-//         if (intersects) {
-//             cout << "Intersection with Object at: " << shadowIntersection << endl;
-
-//             //Calculate distance from shadow ray origin to shadow intersection and light source
-//             double distToShadow = (shadowIntersection - shadowRay.origin).norm(); 
-//             double distToLight = (light.position - shadowRay.origin).norm();
-
-//             cout << "Distance to Shadow Intersection: " << distToShadow << endl;
-//             cout << "Distance to Light Source: " << distToLight << endl;
-
-//             //Check if the intersection is between the intersection point and the light source
-//             if (distToShadow < distToLight) {
-//                 return true; //There is an object blocking the light source
-//             }
-//         }
-//     }
-
-//     return false; //No object blocks the light source
-// }
-
 bool isInShadow(const Point& intersection, const Source& light, const vector<Object*>& objects, const Object* hitObject) {
     // Cast a ray from the intersection point towards the light source
-    Ray shadowRay(intersection, getVec(light.position, intersection).unit());
+    Ray shadowRay(intersection, getVec(light.position, intersection).reverse().unit());
+    double tMax = (light.position - shadowRay.origin).norm();
+    // cout << shadowRay.origin << endl;
 
+    // cout << shadowRay << endl;
     for (const auto& object : objects) {
         // Skip the current object being tested (as it should not block its own light)
         if (object == hitObject) {
-            // cout << "same object" << endl;
+            // if(const HalfSpace* hs = dynamic_cast<const HalfSpace*>(object)){
+            //     // cout << "object is of type half space" << endl;
+            //     cout << hs->normal << endl;
+            // }
             continue;
         }
-
+        // if(const Sphere* sph = dynamic_cast<const Sphere*> (object)){
+        //     cout << sph->position << endl;
+        // }
+        // cout << intersection << endl;
+        // else if(dynamic_cast<const Sphere*>(object)){
+        //     cout << "object is of type Sphere" << endl;
         Point shadowIntersection;
+        // cout << (shadowIntersection - shadowRay.origin).norm() << endl;
         if (object->intersect(shadowRay.origin, shadowRay.direction, shadowIntersection)) {
-            // Calculate t value for the shadow ray
-            Vector toLight = getVec(light.position, shadowRay.origin).unit();
+            // cout << "intersected lol" << endl;
+            // if(dynamic_cast<const HalfSpace*> (hitObject)){
+            //     cout << "HS" << endl;
+            // }
+
+            // Compute the distance between the intersection and the shadow ray origin
             double tLight = (shadowIntersection - shadowRay.origin).norm();
-            double tMax = (light.position - shadowRay.origin).norm();
+
+            // cout << tLight << endl;
 
             // If tLight is less than tMax, there is an object between the intersection point and the light source
             if (tLight > 0 && tLight < tMax) {
-                cout << "in shadow" << endl;
+                // cout << "in shadow" << endl;
                 return true; // Object is in shadow
             }
+            // return true;
         }
     }
 
@@ -272,4 +255,27 @@ bool isInShadow(const Point& intersection, const Source& light, const vector<Obj
 
 double colorComb(const double& one, const double& two){
     return 1 - (1 - one) * (1 - two);
+}
+
+Object* parseObject(const Json::Value& obj);
+
+Object* handleTransformation(const Json::Value& transform) {
+    if (transform.isMember("scaling")) {
+        return parseObject(transform["scaling"]["subject"]);
+    } else if (transform.isMember("translation")) {
+        return parseObject(transform["translation"]["subject"]);
+    } else if (transform.isMember("rotation")) {
+        return parseObject(transform["rotation"]["subject"]);
+    }
+    return nullptr;
+}
+
+Object* parseObject(const Json::Value& obj) {
+    if (obj.isMember("sphere")) {
+        return new Sphere(obj["sphere"]);
+    } else if (obj.isMember("halfSpace")) {
+        return new HalfSpace(obj["halfSpace"]);
+    } else {
+        return handleTransformation(obj);
+    }
 }
