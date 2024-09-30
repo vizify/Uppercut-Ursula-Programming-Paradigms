@@ -22,7 +22,7 @@ using std::vector, std::cout, std::endl;
  * @brief A struct representing a 3D vector.
  *
  * This struct models a 3D vector in homogeneous coordinates. It provides various
- * operations for vector arithmetic, scalar products, normalization, and reflection/refraction.
+ * operations for vector arithmetic, scalar products and normalization.
  */
 struct Vector{
     /**

@@ -32,11 +32,7 @@ Collaboration diagram for Color\+:\nopagebreak
 \mbox{\hyperlink{structColor}{Color}} \mbox{\hyperlink{structColor_afc7f679c1f5bfcb40d3464385d6068af}{calculate\+Diffuse}} (const \mbox{\hyperlink{structColor}{Color}} \&light\+Color, const \mbox{\hyperlink{structVector}{Vector}} \&l, const \mbox{\hyperlink{structVector}{Vector}} \&n) const
 \begin{DoxyCompactList}\small\item\em Calculates the diffuse color component based on the given light source and normal vector. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{structColor}{Color}} \mbox{\hyperlink{structColor_ac553d65e706b7dea57decc9d38612497}{calculate\+Specular}} (const \mbox{\hyperlink{structColor}{Color}} \&light\+Color, const \mbox{\hyperlink{structVector}{Vector}} \&r, const \mbox{\hyperlink{structVector}{Vector}} \&v) const
-\begin{DoxyCompactList}\small\item\em Calculates the specular color component based on the given light source, reflection, and view direction. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{structColor}{Color}} \mbox{\hyperlink{structColor_ac7381379979ce96fb7fc365d8b04ea20}{calculate\+Reflected}} (const \mbox{\hyperlink{structColor}{Color}} \&reflected\+Light) const
-\begin{DoxyCompactList}\small\item\em Calculates the reflected color component based on the given reflected light. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{structColor}{Color}} \mbox{\hyperlink{structColor_a31a8cab475894aefb8bfb00c2db8774b}{calculate\+Refracted}} (const \mbox{\hyperlink{structColor}{Color}} \&refracted\+Light) const
-\begin{DoxyCompactList}\small\item\em Calculates the refracted color component based on the given refracted light. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Calculates the specular color component based on the given light source, reflection, and view direction. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
 \item 
@@ -58,7 +54,7 @@ std\+::ostream \& \mbox{\hyperlink{structColor_a22af54801e00a37f3171fd94e0847fc8
 \doxysubsection{Detailed Description}
 Represents the color properties and coefficients of an object for different lighting effects. 
 
-The \mbox{\hyperlink{structColor}{Color}} struct encapsulates different color components such as ambient, diffuse, specular, reflected, and refracted colors. It also includes a shininess factor used for specular highlights. The struct provides methods to calculate these color components based on interactions with light sources, reflection, and refraction. 
+The \mbox{\hyperlink{structColor}{Color}} struct encapsulates different color components such as ambient, diffuse, specular, and colors. It also includes a shininess factor used for specular highlights. The struct provides methods to calculate these color components based on interactions with light sources. 
 
 Definition at line 31 of file color.\+hpp.
 
@@ -75,7 +71,7 @@ Definition at line 31 of file color.\+hpp.
 
 Default constructor that initializes color components to zero. 
 
-Initializes all color components (ambient, diffuse, specular, reflected, and refracted) to zero and sets the shininess factor to a default value of 1. 
+Initializes all color components (ambient, diffuse, specular, , and ) to zero and sets the shininess factor to a default value of 1. 
 
 Definition at line 14 of file color.\+cpp.
 
@@ -94,7 +90,7 @@ Definition at line 14 of file color.\+cpp.
 
 Constructs a \mbox{\hyperlink{structColor}{Color}} object from a JSON value. 
 
-Initializes the color components and shininess factor using values from the provided JSON object. The JSON object should contain fields for \char`\"{}ambient\char`\"{}, \char`\"{}diffuse\char`\"{}, \char`\"{}specular\char`\"{}, \char`\"{}reflected\char`\"{}, \char`\"{}refracted\char`\"{}, and \char`\"{}shininess\char`\"{}.
+Initializes the color components and shininess factor using values from the provided JSON object. The JSON object should contain fields for \char`\"{}ambient\char`\"{}, \char`\"{}diffuse\char`\"{}, \char`\"{}specular\char`\"{}, \char`\"{}\char`\"{}, \char`\"{}\char`\"{}, and \char`\"{}shininess\char`\"{}.
 
 
 \begin{DoxyParams}{Parameters}
@@ -205,7 +201,7 @@ Definition at line 39 of file color.\+cpp.
 
 Calculates the diffuse color component based on the given light source and normal vector. 
 
-The diffuse component is computed using Lambert\textquotesingle{}s cosine law\+: $ I_d = K_d \cdot L \cdot (L \cdot N) $, where $ L $ is the light direction, $ N $ is the normal at the intersection point, and $ K_d $ is the object\textquotesingle{}s diffuse coefficient.
+The diffuse component is computed using Lambert\textquotesingle{}s cosine law\+: I\+\_\+d = K\+\_\+d \textbackslash{}cdot L \textbackslash{}cdot (L \textbackslash{}cdot N) , where L is the light direction, N is the normal at the intersection point, and K\+\_\+d is the object\textquotesingle{}s diffuse coefficient.
 
 
 \begin{DoxyParams}{Parameters}
@@ -238,46 +234,6 @@ Definition at line 49 of file color.\+cpp.
 \DoxyCodeLine{59 \}}
 
 \end{DoxyCode}
-\mbox{\Hypertarget{structColor_ac7381379979ce96fb7fc365d8b04ea20}\label{structColor_ac7381379979ce96fb7fc365d8b04ea20}} 
-\index{Color@{Color}!calculateReflected@{calculateReflected}}
-\index{calculateReflected@{calculateReflected}!Color@{Color}}
-\doxysubsubsection{\texorpdfstring{calculateReflected()}{calculateReflected()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{structColor}{Color}} Color\+::calculate\+Reflected (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structColor}{Color}} \&}]{reflected\+Light }\end{DoxyParamCaption}) const}
-
-
-
-Calculates the reflected color component based on the given reflected light. 
-
-The reflected component is computed as\+: $ E_r = K_r \cdot I_r $, where $ K_r $ is the object\textquotesingle{}s reflection coefficient and $ I_r $ is the reflected light color.
-
-
-\begin{DoxyParams}{Parameters}
-{\em reflected\+Light} & The reflected light color. \\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Returns}
-The resulting reflected color component. 
-\end{DoxyReturn}
-\mbox{\Hypertarget{structColor_a31a8cab475894aefb8bfb00c2db8774b}\label{structColor_a31a8cab475894aefb8bfb00c2db8774b}} 
-\index{Color@{Color}!calculateRefracted@{calculateRefracted}}
-\index{calculateRefracted@{calculateRefracted}!Color@{Color}}
-\doxysubsubsection{\texorpdfstring{calculateRefracted()}{calculateRefracted()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{structColor}{Color}} Color\+::calculate\+Refracted (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structColor}{Color}} \&}]{refracted\+Light }\end{DoxyParamCaption}) const}
-
-
-
-Calculates the refracted color component based on the given refracted light. 
-
-The refracted component is computed as\+: $ E_t = K_t \cdot I_t $, where $ K_t $ is the object\textquotesingle{}s refraction coefficient and $ I_t $ is the refracted light color.
-
-
-\begin{DoxyParams}{Parameters}
-{\em refracted\+Light} & The refracted light color. \\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Returns}
-The resulting refracted color component. 
-\end{DoxyReturn}
 \mbox{\Hypertarget{structColor_ac553d65e706b7dea57decc9d38612497}\label{structColor_ac553d65e706b7dea57decc9d38612497}} 
 \index{Color@{Color}!calculateSpecular@{calculateSpecular}}
 \index{calculateSpecular@{calculateSpecular}!Color@{Color}}
@@ -288,7 +244,7 @@ The resulting refracted color component.
 
 Calculates the specular color component based on the given light source, reflection, and view direction. 
 
-The specular component is computed using the Phong reflection model\+: $ I_s = K_s \cdot L \cdot (R \cdot V)^{\text{shininess}} $, where $ R $ is the reflection direction, $ V $ is the view direction, and $ K_s $ is the object\textquotesingle{}s specular coefficient.
+The specular component is computed using the Phong reflection model\+: I\+\_\+s = K\+\_\+s \textbackslash{}cdot L \textbackslash{}cdot (R \textbackslash{}cdot V)$^\wedge$\{\textbackslash{}text\{shininess\}\} , where R is the reflection direction, V is the view direction, and K\+\_\+s is the object\textquotesingle{}s specular coefficient.
 
 
 \begin{DoxyParams}{Parameters}

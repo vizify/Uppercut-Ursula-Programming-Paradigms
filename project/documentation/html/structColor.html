@@ -105,12 +105,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ac553d65e706b7dea57decc9d38612497"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structColor.html">Color</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structColor.html#ac553d65e706b7dea57decc9d38612497">calculateSpecular</a> (const <a class="el" href="structColor.html">Color</a> &amp;lightColor, const <a class="el" href="structVector.html">Vector</a> &amp;r, const <a class="el" href="structVector.html">Vector</a> &amp;v) const</td></tr>
 <tr class="memdesc:ac553d65e706b7dea57decc9d38612497"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the specular color component based on the given light source, reflection, and view direction.  <a href="structColor.html#ac553d65e706b7dea57decc9d38612497">More...</a><br /></td></tr>
 <tr class="separator:ac553d65e706b7dea57decc9d38612497"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac7381379979ce96fb7fc365d8b04ea20"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structColor.html">Color</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structColor.html#ac7381379979ce96fb7fc365d8b04ea20">calculateReflected</a> (const <a class="el" href="structColor.html">Color</a> &amp;reflectedLight) const</td></tr>
-<tr class="memdesc:ac7381379979ce96fb7fc365d8b04ea20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the reflected color component based on the given reflected light.  <a href="structColor.html#ac7381379979ce96fb7fc365d8b04ea20">More...</a><br /></td></tr>
-<tr class="separator:ac7381379979ce96fb7fc365d8b04ea20"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a31a8cab475894aefb8bfb00c2db8774b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structColor.html">Color</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structColor.html#a31a8cab475894aefb8bfb00c2db8774b">calculateRefracted</a> (const <a class="el" href="structColor.html">Color</a> &amp;refractedLight) const</td></tr>
-<tr class="memdesc:a31a8cab475894aefb8bfb00c2db8774b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the refracted color component based on the given refracted light.  <a href="structColor.html#a31a8cab475894aefb8bfb00c2db8774b">More...</a><br /></td></tr>
-<tr class="separator:a31a8cab475894aefb8bfb00c2db8774b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -135,7 +129,7 @@ Friends</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Represents the color properties and coefficients of an object for different lighting effects. </p>
-<p>The <a class="el" href="structColor.html" title="Represents the color properties and coefficients of an object for different lighting effects.">Color</a> struct encapsulates different color components such as ambient, diffuse, specular, reflected, and refracted colors. It also includes a shininess factor used for specular highlights. The struct provides methods to calculate these color components based on interactions with light sources, reflection, and refraction. </p>
+<p>The <a class="el" href="structColor.html" title="Represents the color properties and coefficients of an object for different lighting effects.">Color</a> struct encapsulates different color components such as ambient, diffuse, specular, and colors. It also includes a shininess factor used for specular highlights. The struct provides methods to calculate these color components based on interactions with light sources. </p>
 
 <p class="definition">Definition at line <a class="el" href="color_8hpp_source.html#l00031">31</a> of file <a class="el" href="color_8hpp_source.html">color.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
@@ -155,7 +149,7 @@ Friends</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Default constructor that initializes color components to zero. </p>
-<p>Initializes all color components (ambient, diffuse, specular, reflected, and refracted) to zero and sets the shininess factor to a default value of 1. </p>
+<p>Initializes all color components (ambient, diffuse, specular, , and ) to zero and sets the shininess factor to a default value of 1. </p>
 
 <p class="definition">Definition at line <a class="el" href="color_8cpp_source.html#l00014">14</a> of file <a class="el" href="color_8cpp_source.html">color.cpp</a>.</p>
 <div class="fragment"><div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160;:<a class="code" href="structColor.html#a06eba9ecadb23449677b418557b1ec0e">ambient</a>(3, 0), <a class="code" href="structColor.html#adb8d9909f4da577fdd3480e16dd1d808">diffuse</a>(3, 0), <a class="code" href="structColor.html#a46e9b24903b7401c92987fee11e7e344">specular</a>(3, 0), <a class="code" href="structColor.html#a4ae467d9e86db920720bc53773d9444a">shininess</a>(1){}</div>
@@ -183,7 +177,7 @@ Friends</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Constructs a <a class="el" href="structColor.html" title="Represents the color properties and coefficients of an object for different lighting effects.">Color</a> object from a JSON value. </p>
-<p>Initializes the color components and shininess factor using values from the provided JSON object. The JSON object should contain fields for "ambient", "diffuse", "specular", "reflected", "refracted", and "shininess".</p>
+<p>Initializes the color components and shininess factor using values from the provided JSON object. The JSON object should contain fields for "ambient", "diffuse", "specular", "", "", and "shininess".</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">clr</td><td>A JSON object containing color properties. </td></tr>
@@ -319,7 +313,7 @@ Friends</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Calculates the diffuse color component based on the given light source and normal vector. </p>
-<p>The diffuse component is computed using Lambert's cosine law: <img class="formulaInl" alt="$ I_d = K_d \cdot L \cdot (L \cdot N) $" src="form_0.png"/>, where <img class="formulaInl" alt="$ L $" src="form_1.png"/> is the light direction, <img class="formulaInl" alt="$ N $" src="form_2.png"/> is the normal at the intersection point, and <img class="formulaInl" alt="$ K_d $" src="form_3.png"/> is the object's diffuse coefficient.</p>
+<p>The diffuse component is computed using Lambert's cosine law: I_d = K_d \cdot L \cdot (L \cdot N) , where L is the light direction, N is the normal at the intersection point, and K_d is the object's diffuse coefficient.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">lightColor</td><td>The color of the light source. </td></tr>
@@ -344,62 +338,6 @@ Friends</h2></td></tr>
 <div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;}</div>
 <div class="ttc" id="astructVector_html_a07889fc9969e54454d16ec371690ea78"><div class="ttname"><a href="structVector.html#a07889fc9969e54454d16ec371690ea78">Vector::scalar</a></div><div class="ttdeci">double scalar(const Vector &amp;other) const</div><div class="ttdoc">Computes the dot product (scalar product) with another vector.</div><div class="ttdef"><b>Definition:</b> <a href="pointvec_8cpp_source.html#l00101">pointvec.cpp:101</a></div></div>
 </div><!-- fragment -->
-</div>
-</div>
-<a id="ac7381379979ce96fb7fc365d8b04ea20"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac7381379979ce96fb7fc365d8b04ea20">&#9670;&nbsp;</a></span>calculateReflected()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structColor.html">Color</a> Color::calculateReflected </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="structColor.html">Color</a> &amp;&#160;</td>
-          <td class="paramname"><em>reflectedLight</em></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Calculates the reflected color component based on the given reflected light. </p>
-<p>The reflected component is computed as: <img class="formulaInl" alt="$ E_r = K_r \cdot I_r $" src="form_8.png"/>, where <img class="formulaInl" alt="$ K_r $" src="form_9.png"/> is the object's reflection coefficient and <img class="formulaInl" alt="$ I_r $" src="form_10.png"/> is the reflected light color.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">reflectedLight</td><td>The reflected light color. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The resulting reflected color component. </dd></dl>
-
-</div>
-</div>
-<a id="a31a8cab475894aefb8bfb00c2db8774b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a31a8cab475894aefb8bfb00c2db8774b">&#9670;&nbsp;</a></span>calculateRefracted()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structColor.html">Color</a> Color::calculateRefracted </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="structColor.html">Color</a> &amp;&#160;</td>
-          <td class="paramname"><em>refractedLight</em></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Calculates the refracted color component based on the given refracted light. </p>
-<p>The refracted component is computed as: <img class="formulaInl" alt="$ E_t = K_t \cdot I_t $" src="form_11.png"/>, where <img class="formulaInl" alt="$ K_t $" src="form_12.png"/> is the object's refraction coefficient and <img class="formulaInl" alt="$ I_t $" src="form_13.png"/> is the refracted light color.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">refractedLight</td><td>The refracted light color. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The resulting refracted color component. </dd></dl>
-
 </div>
 </div>
 <a id="ac553d65e706b7dea57decc9d38612497"></a>
@@ -435,7 +373,7 @@ Friends</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Calculates the specular color component based on the given light source, reflection, and view direction. </p>
-<p>The specular component is computed using the Phong reflection model: <img class="formulaInl" alt="$ I_s = K_s \cdot L \cdot (R \cdot V)^{\text{shininess}} $" src="form_4.png"/>, where <img class="formulaInl" alt="$ R $" src="form_5.png"/> is the reflection direction, <img class="formulaInl" alt="$ V $" src="form_6.png"/> is the view direction, and <img class="formulaInl" alt="$ K_s $" src="form_7.png"/> is the object's specular coefficient.</p>
+<p>The specular component is computed using the Phong reflection model: I_s = K_s \cdot L \cdot (R \cdot V)^{\text{shininess}} , where R is the reflection direction, V is the view direction, and K_s is the object's specular coefficient.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">lightColor</td><td>The color of the light source. </td></tr>
